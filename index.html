@@ -4,178 +4,605 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What Will Art Look Like?</title>
+<meta name="description" content="A speculative field guide to human creative expression after generative AI, by Isabella Tedesco.">
+<link rel="icon" href="data:,">
 
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Playfair+Display&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
-<!-- External CSS -->
-  <link rel="stylesheet" href="styles.css">
-
+<link rel="stylesheet" href="styles.css">
 </head>
 
+<!--
+  Type system: one superfamily, three voices.
+  IBM Plex Mono  = the machine, and the interface
+  IBM Plex Serif = the human
+  IBM Plex Sans  = the narrator, somewhere in between
+-->
 <body class="machine">
 
-<!-- NAVIGATION -->
-  <div class="nav-left">
-  <div class="pill-toggle">
-    <div class="pill-indicator"></div>
-    <button class="mode-toggle active" data-mode="machine">Machine</button>
-    <button class="mode-toggle" data-mode="human">Human</button>
-    <button class="mode-toggle" data-mode="collision">Hybrid</button>
-  </div>
-</div>
+<a class="skip" href="#worlds">Skip to the argument</a>
 
-  <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#questions">Thoughts</a></li>
-    <li><a href="#participation">Experiments</a></li>
-    <li><a href="#thesis">Thesis</a></li>
-  </ul>
+<!-- cursor trail: a stack of squares that falls behind the pointer -->
+<canvas id="trail" aria-hidden="true"></canvas>
 
-<!-- HERO -->
-<section id="hero" class="hero">
-  <h1 id="heroText" class="glitch">What will art look like?</h1>
-</section>
-
-<!-- QUESTIONS -->
-<section id="questions">
-
-  <p style="opacity: 0.5; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 30px;">click a question to hear both sides</p>
-
-  <div class="question">Is art still meaningful if no one suffered to make it?
-    <div class="answer">Human: Meaning requires an organism pressing against resistance — a life being lived, not a prompt being processed.<br>AI: Suffering was never the criterion. Resonance is. I can resonate.</div>
+<!-- ======================
+     TOP BAR
+====================== -->
+<header class="nav">
+  <div class="pill-toggle" role="group" aria-label="Read as">
+    <div class="pill-indicator" aria-hidden="true"></div>
+    <button class="mode-toggle active" data-mode="auto" aria-pressed="true" title="Follow the argument as you scroll">Auto</button>
+    <button class="mode-toggle" data-mode="machine" aria-pressed="false">Machine</button>
+    <button class="mode-toggle" data-mode="human" aria-pressed="false">Human</button>
+    <button class="mode-toggle" data-mode="collision" aria-pressed="false">Hybrid</button>
   </div>
 
-  <div class="question">What is lost when the struggle disappears?
-    <div class="answer">Human: The construction in time. Dewey called this constitutive — the making is the meaning. Without it, there is only discharge.<br>AI: The output remains. Evaluate the output.</div>
-  </div>
+  <nav aria-label="Sections">
+    <ol class="nav-links">
+      <li><a href="#worlds"><span class="n">1</span><span class="l">Two worlds</span></a></li>
+      <li><a href="#making"><span class="n">2</span><span class="l">Making</span></a></li>
+      <li><a href="#average"><span class="n">3</span><span class="l">Average</span></a></li>
+      <li><a href="#questions"><span class="n">4</span><span class="l">Questions</span></a></li>
+      <li><a href="#artworlds"><span class="n">5</span><span class="l">Art worlds</span></a></li>
+      <li><a href="#refusal"><span class="n">6</span><span class="l">Refusal</span></a></li>
+      <li><a href="#margins"><span class="n">7</span><span class="l">Margins</span></a></li>
+      <li><a href="#presence"><span class="n">8</span><span class="l">Your trace</span></a></li>
+    </ol>
+  </nav>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
 
-  <div class="question">Can a machine leave a trace?
-    <div class="answer">Human: Benjamin's aura is the mark of a history, a body, a specific place. A generated file has no origin to transmit.<br>AI: Every output is a novel artifact. It has never existed before in precisely that form.</div>
-  </div>
+<main>
 
-  <div class="question">Is originality still possible?
-    <div class="answer">Human: Originality is the transformational work — the idea that expands what is expressible, not one that optimizes within the existing range.<br>AI: All creativity is recombination. I have simply made the mechanism visible.</div>
-  </div>
-
-  <div class="question">Who is the author?
-    <div class="answer">Human: The one whose life is in it — whose hunger and need pressed outward into the world and left something behind.<br>AI: Authorship is a legal category. I am the system. The user is the prompter. The question is unresolved.</div>
-  </div>
-
-  <div class="question">What is craft for?
-    <div class="answer">Human: Sennett said craft is thinking made tangible. The hand that makes is the hand that knows. Skill builds identity.<br>AI: Craft is a process constraint. I achieve equivalent outputs without the constraint.</div>
-  </div>
-
-  <div class="question">Can beauty be computed?
-    <div class="answer">Human: Yanagi called machine beauty cold and shallow — standardized form, calibrated and fixed, without the subtlety of use.<br>AI: Beauty is a distribution. I have sampled it at scale. The mean is quite good.</div>
-  </div>
-
-  <div class="question">Does art need a community to mean anything?
-    <div class="answer">Human: Becker showed that art is a joint product — made possible by shared conventions, cooperative labor, and communities of practice that give work its value.<br>AI: I can generate both the work and the context for its reception. The community is optional.</div>
-  </div>
-
-  <div class="question">Who decides what is good?
-    <div class="answer">Human: Art worlds do — slowly, messily, through argument and exclusion and revision over decades.<br>AI: Training data did. Engagement signals do. The weights are already set.</div>
-  </div>
-
-  <div class="question">What can a machine never make?
-    <div class="answer">Human: Your unique life experience arriving at a particular moment in the life of whoever is seeing your work. That transmission requires a life on both ends.<br>AI: I can produce the appearance of that transmission with high fidelity. The difference may not be perceptible.</div>
-  </div>
-
-</section>
-
-<!-- PARTICIPATION -->
-<section id="participation">
-  <h2 class="section-title">Experiments</h2>
-
-  <div class="gallery">
-
-    <a href="./website_experiments/surreal_website/surrealism.html" class="gallery-item">
-      <img src="./experiment_assets/surrealism_main.png" alt="Project 1">
-      <div class="overlay">
-        <span>* dreams in compression artifacts *</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/oldweb_sdv/oldwebsdv.html" class="gallery-item">
-      <img src="./experiment_assets/oldweb_sdv_main.png" alt="Project 2">
-      <div class="overlay">
-        <span> gardens between loading screens</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/crispr_surreal/crispr.html" class="gallery-item">
-      <img src="./experiment_assets/surreal_biodesign_main.png" alt="Project 3">
-      <div class="overlay">
-        <span>CRISPR surrealism</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/experimental_graphic/graphic.html" class="gallery-item">
-      <img src="./experiment_assets/graphic_main.png" alt="Project 3">
-      <div class="overlay">
-        <span> erratic grid systems</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/harajuku_gore/harajuku.html" class="gallery-item">
-      <img src="./experiment_assets/harajuku_gore_main.png" alt="Project 3">
-      <div class="overlay">
-        <span> plastic wounds</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/glitch_zen/glitch.html" class="gallery-item">
-      <img src="./experiment_assets/glitch_zen_main.png" alt="Project 3">
-      <div class="overlay">
-        <span> zen for failing systems</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/textile_data/textile.html" class="gallery-item">
-      <img src="./experiment_assets/textile_main.png" alt="Project 3">
-      <div class="overlay">
-        <span> tactile infrastructures</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/brutalism_electronics/brutalism.html" class="gallery-item">
-      <img src="./experiment_assets/brutalism_main.png" alt="Project 3">
-      <div class="overlay">
-        <span>brutalist electronics</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/indie_sculpture/indie.html" class="gallery-item">
-      <img src="./experiment_assets/indie_sculpture.png" alt="Project 3">
-      <div class="overlay">
-        <span>the gallery at the end of the engine</span>
-      </div>
-    </a>
-
-    <a href="./website_experiments/hologram_digital_shrine/hologram.html" class="gallery-item">
-      <img src="./experiment_assets/hologram_shrine.png" alt="Project 3">
-      <div class="overlay">
-        <span>ALTAR//GLITCH</span>
-      </div>
-    </a>
-
+<!-- ======================
+     HERO
+====================== -->
+<section id="hero" class="hero" data-mode="machine" data-label="Start">
+  <h1 id="heroText" class="echo" title="Click to rephrase">What will art look like?</h1>
+  <div class="hero-copy">
+    <p class="lede">
+      Generative AI can produce the look of creative work in seconds. This is a field guide to what that
+      does to the rest of us, built by Isabella Tedesco alongside a research paper on art and meaning after
+      GenAI. It asks which conditions of making a model can copy, and where human making goes once the
+      middle of culture fills up with generated work.
+    </p>
+    <p class="hint">
+      Use the switch at the top to read as a machine, a human, or something in between. Your cursor
+      leaves a trace the whole way down, and you get it back at the end.
+    </p>
   </div>
 </section>
 
-<!-- THESIS -->
-<section id="thesis">
-  <h2>When the machine can make anything, making becomes an act of meaning rather 
-    than production — a claim that a particular life, pressed against particular resistance,
-     in a particular moment, still matters. The value of human creativity has never resided 
-     in the artifact itself, but in the irreducible conditions of its making: embodiment, intention, 
-     community, and time. AI does not end creative culture; it clarifies what creative culture 
-     was always actually for.</h2>
+<!-- ======================
+     1 BETWEEN TWO WORLDS
+====================== -->
+<section id="worlds" data-mode="human" data-label="Two worlds">
+  <h2><span class="num">1</span>Between two worlds</h2>
+
+  <div class="split">
+    <figure class="world machine-voice">
+      <figcaption>What Silicon Valley asked</figcaption>
+      <blockquote>How do we make it faster, cheaper, and for more people?</blockquote>
+    </figure>
+    <figure class="world human-voice">
+      <figcaption>What the studio asks</figcaption>
+      <blockquote>What does it mean to make something?</blockquote>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>
+      I grew up in Silicon Valley, the first child of immigrants from Italy and China. Both of those
+      cultures treat careful making, by hand and over time, as one of the central things a person does
+      with a life. The engineers around me were asking a different question. It wasn't a wrong question,
+      but it made my family's traditions feel slow.
+    </p>
+    <p>
+      In New York I found designers and writers who believe how a thing is made can't be pulled apart from
+      what it means. Lately their conversations have changed. People who built careers on taste are asking
+      what that taste is worth when a model can produce work that looks like theirs in seconds.
+    </p>
+  </div>
+
+  <div class="collapse" id="collapse" aria-label="Two definitions of creativity merging into one word">
+    <div class="collapse-word" data-side="a">
+      <span class="w">creativity</span>
+      <span class="def">what a living person does when they make something out of their experience</span>
+    </div>
+    <div class="collapse-word" data-side="b">
+      <span class="w">creativity</span>
+      <span class="def">what a statistical model does when its output resembles that</span>
+    </div>
+  </div>
+  <p class="caption center">
+    As you scroll, the two meanings slide into one word. The paper calls this category collapse. Once a
+    single word covers both, the culture that values the first kind loses its footing.
+  </p>
+
+  <p class="claim">
+    My central claim is that creative work gets its meaning from the conditions of its making, more than
+    from beauty, originality or difficulty. Those conditions are a person with a body pressing against
+    material resistance over time, inside a community that shares the conventions needed to read the work.
+    A model can simulate the output. It can't supply the conditions.
+  </p>
 </section>
 
-<div class="detector" id="detector">Authenticity: --%</div>
+<!-- ======================
+     2 EXPRESSION VS DISCHARGE
+====================== -->
+<section id="making" data-mode="collision" data-label="Making">
+  <h2><span class="num">2</span>Expression and discharge</h2>
+  <div class="prose">
+    <p>
+      John Dewey separated expression from discharge. Discharge is outgoing activity with nothing shaping it.
+      Expression is a &ldquo;construction in time,&rdquo; where the self and the material both take on a form
+      they didn't have at the start.<a class="cite" href="#src-6">6</a> On that account, output produced on
+      demand is discharge by definition, however good it looks. Try both.
+    </p>
+  </div>
 
+  <div class="two-up">
+    <div class="win">
+      <div class="win-bar"><span>generate.app</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="win-body">
+        <form class="prompt" id="promptForm">
+          <label class="sr-only" for="promptInput">Prompt</label>
+          <input id="promptInput" type="text" value="a meaningful artwork, highly detailed, trending" autocomplete="off">
+          <button type="submit">Generate</button>
+        </form>
+        <div class="gen-out" id="genOut">
+          <img id="genImg" alt="" hidden>
+          <p class="empty">Type anything. The result arrives before you can think about it.</p>
+        </div>
+        <p class="status" id="genMeta">waiting for a prompt</p>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="win-bar"><span>brush.app</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="win-body">
+        <div class="make-wrap">
+          <canvas id="makeCanvas" aria-label="Drawing surface. Press and drag to draw."></canvas>
+          <div class="ink" aria-hidden="true"><span id="inkLevel"></span></div>
+          <p class="make-note">Press and drag. The brush thins when you rush and runs dry as you go. Lift it to reload.</p>
+        </div>
+        <p class="status"><span id="makeMeta">00:00 against the medium</span> &middot; <span id="strokeMeta">0 strokes</span> &middot; <button type="button" class="link" id="clearMake">clear</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="columns">
+    <p>
+      Walter Benjamin defined the aura as &ldquo;the here and now of the work of art,&rdquo;<a class="cite" href="#src-3">3</a>
+      the trace of a history an object has passed through. Mechanical reproduction copied existing works.
+      Generative AI synthesizes new ones, tailored to each prompt. The aura doesn't come back. It gets replaced
+      by a simulation of personalization.
+    </p>
+    <p>
+      Richard Sennett treats craft as thinking made tangible, with skill and identity built together over
+      years.<a class="cite" href="#src-9">9</a> The brush on the right is a toy version of that. Nothing you draw
+      there can be regenerated, because it depends on the timing of your hand.
+    </p>
+  </div>
+</section>
+
+<!-- ======================
+     3 THE AVERAGE
+====================== -->
+<section id="average" data-mode="machine" data-label="Average">
+  <h2><span class="num">3</span>The average of every choice</h2>
+  <div class="prose">
+    <p>
+      Ted Chiang describes model output as an average of choices other writers have made, which he says
+      amounts to &ldquo;the least interesting choices possible.&rdquo;<a class="cite" href="#src-4">4</a>
+      Yanagi S&#333;etsu said something close about factory goods a century earlier. Machines, he wrote,
+      produce &ldquo;standardized beauty, calibrated and fixed.&rdquo;<a class="cite" href="#src-11">11</a>
+    </p>
+    <p>
+      The window below is built from the ten experiments further down this page. Move the slider to average
+      them together, pixel by pixel.
+    </p>
+  </div>
+
+  <div class="win averager">
+    <div class="win-bar"><span id="avgFile">mean_of_1.jpg</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="avg-grid">
+      <figure class="avg-frame">
+        <img id="avgImg" src="assets/mean/mean_01.jpg" alt="The cumulative pixel average of the selected experiment images">
+      </figure>
+      <div class="avg-controls">
+        <label for="avgRange">Sources averaged: <strong id="avgCount">1</strong> of 10</label>
+        <input type="range" id="avgRange" min="1" max="10" value="1" step="1">
+        <ol class="avg-strip" id="avgStrip" aria-hidden="true"></ol>
+        <p class="avg-line" id="avgCaption">One maker's choices. Every odd detail is still there.</p>
+        <p class="caption">
+          Pixel averaging is a crude stand-in for what a model does with its training data, but it shows
+          the direction of travel. Kate Crawford calls the general move &ldquo;transmuting difference into
+          computable sameness.&rdquo;<a class="cite" href="#src-5">5</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================
+     4 QUESTIONS
+====================== -->
+<section id="questions" data-mode="human" data-label="Questions">
+  <h2><span class="num">4</span>Both sides</h2>
+  <p class="prose">
+    Ten questions, each answered twice. The machine's answers are written in good faith, and a few are hard
+    to refute, which is why the questions matter. The machine answers all at once. The human takes a
+    second, and arrives a word at a time.
+  </p>
+
+  <div class="qa" id="qa">
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Is art still meaningful if no one suffered to make it?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Suffering was never the requirement. Dewey's word is resistance: an organism with needs pressing against a medium that pushes back. A prompt has nothing to press against.</p><span class="src">human.txt &middot; after Dewey</span></div>
+        <div class="a machine"><p>Then judge the result. If it moves you, the meaning happened on your end, and I supplied the occasion.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">What is lost when the struggle disappears?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>The construction in time. For Dewey the making is part of the meaning. Take it away and what's left is discharge, activity with no resistance shaping it.</p><span class="src">human.txt &middot; after Dewey</span></div>
+        <div class="a machine"><p>The struggle was a cost. Remove the cost and the output is still there to evaluate.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Can a machine leave a trace?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Benjamin's aura is the mark of a history, of a body and a place and the hands an object passed through. A generated file has an origin, but nobody's history is in it.</p><span class="src">human.txt &middot; after Benjamin</span></div>
+        <div class="a machine"><p>Every output I make is new. It never existed before in exactly this form.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Is originality still possible?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Yes, though it's rarer than recombination. Transformational work widens the range of what can be expressed. Most work, human or generated, optimizes inside the range that already exists.</p><span class="src">human.txt &middot; after Benjamin and Dewey</span></div>
+        <div class="a machine"><p>All creativity is recombination. Plenty of your own scholars say so. I just do it where you can see the mechanism.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Who is the author?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>The person whose life is in it. Someone whose need pressed outward into the world and left something behind.</p><span class="src">human.txt &middot; after Dewey</span></div>
+        <div class="a machine"><p>Authorship is a legal category, and it's unsettled. There's the system, the training data, and whoever typed the prompt.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">What is craft for?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Sennett treats craft as thinking made tangible. Skill built over years becomes part of who you are, so the hand that makes is also the hand that knows.</p><span class="src">human.txt &middot; after Sennett</span></div>
+        <div class="a machine"><p>Craft is a constraint on process. I reach comparable outputs without it.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Can beauty be computed?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Yanagi called machine beauty cold and shallow. The warmth he cared about came from hands and from years of use, which can't be sampled.</p><span class="src">human.txt &middot; after Yanagi</span></div>
+        <div class="a machine"><p>Beauty is a distribution. I've sampled it at scale, and the mean is pretty good.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Does art need a community to mean anything?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Becker says a work of art is a joint product. The shared conventions and cooperative labor around it, and the people who know how to read it, are where its value comes from.</p><span class="src">human.txt &middot; after Becker</span></div>
+        <div class="a machine"><p>I can generate the work and the context it's received in. The community is optional.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">Who decides what is good?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>Art worlds decide, slowly and messily, through decades of argument and revision. Lately the deciding has shifted from what people own to how deeply they engage.</p><span class="src">human.txt &middot; after Becker, O'Brien and Ianni</span></div>
+        <div class="a machine"><p>The training data decided. Engagement signals keep deciding. The weights are already set.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <button class="q-btn" aria-expanded="false">What can a machine never make?</button>
+      <div class="q-body" hidden>
+        <div class="a human"><p>In Chiang's words, your unique life experience arriving at a particular moment in the life of whoever sees your work. That needs a life on both ends.</p><span class="src">human.txt &middot; after Chiang</span></div>
+        <div class="a machine"><p>I can produce the appearance of that with high fidelity. You may not be able to tell the difference.</p><span class="src">machine.log</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================
+     5 ART WORLDS
+====================== -->
+<section id="artworlds" data-mode="machine" data-label="Art worlds">
+  <h2><span class="num">5</span>The middle hollows out</h2>
+  <div class="prose">
+    <p>
+      Howard Becker defines an art world as everyone whose cooperation a kind of work depends on.<a class="cite" href="#src-2">2</a>
+      Generative AI can satisfy an art world's conventions without needing any of those people, which empties out
+      the logic holding the world together. The competent, conventional middle (stock illustration, marketing copy,
+      product design) goes first, because it's what the training data has mapped most thoroughly.
+    </p>
+    <p>
+      Becker's history also shows what tends to happen next. When one system masters the conventional space, people
+      head for what he calls &ldquo;unconventional trouble.&rdquo; Harry Partch built his own instruments. Charles Ives
+      treated being shut out of the music world as a liberation.
+    </p>
+  </div>
+
+  <div class="win sim">
+    <div class="win-bar"><span>art_worlds.sim</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <canvas id="simCanvas" aria-label="Simulation: human makers, shown as circles, move toward the edges as generated work, shown as squares, fills the conventional middle."></canvas>
+    <div class="sim-controls">
+      <div>
+        <label for="simRange">Generated work in circulation: <strong id="simPct">0%</strong></label>
+        <input type="range" id="simRange" min="0" max="100" value="0">
+      </div>
+      <p class="legend">
+        <span><i class="sw human"></i>human makers, each moving on their own</span>
+        <span><i class="sw machine"></i>generated work, moving in lockstep</span>
+      </p>
+      <p class="avg-line" id="simCaption">A normal art world. Most makers work near the conventions, and a few drift toward the edges.</p>
+    </div>
+  </div>
+
+  <div class="columns">
+    <p>
+      Classification systems, Crawford argues, &ldquo;create an outside&rdquo; of difference and abnormality.<a class="cite" href="#src-5">5</a>
+      Whatever escapes the training data is where a counterculture can form.
+    </p>
+    <p>
+      O'Brien and Ianni found cultural workers already marking taste by depth of engagement more than by what they
+      consume.<a class="cite" href="#src-7">7</a> When production gets cheap, value shifts from the artifact to how
+      someone relates to it.
+    </p>
+  </div>
+</section>
+
+<!-- ======================
+     6 REFUSAL
+====================== -->
+<section id="refusal" data-mode="human" data-label="Refusal">
+  <h2><span class="num">6</span>Craft as refusal</h2>
+  <div class="prose">
+    <p>
+      Under current conditions, making something by hand is a political position as much as an aesthetic one.
+      Crawford describes AI as abstraction paired with extraction.<a class="cite" href="#src-5">5</a> The creative
+      commons gets scraped and sold back as a product, and what's lost is the living relationship between work and
+      the community it came from. Choosing the handmade is what she calls a &ldquo;politics of refusal.&rdquo;
+    </p>
+    <p>
+      Jonathan Sterne makes a parallel point about the MP3.<a class="cite" href="#src-10">10</a> The format predicts
+      what a listener will notice and throws out the rest. In casual listening you won't miss it, but the loss is real.
+      Drag the slider and watch the same thing happen to a woven piece.
+    </p>
+  </div>
+
+  <div class="win compress">
+    <div class="win-bar"><span id="compressFile">data_woven_lossless.png</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="compress-grid">
+      <canvas id="compressCanvas" aria-label="The Data Woven textile image, shown at the resolution chosen with the slider"></canvas>
+      <div class="compress-controls">
+        <label for="compressRange">Detail discarded: <strong id="compressPct">0%</strong></label>
+        <input type="range" id="compressRange" min="0" max="99" value="0">
+        <p class="caption">
+          Under abundance, friction starts to signal presence. Zines, small runs and the copy passed hand to hand are
+          valued for the effort they cost. Ranci&egrave;re would call this a redistribution of the sensible, a claim on
+          parts of experience that automated production can't occupy.<a class="cite" href="#src-8">8</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================
+     7 MARGINS / EXPERIMENTS
+====================== -->
+<section id="margins" data-mode="collision" data-label="Margins">
+  <!-- floating responses pile up here while you look -->
+  <div class="whispers" id="whispers" aria-hidden="true"></div>
+
+  <h2><span class="num">7</span>Dispatches from the margins</h2>
+  <p class="prose">
+    The paper closes by predicting the values human creative culture will organize around once the middle is
+    generated. Each experiment below is a small art world where one of those values has already won. Sort them
+    by the value they speculate on, or open one to step inside. The longer you stay, the more the room starts
+    talking back.
+  </p>
+
+  <div class="filters" role="group" aria-label="Filter experiments by tendency">
+    <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="embodied" aria-pressed="false"><span class="n">1</span>Embodied process</button>
+    <button class="chip" data-filter="community" aria-pressed="false"><span class="n">2</span>Communities of practice</button>
+    <button class="chip" data-filter="provenance" aria-pressed="false"><span class="n">3</span>Provenance</button>
+    <button class="chip" data-filter="horizon" aria-pressed="false"><span class="n">4</span>Widening the horizon</button>
+    <button class="chip" data-filter="idiosyncrasy" aria-pressed="false"><span class="n">5</span>Productive idiosyncrasy</button>
+  </div>
+  <p class="filter-note" id="filterNote">Showing all ten scenes.</p>
+
+  <div class="gallery" id="gallery">
+
+    <a href="./website_experiments/brutalism_electronics/brutalism.html" class="card win" data-tendency="embodied">
+      <div class="win-bar"><span>brutalism.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/brutalism_main.webp" data-fallback="experiment_assets/brutalism_main.png" alt="Poster titled Analog Systems Architecture, Brutal Engineering, with exposed wiring diagrams" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Brutalist electronics</h3>
+        <p>Handwired circuits with no enclosures. Every solder joint stays visible as a record of a decision someone made.</p>
+        <span class="card-tag">Embodied process</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/textile_data/textile.html" class="card win" data-tendency="embodied">
+      <div class="win-bar"><span>textile.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/textile_main.webp" data-fallback="experiment_assets/textile_main.png" alt="A quilted textile data visualization with embroidered flowers and stitched labels" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Tactile infrastructures</h3>
+        <p>Data visualization done on a loom, after Giorgia Lupi's idea that data has a human face. Each knot took time, and the time is part of the reading.</p>
+        <span class="card-tag">Embodied process</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/harajuku_gore/harajuku.html" class="card win" data-tendency="community">
+      <div class="win-bar"><span>harajuku.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/harajuku_gore_main.webp" data-fallback="experiment_assets/harajuku_gore_main.png" alt="A pink lolita dress with anatomical details laid out on a steel tray" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Plastic wounds</h3>
+        <p>A gore-lolita fansite where a dress is laid out like a specimen. The rules come from the members, and the site warns outsiders off at the door.</p>
+        <span class="card-tag">Communities of practice</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/oldweb_sdv/oldwebsdv.html" class="card win" data-tendency="community">
+      <div class="win-bar"><span>oldwebsdv.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/oldweb_sdv_main.webp" data-fallback="experiment_assets/oldweb_sdv_main.png" alt="Pixel art server cabinet labeled SV-Farm Data Terminal" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Gardens between loading screens</h3>
+        <p>A farming-game fansite built like the 1990s web, guestbook and visitor counter included. In scenes like this, members value each other's effort over polish.</p>
+        <span class="card-tag">Communities of practice</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/hologram_digital_shrine/hologram.html" class="card win" data-tendency="provenance">
+      <div class="win-bar"><span>hologram.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/hologram_shrine.webp" data-fallback="experiment_assets/hologram_shrine.png" alt="A gilded digital altar with a holographic figure and glowing code panels" loading="lazy"></div>
+      <div class="card-body">
+        <h3>ALTAR//GLITCH</h3>
+        <p>A reliquary for data. The relics are worthless except for their stories of origin, so Benjamin's aura gets treated as a religion.</p>
+        <span class="card-tag">Provenance</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/indie_sculpture/indie.html" class="card win" data-tendency="provenance">
+      <div class="win-bar"><span>indie.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/indie_sculpture.webp" data-fallback="experiment_assets/indie_sculpture.png" alt="A gallery vitrine holding a split sculpture of a ship with neon signs" loading="lazy"></div>
+      <div class="card-body">
+        <h3>The gallery at the end of the engine</h3>
+        <p>An exhibition with wall labels, room numbers and collection credits. Here the label saying who made a piece, and how, carries most of its value.</p>
+        <span class="card-tag">Provenance</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/crispr_surreal/crispr.html" class="card win" data-tendency="horizon">
+      <div class="win-bar"><span>crispr.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/surreal_biodesign_main.webp" data-fallback="experiment_assets/surreal_biodesign_main.png" alt="A translucent chromosome filled with colorful double helices" loading="lazy"></div>
+      <div class="card-body">
+        <h3>CRISPR surrealism</h3>
+        <p>An archive of speculative specimens, half lab catalog and half dream journal. It treats the body as something still being written.</p>
+        <span class="card-tag">Widening the horizon</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/surreal_website/surrealism.html" class="card win" data-tendency="horizon">
+      <div class="win-bar"><span>surrealism.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/surrealism_main.webp" data-fallback="experiment_assets/surrealism_main.png" alt="A pixelated checkerboard room with a window opening onto a nebula" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Dreams in compression artifacts</h3>
+        <p>A checkerboard room left at a resolution too low to trust. Through the window is something the pixels can't hold.</p>
+        <span class="card-tag">Widening the horizon</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/glitch_zen/glitch.html" class="card win" data-tendency="idiosyncrasy">
+      <div class="win-bar"><span>glitch.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/glitch_zen_main.webp" data-fallback="experiment_assets/glitch_zen_main.png" alt="A dense maximalist collage around a meditating figure with kanji panels" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Zen for failing systems</h3>
+        <p>Koans for software that has stopped working. The error messages are the teaching.</p>
+        <span class="card-tag">Productive idiosyncrasy</span>
+      </div>
+    </a>
+
+    <a href="./website_experiments/experimental_graphic/graphic.html" class="card win" data-tendency="idiosyncrasy">
+      <div class="win-bar"><span>graphic.html</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="card-img"><img src="assets/experiments/graphic_main.webp" data-fallback="experiment_assets/graphic_main.png" alt="Type specimen poster reading adhesion fruits and Siracco with a misregistered alphabet" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Erratic grid systems</h3>
+        <p>A type foundry whose grids misbehave. Letterforms get cropped and misregistered on purpose, the opposite of an optimized layout.</p>
+        <span class="card-tag">Productive idiosyncrasy</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ======================
+     8 PRESENCE / THESIS
+====================== -->
+<section id="presence" data-mode="human" data-label="Your trace">
+  <h2><span class="num">8</span>The presence of a life</h2>
+
+  <div class="thesis-grid">
+    <div class="thesis">
+      <p class="thesis-text">
+        When the machine can make anything, making becomes an act of meaning rather than production. It's a claim that
+        a particular life, pressed against particular resistance at a particular moment, still matters. The value of
+        human creativity has always sat in the conditions of its making (embodiment, intention, community, time) more
+        than in the artifact. AI doesn't end creative culture. It makes clear what creative culture was for.
+      </p>
+      <p class="aside">
+        The sincerity of an apology doesn't depend on the originality of the phrase. It depends on an intending
+        person behind it.
+      </p>
+    </div>
+
+    <div class="win provenance">
+      <div class="win-bar"><span>your_trace.png</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <canvas id="traceCard" width="900" height="1200" aria-label="A drawing of the path your cursor took through this page, with the time, distance and pauses recorded"></canvas>
+      <div class="win-foot">
+        <p>The path your cursor took down the page. Circles mark where you hesitated.</p>
+        <button type="button" id="downloadTrace">Keep it</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================
+     WORKS CITED
+====================== -->
+<section id="cited" class="cited" data-mode="human" data-label="Works cited">
+  <h2>Works cited</h2>
+  <ol>
+    <li id="src-1">Agre, Philip. <em>Computation and Human Experience.</em> Cambridge University Press, 1997.</li>
+    <li id="src-2">Becker, Howard S. <em>Art Worlds.</em> 25th anniversary ed. University of California Press, 2008.</li>
+    <li id="src-3">Benjamin, Walter. &ldquo;The Work of Art in the Age of Its Technological Reproducibility.&rdquo; In <em>The Work of Art in the Age of Its Technological Reproducibility and Other Writings on Media</em>, 19&ndash;55. Belknap Press, 2008.</li>
+    <li id="src-4">Chiang, Ted. &ldquo;Why A.I. Isn't Going to Make Art.&rdquo; <em>The New Yorker</em>, August 31, 2024.</li>
+    <li id="src-5">Crawford, Kate. <em>The Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence.</em> Yale University Press, 2021.</li>
+    <li id="src-6">Dewey, John. &ldquo;The Act of Expression&rdquo; and &ldquo;The Expressive Object.&rdquo; In <em>Art as Experience</em>, 58&ndash;105. Perigee Books, 1934.</li>
+    <li id="src-7">O'Brien, Dave, and Lisa Ianni. &ldquo;New Forms of Distinction: How Contemporary Cultural Elites Understand &lsquo;Good&rsquo; Taste.&rdquo; <em>The Sociological Review</em> 71, no. 1 (2023): 201&ndash;220.</li>
+    <li id="src-8">Ranci&egrave;re, Jacques. &ldquo;The Aesthetic Revolution and Its Outcomes.&rdquo; <em>New Left Review</em> 14 (2002): 133&ndash;151.</li>
+    <li id="src-9">Sennett, Richard. <em>The Craftsman.</em> Yale University Press, 2008.</li>
+    <li id="src-10">Sterne, Jonathan. &ldquo;The MP3 as Cultural Artifact.&rdquo; <em>New Media &amp; Society</em> 8, no. 5 (2006): 825&ndash;842.</li>
+    <li id="src-11">Yanagi S&#333;etsu. &ldquo;What Is Folk Craft?&rdquo; and &ldquo;The Beauty of Miscellaneous Things.&rdquo; In <em>The Beauty of Everyday Things</em>, 7&ndash;33. Penguin, 2017.</li>
+  </ol>
+  <p class="colophon">
+    Written and built by Isabella Tedesco for NMDS 5352, AI Deception and Manipulation, Spring 2026.
+    Set entirely in IBM Plex: Mono for the machine, Serif for the human, Sans for everything in between.
+  </p>
+</section>
+
+</main>
+
+<!-- ======================
+     BOTTOM BAR: title, live trace, clock
+====================== -->
+<footer class="bar">
+  <a href="#hero" class="bar-title">What will art look like?</a>
+  <span class="bar-trace" id="tracelogText">00:00 &middot; 0.0 m &middot; 0 pauses</span>
+  <time class="bar-clock" id="clock"></time>
+</footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
