@@ -10,7 +10,7 @@ assets/
   experiments/   web-sized .webp copies of the ten gallery images (1.7 MB total)
   mean/          ten pre-averaged frames for "The average of every choice"
   make_mean_frames.py
-website_experiments/   (yours, unchanged)
+website_experiments/   the ten rebuilt experiment pages, each with its own img/ folder
 experiment_assets/     (yours, unchanged; used as a fallback)
 ```
 
@@ -29,3 +29,13 @@ python3 assets/make_mean_frames.py path/to/folder_with_the_original_pngs .
 ```
 
 That needs Pillow and NumPy. The frame order is listed in `SOURCES` in `script.js`.
+
+## The experiments
+
+Each folder in `website_experiments/` keeps its original page name, so the links from the main page still work. Every page now loads its pictures from its own `img/` folder (web-sized .webp copies, about 25 MB in total instead of roughly 520 MB). Once the new folders are in, the old `*_assets` folders inside each experiment aren't used any more. Keep them as originals or delete them.
+
+Several experiments remember things between visits (the garden, the blanket, guestbooks, the shrine's names, the riso edition). That's stored in the browser with localStorage, so it's per browser and nothing leaves the visitor's computer.
+
+Two of them work best on a local server (Live Server is fine) rather than opened straight from disk:
+- glitch_zen: changing real JPEG bytes needs the server. Opened from disk it falls back to sliding strips of the image.
+- experimental_graphic: prints still work from disk, but they won't be remembered after a reload.

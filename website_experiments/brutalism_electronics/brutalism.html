@@ -3,194 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BRUTALISM_ELECTRONICS</title>
+<title>BRUTALISM_ELECTRONICS // NODE_04</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;700;900&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<!-- External CSS -->
-  <link rel="stylesheet" href="brutalism.css">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brutalism.css">
 </head>
 <body>
 
-<div id="cursor"></div>
-<div id="cursor-dot"></div>
-<canvas id="wire-bg"></canvas>
+<!--
+  BRUTALISM_ELECTRONICS, 2041.
+  Most devices now are sealed generative appliances: you ask, they make,
+  you never see how. This collective builds the opposite. Through-hole
+  parts, exposed wiring, schematics published. The instrument on this page
+  makes no sound until you patch it yourself, and the "consumer" version
+  of the same patch comes with a lid you can't open.
+-->
 
-<!-- ═══ HEADER ═══ -->
-<header>
-  <span class="cm cm-tl"></span>
-  <span class="cm cm-tr"></span>
-  <span class="cm cm-bl"></span>
-  <span class="cm cm-br"></span>
+<a class="home-link" href="../../index.html">&larr; FIELD_GUIDE</a>
 
+<header class="hero">
   <div class="topbar">
-    <div class="topbar-id">BRUTALISM_ELECTRONICS // NODE_04</div>
-    <div class="status-cluster">
-      <span class="status-live"><span class="pulse"></span>SYS_ACTIVE</span>
-      <span>VCC: 9.0V</span>
-      <span>GND ⏚</span>
-      <span>CH_04 // 440Hz</span>
-    </div>
+    <span>BRUTALISM_ELECTRONICS // NODE_04 // HACKERSPACE BASEMENT</span>
+    <span class="status"><i class="pulse"></i> SYS_ACTIVE · VCC 9.0V · GND ⏚</span>
   </div>
-
+  <h1 class="hero-title"><span>BRUTAL</span><span class="red">ISM_EL</span><span>ECTRONICS</span></h1>
   <div class="hero-body">
-    <div class="eyebrow">HANDMADE ELECTRONICS / WEB BRUTALISM / OPEN SYSTEMS</div>
-    <h1 class="hero-title">
-      <span class="t1">BRUTAL</span>
-      <span class="t2">ISM_EL</span>
-      <span class="t3">ECTRONICS</span>
-    </h1>
-    <p class="hero-sub">
-      Raw materials. Exposed traces. No apology.<br>
-      <strong>Handmade circuit systems</strong> built at the intersection of <strong>brutalist architecture</strong> and <strong>physical computing</strong>. Every solder joint is a decision. Every wire is a statement.
+    <p>
+      A collective that builds instruments with the guts showing. By 2041 most devices are sealed generative
+      appliances: you ask, they produce, and there are no user-serviceable parts inside. We build the opposite.
+      Through-hole components, point-to-point wiring, dead-bug soldering, every schematic published.
     </p>
-    <div class="tags">
-      <span class="tag on">THROUGH-HOLE</span>
-      <span class="tag on">POINT-TO-POINT</span>
-      <span class="tag">PCB_RAW</span>
-      <span class="tag on">EXPOSED</span>
-      <span class="tag">NO_ENCLOSURES</span>
-      <span class="tag on">HANDWIRED</span>
-    </div>
+    <p>
+      Brutalist architecture left the concrete bare so you could see how the building stood up. We leave the
+      wires bare for the same reason. If you can see it, you can fix it. If you can fix it, it's yours.
+    </p>
   </div>
-
-  <div class="resistor-strip" id="hero-strip"></div>
+  <div class="tags">
+    <span class="tag on">THROUGH-HOLE</span><span class="tag on">POINT-TO-POINT</span><span class="tag">PERFBOARD</span>
+    <span class="tag on">NO_ENCLOSURES</span><span class="tag">REPAIR_CAFÉ: THURS</span><span class="tag on">OPEN_SCHEMATICS</span>
+  </div>
 </header>
 
-<!-- ═══ SIGNAL TAPE ═══ -->
-<div class="signal-tape">
-  <span class="tape-label">⬤ SIGNAL</span>
-  <div class="tape-overflow"><div class="tape-inner" id="tape-inner"></div></div>
-</div>
-
-<!-- ═══ MANIFESTO ═══ -->
-<section class="manifesto">
-  <div class="mani-left">
-    <div class="sec-eyebrow">MANIFESTO</div>
-    <h2 class="mani-head">THE RAW <em>CIRCUIT</em><br>IS THE<br>INTERFACE</h2>
-    <p class="mani-body">
-      We reject the smooth surfaces of consumer electronics. <strong>Brutalism demands honesty</strong> — let the structure be the aesthetic. PCB traces are not to be hidden. Wires are not shameful. The resistor is a beautiful object.<br><br>
-      Every component is <strong>through-hole, hand-placed, hand-soldered</strong>. We use perfboard when others use fabrication. We use wire when others use traces. We use <strong>physicality</strong> when the industry chose miniaturization.
+<!-- THE INSTRUMENT -->
+<section class="synth-section" id="synth">
+  <div class="sec-head">
+    <h2>NODE_04 <span class="red">// PATCH IT YOURSELF</span></h2>
+    <p>
+      A small modular synth in the Eurorack tradition. It makes no sound until you connect it.
+      Drag from a red output jack to a white input jack to run a cable. Click a cable to pull it out.
+      Start with <b>VCO → VCA → OUT</b>, then add the filter, then let the LFO move something.
     </p>
-    <div class="tags" style="margin-top:2rem">
-      <span class="tag on">ANALOG</span><span class="tag on">DEAD_BUG</span>
-      <span class="tag">SMD_REJECTED</span><span class="tag on">EXPOSED</span>
-    </div>
   </div>
-  <div class="mani-right">
-    <div class="p-card"><div class="p-corner"></div><div class="p-num">01</div>
-      <div class="p-title">PHASE_1 // SCHEMA</div>
-      <div class="p-desc">Hand-drawn schematic on gridded paper before any CAD. Intent must precede the tool.</div>
+
+  <div class="rack-wrap">
+    <div class="rack" id="rack">
+      <!-- POWER -->
+      <div class="module power">
+        <div class="m-name">PWR</div>
+        <button class="rocker" id="power" aria-pressed="false" aria-label="power switch"><span></span></button>
+        <div class="led" id="powerLed"></div>
+        <div class="m-note">9V DC</div>
+      </div>
+
+      <!-- VCO -->
+      <div class="module" data-mod="vco">
+        <div class="m-name">VCO</div>
+        <label class="knob-wrap">FREQ<input type="range" class="knob" id="vcoFreq" min="40" max="880" value="110"></label>
+        <div class="wave-sel" role="group" aria-label="VCO waveform">
+          <button data-w="sawtooth" class="on">SAW</button><button data-w="square">SQR</button><button data-w="triangle">TRI</button><button data-w="sine">SIN</button>
+        </div>
+        <div class="jacks"><span class="jack in" data-jack="vco.fm" title="FM in"></span><span class="jack out" data-jack="vco.out" title="out"></span></div>
+        <div class="jack-labels"><span>FM</span><span>OUT</span></div>
+      </div>
+
+      <!-- NOISE -->
+      <div class="module slim" data-mod="noise">
+        <div class="m-name">NOISE</div>
+        <div class="m-note">WHITE</div>
+        <div class="jacks"><span class="jack out" data-jack="noise.out" title="out"></span></div>
+        <div class="jack-labels"><span>OUT</span></div>
+      </div>
+
+      <!-- LFO -->
+      <div class="module" data-mod="lfo">
+        <div class="m-name">LFO</div>
+        <label class="knob-wrap">RATE<input type="range" class="knob" id="lfoRate" min="0.1" max="12" step="0.1" value="2"></label>
+        <div class="led blink" id="lfoLed"></div>
+        <div class="jacks"><span class="jack out" data-jack="lfo.out" title="CV out"></span></div>
+        <div class="jack-labels"><span>CV</span></div>
+      </div>
+
+      <!-- VCF -->
+      <div class="module" data-mod="vcf">
+        <div class="m-name">VCF</div>
+        <label class="knob-wrap">CUTOFF<input type="range" class="knob" id="vcfCut" min="80" max="6000" value="900"></label>
+        <label class="knob-wrap">RES<input type="range" class="knob" id="vcfRes" min="0.5" max="18" step="0.1" value="6"></label>
+        <div class="jacks"><span class="jack in" data-jack="vcf.in" title="audio in"></span><span class="jack in" data-jack="vcf.cv" title="cutoff CV"></span><span class="jack out" data-jack="vcf.out" title="out"></span></div>
+        <div class="jack-labels"><span>IN</span><span>CV</span><span>OUT</span></div>
+      </div>
+
+      <!-- VCA -->
+      <div class="module" data-mod="vca">
+        <div class="m-name">VCA</div>
+        <label class="knob-wrap">LEVEL<input type="range" class="knob" id="vcaLvl" min="0" max="1" step="0.01" value="0.7"></label>
+        <div class="jacks"><span class="jack in" data-jack="vca.in" title="audio in"></span><span class="jack in" data-jack="vca.cv" title="level CV"></span><span class="jack out" data-jack="vca.out" title="out"></span></div>
+        <div class="jack-labels"><span>IN</span><span>CV</span><span>OUT</span></div>
+      </div>
+
+      <!-- DELAY -->
+      <div class="module" data-mod="dly">
+        <div class="m-name">DELAY</div>
+        <label class="knob-wrap">TIME<input type="range" class="knob" id="dlyTime" min="0.05" max="0.9" step="0.01" value="0.3"></label>
+        <label class="knob-wrap">FDBK<input type="range" class="knob" id="dlyFb" min="0" max="0.85" step="0.01" value="0.45"></label>
+        <div class="jacks"><span class="jack in" data-jack="dly.in" title="in"></span><span class="jack out" data-jack="dly.out" title="out"></span></div>
+        <div class="jack-labels"><span>IN</span><span>OUT</span></div>
+      </div>
+
+      <!-- OUT -->
+      <div class="module out-mod" data-mod="out">
+        <div class="m-name">OUT</div>
+        <label class="knob-wrap">VOL<input type="range" class="knob" id="outVol" min="0" max="1" step="0.01" value="0.5"></label>
+        <div class="speaker" aria-hidden="true"></div>
+        <div class="jacks"><span class="jack in" data-jack="out.in" title="to speaker"></span></div>
+        <div class="jack-labels"><span>IN</span></div>
+      </div>
+
+      <svg class="cables" id="cables" aria-hidden="true"></svg>
+
+      <!-- the lid that consumer mode puts on -->
+      <div class="lid" id="lid" aria-hidden="true">
+        <div class="lid-inner">
+          <div class="lid-brand">SONA&nbsp;<span>one</span></div>
+          <div class="lid-orb"></div>
+          <p>Your perfect sound, generated.</p>
+          <p class="lid-fine">No user-serviceable parts inside. Opening voids warranty. Patch not available for inspection.</p>
+        </div>
+      </div>
     </div>
-    <div class="p-card"><div class="p-corner"></div><div class="p-num">02</div>
-      <div class="p-title">SYSTEM_CORE // MAPPING</div>
-      <div class="p-desc">Component arrangement dictated by signal flow. Shortest path wins. Routing is secondary to function.</div>
-    </div>
-    <div class="p-card"><div class="p-corner"></div><div class="p-num">03</div>
-      <div class="p-title">CHAOS_BAY // ASSEMBLY</div>
-      <div class="p-desc">Controlled disorder. Parts bins, solder fumes, oscilloscope probes. Process is visible in the final object.</div>
-    </div>
-    <div class="p-card"><div class="p-corner"></div><div class="p-num">04</div>
-      <div class="p-title">NETWORK_CONGESTION // TEST</div>
-      <div class="p-desc">Signal integrity measured, not assumed. Every node probed. The board speaks — you just need to listen.</div>
+
+    <div class="rack-side">
+      <div class="scope">
+        <div class="scope-lbl">CH1 // OUT // 1ms/div</div>
+        <canvas id="scope" width="560" height="220" aria-label="oscilloscope showing the output signal"></canvas>
+      </div>
+      <div class="readout" id="readout" aria-live="polite">POWER IS OFF. FLIP THE ROCKER, THEN PATCH.</div>
+      <div class="patchlist">
+        <div class="pl-title">PATCH SHEET <span id="cableCount">0 cables</span></div>
+        <ol id="patchList"><li class="muted">no cables yet</li></ol>
+      </div>
+      <div class="side-btns">
+        <button type="button" id="sealBtn" class="btn red">CONSUMER MODE (SEALED)</button>
+        <button type="button" id="clearBtn" class="btn">PULL ALL CABLES</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ GALLERY ═══ -->
+<!-- WHY -->
+<section class="manifesto">
+  <h2 class="mani-head">THE RAW <em>CIRCUIT</em><br>IS THE INTERFACE</h2>
+  <div class="mani-grid">
+    <div class="p-card"><span class="p-num">01</span><h3>SCHEMA FIRST</h3><p>Every build starts on graph paper. Intent before tool. The schematic is published before the first joint is soldered.</p></div>
+    <div class="p-card"><span class="p-num">02</span><h3>SHORTEST PATH</h3><p>Parts go where the signal needs them, so the layout tells you how the circuit works. Routing follows function, never looks.</p></div>
+    <div class="p-card"><span class="p-num">03</span><h3>CHAOS_BAY</h3><p>Parts bins, solder fumes, scope probes. The mess is part of the object. A patch cable you can see is a decision you can question.</p></div>
+    <div class="p-card"><span class="p-num">04</span><h3>REPAIR THURSDAYS</h3><p>Bring anything with a screw. If it's sealed with glue we'll photograph it for the wall of shame and help you anyway.</p></div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
 <section class="gallery">
   <div class="gallery-hdr">
-    <div>
-      <div class="sec-eyebrow">SYSTEM ARCHIVE</div>
-      <h2 class="gallery-title">BRUTALISM<br><span>ASSETS</span></h2>
-    </div>
-    <div class="gallery-meta">16 ASSETS // REV.04<br>B&amp;W + RED<br>BRUTALISM_ELECTRONICS</div>
+    <h2 class="gallery-title">SYSTEM<br><span>ARCHIVE</span></h2>
+    <p class="gallery-meta">16 DOCUMENTS // REV.19<br>B&amp;W + RED<br>CLICK TO INSPECT</p>
   </div>
-  <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
 </section>
 
-<!-- ═══ OSCILLOSCOPE ═══ -->
-<section class="osc-section">
-  <div class="osc-info">
-    <div class="sec-eyebrow">SIGNAL_ANALYSIS</div>
-    <h2 class="osc-title">FLOW<br><span>ANALY</span>SIS</h2>
-    <div class="spec-row"><span>FREQUENCY</span><span class="spec-val" id="freq-v">440 Hz</span></div>
-    <div class="spec-row"><span>AMPLITUDE</span><span class="spec-val">3.3 V</span></div>
-    <div class="spec-row"><span>WAVEFORM</span><span class="spec-val" id="wave-v">SQUARE</span></div>
-    <div class="spec-row"><span>IMPEDANCE</span><span class="spec-val">10 kΩ</span></div>
-    <div class="spec-row"><span>SAMPLE RATE</span><span class="spec-val">44.1 kHz</span></div>
-    <div class="spec-row" style="border-bottom:none"><span>PHASE</span><span class="spec-val">0°</span></div>
-    <div class="wave-btns">
-      <button class="wave-btn on" onclick="setWave('SQUARE',this)">SQR</button>
-      <button class="wave-btn" onclick="setWave('SINE',this)">SIN</button>
-      <button class="wave-btn" onclick="setWave('SAW',this)">SAW</button>
-      <button class="wave-btn" onclick="setWave('TRIANGLE',this)">TRI</button>
-      <button class="wave-btn" onclick="setWave('NOISE',this)">NSE</button>
-    </div>
-  </div>
-  <div class="osc-screen">
-    <div class="osc-lbl">CH1 // SIGNAL_MONITOR // 1ms/div // 1V/div</div>
-    <canvas id="osc-canvas"></canvas>
-    <div class="osc-read">TRIG:<span>AUTO</span> COUP:<span>DC</span> T:<span id="osc-t">0.0ms</span> V:<span id="osc-lv">1.65V</span></div>
-  </div>
-</section>
-
-<!-- ═══ RESISTOR SLIDERS ═══ -->
-<section class="sliders-section">
-  <div class="sliders-left">
-    <div class="sec-eyebrow">COMPONENT_CONTROL</div>
-    <h2>PHYSICAL<br><em>RESISTOR</em><br>INTERFACE</h2>
-    <p style="margin-top:1.5rem">Drag the sliders — each is a physical resistor control. Color bands update in real-time using IEC 60062 standard color coding.</p>
-    <div id="big-res"></div>
-  </div>
-  <div class="sliders-right" id="sliders-right"></div>
-</section>
-
-<!-- ═══ NETWORK ═══ -->
-<section class="network">
-  <div class="net-canvas-wrap"><canvas id="net-canvas"></canvas></div>
-  <div class="net-info">
-    <div class="sec-eyebrow">NETWORK_CONGESTION</div>
-    <div class="n-stat"><div class="n-num">2<em>4</em></div><div class="n-lbl">ACTIVE NODES</div></div>
-    <div class="n-stat"><div class="n-num"><em>8</em>8</div><div class="n-lbl">WIRE CONNECTIONS</div></div>
-    <div class="n-stat"><div class="n-num">4<em>4</em>0</div><div class="n-lbl">Hz BASE FREQUENCY</div></div>
-    <div class="n-stat"><div class="n-num"><em>∞</em></div><div class="n-lbl">SIGNAL PROPAGATION</div></div>
-    <p style="font-size:0.63rem;color:#444;line-height:1.9;margin-top:1rem;border-top:1px solid var(--grey-line);padding-top:1rem;">
-      Each node is a physical junction. Signals travel as voltage differentials. The network is the circuit. The circuit is the network.
-    </p>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div>
-    <div class="foot-brand">BRUTAL<span>ELECTRONICS</span></div>
-    <p class="foot-desc">Handmade circuit systems at the intersection of brutalist architecture and physical computing. Every solder joint is a decision.</p>
-    <div class="resistor-strip" id="foot-strip" style="padding:1.5rem 0 0;background:transparent;border:none;margin-top:2rem;"></div>
-  </div>
-  <div>
-    <div class="foot-col-title">SYSTEM_MAP</div>
-    <ul class="foot-links">
-      <li>SCHEMA</li><li>PHASE_1</li><li>SYSTEM_CORE</li>
-      <li>CHAOS_BAY</li><li>NETWORK</li><li>COMPONENTS</li>
-    </ul>
-  </div>
-  <div>
-    <div class="foot-col-title">OUTPUT</div>
-    <ul class="foot-links">
-      <li>DOCUMENTATION</li><li>SCHEMATICS</li>
-      <li>BILL OF MATERIALS</li><li>GERBER FILES</li><li>SOURCE CODE</li>
-    </ul>
-  </div>
+<footer class="foot">
+  <div><span class="foot-brand">BRUTAL<span>ELECTRONICS</span></span><p>Handmade instruments, open schematics, no enclosures. Est. 2026 as a zine, a hackerspace by 2033.</p></div>
+  <div><span class="foot-col">BOM // NODE_04</span><p>1× TL074 · 2× LM13700 · 1× PT2399 · 14× jacks · 9V · a lot of solder</p></div>
+  <div><span class="foot-col">ELSEWHERE</span><p><a href="../../index.html">back to the field guide</a></p></div>
 </footer>
-<div class="foot-bottom">
-  <span>BRUTALISM_ELECTRONICS // NODE_04 // REV.2026</span>
-  <span>HANDMADE // OPEN SOURCE // NO ENCLOSURES</span>
-  <span>GND ⏚ // VCC 9V</span>
+
+<div class="lightbox" id="lightbox" hidden>
+  <figure role="dialog" aria-modal="true" aria-labelledby="lbCap">
+    <button id="lbClose" class="btn">CLOSE ✕</button>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
 </div>
 
 <script src="brutalism.js"></script>
-
 </body>
 </html>

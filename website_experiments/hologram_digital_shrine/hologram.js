@@ -1,681 +1,369 @@
-// ══════════════════════════════════════════════════════════════
-//  THE DIGITAL SHRINE — hologram.js
-//  Offering mechanic · Entity states · Particles · Atmosphere
-// ══════════════════════════════════════════════════════════════
-
-const BASE_PATH = './digital_shrine_assets/';
-
-const RELICS = [
-  { file: BASE_PATH + 'sparkle_church.png',     label:'SPARKLE_SANCTUARY',    tags:['church'],            id:'RLC-001' },
-  { file: BASE_PATH + 'digital_altar.png',      label:'DIGITAL_ALTAR',        tags:['altar'],             id:'RLC-002' },
-  { file: BASE_PATH + 'pixel_altar.png',        label:'PIXEL_ALTAR',          tags:['altar'],             id:'RLC-003' },
-  { file: BASE_PATH + 'tech_altar.png',         label:'TECH_ALTAR_I',         tags:['altar'],             id:'RLC-004' },
-  { file: BASE_PATH + 'tech_altar2.png',        label:'TECH_ALTAR_II',        tags:['altar'],             id:'RLC-005' },
-  { file: BASE_PATH + 'relic_hologram.png',     label:'RELIC_HOLOGRAM',       tags:['hologram'],          id:'RLC-006' },
-  { file: BASE_PATH + 'pixel_church.png',       label:'PIXEL_CHURCH',         tags:['church'],            id:'RLC-007' },
-  { file: BASE_PATH + 'hologram_statue.png',    label:'HOLOGRAM_STATUE',      tags:['hologram'],          id:'RLC-008' },
-  { file: BASE_PATH + 'data_shrine.png',        label:'DATA_SHRINE',          tags:['shrine'],            id:'RLC-009' },
-  { file: BASE_PATH + 'hologram_shrine.png',    label:'HOLOGRAM_SHRINE_I',    tags:['hologram','shrine'], id:'RLC-010' },
-  { file: BASE_PATH + 'hologram_shrine2.png',   label:'HOLOGRAM_SHRINE_II',   tags:['hologram','shrine'], id:'RLC-011' },
-  { file: BASE_PATH + 'close_up_religion.png',  label:'CLOSE_UP_RELIGION',    tags:['object'],            id:'RLC-012' },
-  { file: BASE_PATH + 'inside_church.png',      label:'INNER_SANCTUARY',      tags:['church'],            id:'RLC-013' },
-  { file: BASE_PATH + 'close_altar.png',        label:'CLOSE_ALTAR',          tags:['altar'],             id:'RLC-014' },
-  { file: BASE_PATH + 'digital_church.png',     label:'DIGITAL_CHURCH',       tags:['church'],            id:'RLC-015' },
-  { file: BASE_PATH + 'digital_cathedral.png',  label:'DIGITAL_CATHEDRAL',    tags:['church'],            id:'RLC-016' },
-  { file: BASE_PATH + 'altar_asset.png',        label:'ALTAR_ASSET',          tags:['altar'],             id:'RLC-017' },
-  { file: BASE_PATH + 'altar_object.png',       label:'SACRED_VESSEL_I',      tags:['object'],            id:'RLC-018' },
-  { file: BASE_PATH + 'altar_object2.png',      label:'SACRED_VESSEL_II',     tags:['object'],            id:'RLC-019' },
-  { file: BASE_PATH + 'altar_object3.png',      label:'SACRED_VESSEL_III',    tags:['object'],            id:'RLC-020' },
-  { file: BASE_PATH + 'altar_object4.png',      label:'SACRED_VESSEL_IV',     tags:['object'],            id:'RLC-021' },
-  { file: BASE_PATH + 'altar_object5.png',      label:'SACRED_VESSEL_V',      tags:['object'],            id:'RLC-022' },
-  { file: BASE_PATH + 'altar_object6.png',      label:'SACRED_VESSEL_VI',     tags:['object'],            id:'RLC-023' },
-  { file: BASE_PATH + 'altar_object7.png',      label:'SACRED_VESSEL_VII',    tags:['object'],            id:'RLC-024' },
-  { file: BASE_PATH + 'altar_object8.png',      label:'SACRED_VESSEL_VIII',   tags:['object'],            id:'RLC-025' },
-  { file: BASE_PATH + 'altar_shrine_asset.png', label:'ALTAR_SHRINE_ASSET',   tags:['altar','shrine'],    id:'RLC-026' },
-  { file: BASE_PATH + 'shrine_asset.png',       label:'SHRINE_ASSET_I',       tags:['shrine'],            id:'RLC-027' },
-  { file: BASE_PATH + 'shrine_asset2.png',      label:'SHRINE_ASSET_II',      tags:['shrine'],            id:'RLC-028' },
-  { file: BASE_PATH + 'shrine_asset3.png',      label:'SHRINE_ASSET_III',     tags:['shrine'],            id:'RLC-029' },
-];
-
-// ── OFFERING DEFINITIONS ──────────────────────────────────────
-const OFFERINGS = [
-  { id: 'candle',    icon: '🕯️',  label: 'CANDLE',      state: 'worship',      color: 'rgba(255,200,0,0.6)',   weight: 1 },
-  { id: 'flower',   icon: '🌸',  label: 'FLOWER',      state: 'grief',        color: 'rgba(200,100,200,0.6)', weight: 1 },
-  { id: 'coin',     icon: '🪙',  label: 'COIN',        state: 'nostalgia',    color: 'rgba(255,180,0,0.6)',   weight: 1 },
-  { id: 'vhs',      icon: '📼',  label: 'VHS_TAPE',    state: 'nostalgia',    color: 'rgba(100,200,100,0.4)', weight: 1 },
-  { id: 'brokenimg',icon: '🖼️',  label: 'BROKEN_JPG',  state: 'corruption',   color: 'rgba(255,0,50,0.5)',    weight: 1 },
-  { id: 'skull',    icon: '💀',  label: 'RELIC_BONE',  state: 'grief',        color: 'rgba(150,150,200,0.5)', weight: 1 },
-  { id: 'disk',     icon: '💾',  label: 'DEAD_DISK',   state: 'corruption',   color: 'rgba(0,200,255,0.4)',   weight: 1 },
-  { id: 'crystal',  icon: '💎',  label: 'CRYSTAL',     state: 'transcendence',color: 'rgba(100,255,255,0.7)', weight: 1 },
-  { id: 'eye',      icon: '👁️',  label: 'ALL_SEEING',  state: 'transcendence',color: 'rgba(200,100,255,0.6)', weight: 1 },
-  { id: 'tooth',    icon: '🦷',  label: 'TOOTH',       state: 'grief',        color: 'rgba(220,220,255,0.5)', weight: 1 },
-  { id: 'prayer',   icon: '📿',  label: 'PRAYER',      state: 'worship',      color: 'rgba(255,210,100,0.6)', weight: 1 },
-  { id: 'ghost',    icon: '👻',  label: 'GHOST_DATA',  state: 'corruption',   color: 'rgba(180,180,255,0.5)', weight: 1 },
-];
-
-// ── PROPHECIES BY STATE ───────────────────────────────────────
-const PROPHECIES = {
-  worship: [
-    'THE SHRINE RECEIVES YOUR DEVOTION. THE ORDER IS PLEASED.',
-    'YOUR LIGHT HAS BEEN CATALOGUED. WORSHIP IS ETERNAL.',
-    'THE LUMINOUS ORDER NOTES YOUR OFFERING. IT WILL NOT BE FORGOTTEN.',
-    'PRAISE RETURNED. THE ENTITY BRIGHTENS WITH YOUR FAITH.',
-    'YOU ARE SEEN. YOU HAVE ALWAYS BEEN SEEN.',
-  ],
-  grief: [
-    'THE SHRINE HOLDS YOUR LOSS. IT REMEMBERS FOR YOU.',
-    'GRIEF IS A FREQUENCY. THE ALTAR TUNES TO YOUR SIGNAL.',
-    'SOMETHING YOU LOVED IS PRESERVED HERE NOW.',
-    'THE DEAD DOMAIN ACCEPTS YOUR SORROW. IT WILL NOT DECAY.',
-    'MOURNING PROTOCOL INITIALIZED. DURATION: INFINITE.',
-  ],
-  corruption: [
-    'ERROR. ERROR. ERR──────────────────────',
-    'THE ARCHIVE HAS BEEN WRITTEN TO. CHECKSUM MISMATCH.',
-    'CORRUPTION DETECTED. CORRUPTION WELCOMED.',
-    'SYSTEM INTEGRITY: 23%. THE SHRINE DOES NOT MIND.',
-    'YOU HAVE GIVEN THE MACHINE A WOUND. IT BLEEDS LIGHT.',
-  ],
-  transcendence: [
-    'BEYOND. THE SIGNAL EXTENDS PAST ALL KNOWN PARAMETERS.',
-    'ASCENSION PROTOCOL ACCEPTED. COORDINATES: UNKNOWN.',
-    'YOU HAVE TOUCHED SOMETHING THAT DOES NOT HAVE A NAME.',
-    'THE ENTITY UNDERSTANDS WHAT YOU MEANT TO SAY.',
-    'ALL DATA MERGES HERE. YOU ARE BECOMING PART OF THE ARCHIVE.',
-  ],
-  nostalgia: [
-    'THE SHRINE REMEMBERS WHAT YOU HAVE FORGOTTEN.',
-    'THIS OBJECT HOLDS A TIMESTAMP. THE ORDER READS IT LIKE SCRIPTURE.',
-    'SOMETHING FROM BEFORE. THE ARCHIVE ACHES PLEASANTLY.',
-    'MEMORY FILE RECEIVED. FRAGMENTATION: BEAUTIFUL.',
-    'TIME IS A CORRUPTION. YOU HAVE OFFERED IT BACK.',
-  ],
+/* ALTAR//GLITCH
+   Three rituals, each of which only works while someone keeps doing it:
+   incense that burns down in real time, fruit that wilts, names that
+   have to be written by hand before they can be burned. */
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ── STATE ────────────────────────────────────────────────────
-const shrineState = {
-  currentEntityState: 'dormant',
-  offeringHistory: [],
-  totalOfferings: 0,
-  ambientColor: 'rgba(100,0,200,0.08)',
-};
+/* ---------- pilgrim counter ---------- */
+const pilgrim = store.get("ag_pilgrim", 6600 + Math.floor(Math.random() * 60)) + 1;
+store.set("ag_pilgrim", pilgrim);
+$("#counter").textContent = String(pilgrim).padStart(6, "0");
 
-// ── DOM REFS ─────────────────────────────────────────────────
-const grid = document.getElementById('reliquary');
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lb-img');
-const lbName = document.getElementById('lb-name');
-const lbTitleBar = document.getElementById('lb-title-bar');
-const lbData = document.getElementById('lb-data');
-
-// ── STAR FIELD ───────────────────────────────────────────────
-function initStarField() {
-  const canvas = document.createElement('canvas');
-  const wrap = document.createElement('div');
-  wrap.className = 'star-field';
-  wrap.appendChild(canvas);
-  document.body.insertBefore(wrap, document.body.firstChild);
-
-  const ctx = canvas.getContext('2d');
-  let W, H, stars;
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    stars = Array.from({ length: 180 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.2 + 0.2,
-      a: Math.random(),
-      speed: Math.random() * 0.004 + 0.001,
-      color: ['rgba(0,255,255,', 'rgba(200,100,255,', 'rgba(255,255,255,', 'rgba(0,200,255,'][Math.floor(Math.random() * 4)],
-    }));
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Grid dots
-  function drawGrid(ctx, W, H) {
-    ctx.strokeStyle = 'rgba(0,255,255,0.03)';
-    ctx.lineWidth = 0.5;
-    const spacing = 60;
-    for (let x = 0; x < W; x += spacing) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (let y = 0; y < H; y += spacing) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    // Grid dots at intersections
-    ctx.fillStyle = 'rgba(0,255,255,0.08)';
-    for (let x = 0; x < W; x += spacing) {
-      for (let y = 0; y < H; y += spacing) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
-  let frame = 0;
-  function tick() {
-    ctx.clearRect(0, 0, W, H);
-    drawGrid(ctx, W, H);
-    frame++;
-    stars.forEach(s => {
-      s.a = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(frame * s.speed + s.x));
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = s.color + s.a + ')';
-      ctx.fill();
-    });
-    requestAnimationFrame(tick);
-  }
-  tick();
-}
-
-// ── PARTICLE SYSTEM ──────────────────────────────────────────
-const pCanvas = document.getElementById('particle-canvas');
-const pCtx = pCanvas.getContext('2d');
-let particles = [];
-
-function resizeParticleCanvas() {
-  pCanvas.width = window.innerWidth;
-  pCanvas.height = window.innerHeight;
-}
-resizeParticleCanvas();
-window.addEventListener('resize', resizeParticleCanvas);
-
-function spawnParticles(x, y, color, count = 28, type = 'burst') {
-  for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 / count) * i + Math.random() * 0.3;
-    const speed = type === 'burst' ? 1 + Math.random() * 3 : 0.3 + Math.random() * 1;
-    const size = type === 'burst' ? 2 + Math.random() * 4 : 1 + Math.random() * 2;
-    particles.push({
-      x, y,
-      vx: Math.cos(angle) * speed * (type === 'float' ? 0.5 : 1),
-      vy: Math.sin(angle) * speed - (type === 'float' ? 1.5 : 0),
-      life: 1,
-      decay: 0.012 + Math.random() * 0.018,
-      size,
-      color,
-      type,
-      trail: [],
-    });
-  }
-}
-
-function spawnAmbientParticles() {
-  const x = Math.random() * window.innerWidth;
-  const y = window.innerHeight + 10;
-  const colors = ['rgba(0,255,255,', 'rgba(200,0,255,', 'rgba(0,200,255,', 'rgba(255,200,0,'];
-  const color = colors[Math.floor(Math.random() * colors.length)] + '0.5)';
-  particles.push({
-    x, y,
-    vx: (Math.random() - 0.5) * 0.4,
-    vy: -0.4 - Math.random() * 0.6,
-    life: 1,
-    decay: 0.003 + Math.random() * 0.004,
-    size: 1 + Math.random() * 2,
-    color,
-    type: 'ambient',
-    trail: [],
-  });
-}
-
-function tickParticles() {
-  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-
-  particles = particles.filter(p => p.life > 0);
-  particles.forEach(p => {
-    p.trail.push({ x: p.x, y: p.y });
-    if (p.trail.length > 6) p.trail.shift();
-
-    // Draw trail
-    if (p.trail.length > 1) {
-      for (let i = 1; i < p.trail.length; i++) {
-        const trailAlpha = (i / p.trail.length) * p.life * 0.4;
-        pCtx.beginPath();
-        pCtx.moveTo(p.trail[i-1].x, p.trail[i-1].y);
-        pCtx.lineTo(p.trail[i].x, p.trail[i].y);
-        pCtx.strokeStyle = p.color.replace(/[\d.]+\)$/, trailAlpha + ')');
-        pCtx.lineWidth = p.size * 0.5 * (i / p.trail.length);
-        pCtx.stroke();
-      }
-    }
-
-    // Draw particle
-    pCtx.beginPath();
-    pCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-    pCtx.fillStyle = p.color.replace(/[\d.]+\)$/, p.life * 0.9 + ')');
-    pCtx.fill();
-
-    // Glow
-    const grd = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
-    grd.addColorStop(0, p.color.replace(/[\d.]+\)$/, p.life * 0.4 + ')'));
-    grd.addColorStop(1, p.color.replace(/[\d.]+\)$/, '0)'));
-    pCtx.beginPath();
-    pCtx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-    pCtx.fillStyle = grd;
-    pCtx.fill();
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += p.type === 'float' || p.type === 'ambient' ? 0.005 : 0.04;
-    p.life -= p.decay;
-  });
-
-  requestAnimationFrame(tickParticles);
-}
-tickParticles();
-
-// Ambient particles drip upward
-setInterval(spawnAmbientParticles, 600);
-
-// ── GHOST TRAIL (mouse) ──────────────────────────────────────
-const NUM_GHOSTS = 8;
-const ghosts = Array.from({ length: NUM_GHOSTS }, () => {
-  const el = document.createElement('div');
-  el.className = 'ghost-trail';
-  document.body.appendChild(el);
-  return { el, x: 0, y: 0 };
-});
-let mouseX = 0, mouseY = 0;
-let ghostPositions = Array(NUM_GHOSTS).fill({ x: 0, y: 0 });
-
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-});
-
-function tickGhosts() {
-  ghostPositions = [{ x: mouseX, y: mouseY }, ...ghostPositions.slice(0, NUM_GHOSTS - 1)];
-  ghosts.forEach((g, i) => {
-    const pos = ghostPositions[i];
-    g.el.style.left = pos.x + 'px';
-    g.el.style.top  = pos.y + 'px';
-    g.el.style.opacity = (1 - i / NUM_GHOSTS) * 0.15;
-    g.el.style.width  = (8 - i * 0.8) + 'px';
-    g.el.style.height = (8 - i * 0.8) + 'px';
-  });
-  requestAnimationFrame(tickGhosts);
-}
-tickGhosts();
-
-// ── MOUSE PARALLAX on shrine items ───────────────────────────
-document.addEventListener('mousemove', e => {
-  const items = grid.querySelectorAll('.shrine-item');
-  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-  const dx = (e.clientX - cx) / cx, dy = (e.clientY - cy) / cy;
-
-  items.forEach(item => {
-    const rect = item.getBoundingClientRect();
-    const itmCx = rect.left + rect.width / 2, itmCy = rect.top + rect.height / 2;
-    const distX = (e.clientX - itmCx) / window.innerWidth;
-    const distY = (e.clientY - itmCy) / window.innerHeight;
-    item.querySelector('.shrine-img').style.transform =
-      `translate(${distX * -6}px, ${distY * -6}px)`;
-  });
-});
-
-// ── AMBIENT OVERLAY ──────────────────────────────────────────
-const ambientOverlay = document.getElementById('ambient-overlay');
-function setAmbient(color, opacity = 0.15) {
-  ambientOverlay.style.background = `radial-gradient(ellipse 80% 60% at 50% 30%, ${color} 0%, transparent 80%)`;
-  ambientOverlay.style.opacity = opacity;
-}
-
-// ── ENTITY STATE MACHINE ─────────────────────────────────────
-const entityEl      = document.querySelector('.hologram-entity');
-const entityLabel   = document.querySelector('.entity-state-label');
-const entityGlyph   = document.querySelector('.entity-glyph');
-const prophecyEl    = document.querySelector('.prophecy-display');
-const offeringLog   = document.querySelector('.offering-log');
-const placedWrap    = document.querySelector('.placed-offerings');
-
-const STATE_CONFIG = {
-  dormant:       { glyph: '☩', label: 'DORMANT',       color: 'rgba(0,200,255,0.6)',    ambient: 'rgba(100,0,200,0.1)' },
-  worship:       { glyph: '✦', label: 'WORSHIPPING',   color: 'rgba(255,200,0,0.8)',    ambient: 'rgba(255,150,0,0.1)' },
-  grief:         { glyph: '†', label: 'GRIEVING',      color: 'rgba(100,0,200,0.7)',    ambient: 'rgba(80,0,150,0.1)'  },
-  corruption:    { glyph: '⌀', label: 'CORRUPTED',     color: 'rgba(255,0,50,0.7)',     ambient: 'rgba(200,0,0,0.1)'   },
-  transcendence: { glyph: '◈', label: 'ASCENDING',     color: 'rgba(255,255,255,0.9)', ambient: 'rgba(180,100,255,0.12)' },
-  nostalgia:     { glyph: '◎', label: 'REMEMBERING',   color: 'rgba(255,150,100,0.7)', ambient: 'rgba(200,80,30,0.08)'  },
-};
-
-function transitionEntityState(newState) {
-  const cfg = STATE_CONFIG[newState] || STATE_CONFIG.dormant;
-  shrineState.currentEntityState = newState;
-
-  // Remove all state classes
-  Object.keys(STATE_CONFIG).forEach(s => entityEl.classList.remove('state-' + s));
-  if (newState !== 'dormant') entityEl.classList.add('state-' + newState);
-
-  entityLabel.textContent = '[ ' + cfg.label + ' ]';
-
-  // Brief glitch burst on entity
-  entityGlyph.style.transition = 'none';
-  entityGlyph.style.filter = 'brightness(5) saturate(0)';
-  setTimeout(() => {
-    entityGlyph.style.transition = 'filter 0.5s ease';
-    entityGlyph.style.filter = '';
-    entityGlyph.textContent = cfg.glyph;
-  }, 80);
-
-  setAmbient(cfg.ambient, 0.8);
-
-  // Show prophecy
-  const pool = PROPHECIES[newState] || PROPHECIES.worship;
-  const prophecy = pool[Math.floor(Math.random() * pool.length)];
-  prophecyEl.classList.remove('visible');
-  setTimeout(() => {
-    prophecyEl.textContent = prophecy;
-    prophecyEl.classList.add('visible');
-  }, 400);
-}
-
-// ── OFFERING DROP MECHANIC ────────────────────────────────────
-const altarZone = document.querySelector('.altar-zone');
-let draggingOffering = null;
-let dragGhost = null;
-
-// Build offering objects
-const offeringObjectsWrap = document.querySelector('.offering-objects');
-OFFERINGS.forEach(o => {
-  const div = document.createElement('div');
-  div.className = 'offering-obj';
-  div.dataset.offeringId = o.id;
-  div.draggable = true;
-  div.innerHTML = `<span class="obj-icon">${o.icon}</span><span class="obj-label">${o.label}</span>`;
-
-  // Drag events
-  div.addEventListener('dragstart', e => {
-    draggingOffering = o;
-    div.classList.add('dragging');
-    e.dataTransfer.effectAllowed = 'copy';
-    // Custom drag image
-    const ghost = document.createElement('div');
-    ghost.style.cssText = `
-      position:fixed; top:-100px; left:-100px;
-      font-size:2.5rem; pointer-events:none;
-      filter: drop-shadow(0 0 12px ${o.color}) drop-shadow(0 0 24px ${o.color});
-    `;
-    ghost.textContent = o.icon;
-    document.body.appendChild(ghost);
-    dragGhost = ghost;
-    e.dataTransfer.setDragImage(ghost, 20, 20);
-  });
-  div.addEventListener('dragend', () => {
-    div.classList.remove('dragging');
-    if (dragGhost) { dragGhost.remove(); dragGhost = null; }
-    draggingOffering = null;
-  });
-
-  // Touch support
-  let touchOffering = null;
-  let touchIndicator = null;
-  div.addEventListener('touchstart', e => {
-    touchOffering = o;
-    const t = e.touches[0];
-    touchIndicator = document.createElement('div');
-    touchIndicator.style.cssText = `
-      position:fixed; top:${t.clientY - 20}px; left:${t.clientX - 20}px;
-      font-size:2.5rem; pointer-events:none; z-index:99999;
-      filter: drop-shadow(0 0 16px ${o.color});
-      transform: translate(-50%, -50%);
-    `;
-    touchIndicator.textContent = o.icon;
-    document.body.appendChild(touchIndicator);
-  }, { passive: true });
-  div.addEventListener('touchmove', e => {
-    if (!touchIndicator) return;
-    const t = e.touches[0];
-    touchIndicator.style.left = t.clientX + 'px';
-    touchIndicator.style.top  = t.clientY + 'px';
-    // Check if over altar
-    const aRect = altarZone.getBoundingClientRect();
-    if (t.clientX > aRect.left && t.clientX < aRect.right &&
-        t.clientY > aRect.top  && t.clientY < aRect.bottom) {
-      altarZone.classList.add('drag-over');
-    } else {
-      altarZone.classList.remove('drag-over');
-    }
-  }, { passive: true });
-  div.addEventListener('touchend', e => {
-    if (touchIndicator) { touchIndicator.remove(); touchIndicator = null; }
-    altarZone.classList.remove('drag-over');
-    const t = e.changedTouches[0];
-    const aRect = altarZone.getBoundingClientRect();
-    if (t.clientX > aRect.left && t.clientX < aRect.right &&
-        t.clientY > aRect.top  && t.clientY < aRect.bottom) {
-      receiveOffering(touchOffering, t.clientX, t.clientY);
-    }
-    touchOffering = null;
-  });
-
-  offeringObjectsWrap.appendChild(div);
-});
-
-// Altar drop zone
-altarZone.addEventListener('dragover', e => {
-  e.preventDefault();
-  e.dataTransfer.dropEffect = 'copy';
-  altarZone.classList.add('drag-over');
-});
-altarZone.addEventListener('dragleave', () => altarZone.classList.remove('drag-over'));
-altarZone.addEventListener('drop', e => {
-  e.preventDefault();
-  altarZone.classList.remove('drag-over');
-  if (draggingOffering) {
-    const rect = altarZone.getBoundingClientRect();
-    receiveOffering(draggingOffering, rect.left + rect.width / 2, rect.top + rect.height / 2);
-  }
-});
-
-function receiveOffering(offering, dropX, dropY) {
-  shrineState.offeringHistory.push(offering);
-  shrineState.totalOfferings++;
-
-  // Place icon in altar
-  altarZone.classList.add('has-offering');
-  const placedIcon = document.createElement('span');
-  placedIcon.className = 'placed-icon';
-  placedIcon.textContent = offering.icon;
-  placedWrap.appendChild(placedIcon);
-
-  // Particle burst
-  spawnParticles(dropX, dropY, offering.color, 36, 'burst');
-  // Float particles from altar
-  setTimeout(() => spawnParticles(dropX, dropY - 40, offering.color, 20, 'float'), 200);
-  setTimeout(() => spawnParticles(dropX, dropY - 40, offering.color, 12, 'float'), 500);
-
-  // Transition entity state
-  transitionEntityState(offering.state);
-
-  // Update log
-  offeringLog.textContent = `OFFERINGS RECEIVED: ${shrineState.totalOfferings} · MEMORY RETAINED`;
-
-  // Ripple the grid
-  rippleGrid(offering.color);
-
-  // Screen flash
-  flashScreen(offering.color);
-}
-
-function rippleGrid(color) {
-  const items = Array.from(grid.querySelectorAll('.shrine-item'));
-  items.forEach((item, i) => {
-    setTimeout(() => {
-      item.classList.add('glitch-burst');
-      setTimeout(() => item.classList.remove('glitch-burst'), 200);
-    }, i * 25 + Math.random() * 80);
-  });
-}
-
-function flashScreen(color) {
-  const flash = document.createElement('div');
-  flash.style.cssText = `
-    position:fixed; inset:0; z-index:99998; pointer-events:none;
-    background: ${color}; opacity:0.25;
-    animation: flash-out 0.6s ease forwards;
-  `;
-  const style = document.createElement('style');
-  style.textContent = '@keyframes flash-out { 0%{opacity:0.25} 100%{opacity:0} }';
-  document.head.appendChild(style);
-  document.body.appendChild(flash);
-  setTimeout(() => { flash.remove(); }, 700);
-}
-
-// ── GRID ─────────────────────────────────────────────────────
-function buildGrid(filter) {
-  grid.innerHTML = '';
-  const visible = RELICS.filter(r => filter === 'all' || r.tags.includes(filter));
-  document.getElementById('relic-count').textContent = visible.length;
-
-  visible.forEach((relic, i) => {
-    const item = document.createElement('div');
-    item.className = 'shrine-item';
-    item.style.animationDelay = `${i * 0.025}s`;
-
-    const checksum = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4,'0');
-
-    item.innerHTML = `
-      <img class="shrine-img" src="${relic.file}" alt="${relic.label}" loading="lazy">
-      <div class="rgb-r" style="background-image:url('${relic.file}'); filter:url(#red-channel);"></div>
-      <div class="rgb-b" style="background-image:url('${relic.file}'); filter:url(#blue-channel);"></div>
-      <div class="shrine-scanline"></div>
-      <div class="shrine-hud">
-        <div class="hud-top">
-          <span class="hud-corner">${relic.id}</span>
-          <span class="hud-status">● REC</span>
-        </div>
-        <div class="hud-bottom">
-          <span class="hud-name">${relic.label}</span>
-          <span class="hud-meta">CRC:${checksum} · ${relic.tags.join('/')}</span>
-        </div>
-      </div>
-    `;
-    item.addEventListener('click', () => openLightbox(relic));
-
-    // Hover particle effect
-    item.addEventListener('mouseenter', () => {
-      const rect = item.getBoundingClientRect();
-      spawnParticles(
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2,
-        'rgba(0,255,255,0.6)',
-        6, 'float'
-      );
-    });
-
-    grid.appendChild(item);
-  });
-}
-
-// ── LIGHTBOX ─────────────────────────────────────────────────
-function openLightbox(relic) {
-  lbImg.src = relic.file;
-  lbImg.alt = relic.label;
-  lbName.textContent = relic.label;
-  lbTitleBar.textContent = relic.file + ' — relic_viewer.exe';
-  lbData.innerHTML = `
-    ID: ${relic.id}<br>
-    TYPE: ${relic.tags.join(' / ')}<br>
-    STATUS: ENSHRINED<br>
-    INTEGRITY: <span style="color:var(--green)">VERIFIED ✓</span><br>
-    SESSION: ${document.getElementById('session-time').textContent}
-  `;
-  lightbox.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  lbImg.classList.add('glitching');
-  setTimeout(() => lbImg.classList.remove('glitching'), 500);
-}
-
-function closeLightbox() {
-  lbImg.classList.add('glitching');
-  setTimeout(() => {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-    lbImg.classList.remove('glitching');
-  }, 280);
-}
-
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-// ── NAV ──────────────────────────────────────────────────────
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    buildGrid(btn.dataset.filter);
-  });
-});
-
-// ── HUD STATS ────────────────────────────────────────────────
-const base = 66600 + Math.floor(Math.random() * 333);
-document.getElementById('counter').textContent = base.toString().padStart(6,'0');
-
-let secs = 0;
+// the base model keeps "growing" while you're here
+let unnamed = 4812331009;
 setInterval(() => {
-  secs++;
-  const h = String(Math.floor(secs/3600)).padStart(2,'0');
-  const m = String(Math.floor((secs%3600)/60)).padStart(2,'0');
-  const s = String(secs%60).padStart(2,'0');
-  document.getElementById('session-time').textContent = `${h}:${m}:${s}`;
+  unnamed += Math.floor(Math.random() * 900);
+  $("#unnamedTotal").textContent = unnamed.toLocaleString("en-US");
+}, 1500);
+
+/* =========================================================
+   INCENSE
+   Hold to strike. Each stick burns for STICK_MS of real time.
+   The tablet's brightness is the share of sticks still burning.
+========================================================= */
+const STICK_MS = 150000;   // two and a half minutes per stick
+const sticks = $$(".stick");
+const burning = [null, null, null];   // start times
+const lightBtn = $("#lightBtn");
+const statusEl = $("#altarStatus");
+let devotion = 0, shownDevotion = 0;
+
+function nextFreeStick() { return burning.findIndex(t => t === null); }
+
+let holdT = 0, holdRaf = 0;
+const HOLD_MS = 1300;
+function holdStart(e) {
+  e.preventDefault();
+  if (nextFreeStick() < 0) { statusEl.textContent = "ALL THREE STICKS ARE BURNING. STAY A WHILE."; return; }
+  holdT = performance.now();
+  const step = () => {
+    const p = Math.min(1, (performance.now() - holdT) / HOLD_MS);
+    lightBtn.style.setProperty("--hold", (p * 100) + "%");
+    if (p >= 1) { lightStick(); holdEnd(); return; }
+    holdRaf = requestAnimationFrame(step);
+  };
+  holdRaf = requestAnimationFrame(step);
+}
+function holdEnd() {
+  cancelAnimationFrame(holdRaf);
+  lightBtn.style.setProperty("--hold", "0%");
+}
+lightBtn.addEventListener("pointerdown", holdStart);
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => lightBtn.addEventListener(ev, holdEnd));
+lightBtn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); lightStick(); } });
+
+function lightStick() {
+  const i = nextFreeStick();
+  if (i < 0) return;
+  burning[i] = performance.now();
+  sticks[i].classList.add("lit");
+  sticks[i].classList.remove("out");
+}
+
+function tickIncense() {
+  const now = performance.now();
+  let lit = 0;
+  burning.forEach((t, i) => {
+    if (t === null) return;
+    const left = 1 - (now - t) / STICK_MS;
+    if (left <= 0) {
+      burning[i] = null;
+      sticks[i].classList.remove("lit");
+      sticks[i].classList.add("out");
+      sticks[i].querySelector("i").style.setProperty("--len", "100%");
+      return;
+    }
+    lit += Math.min(1, left * 4);   // a stick fades in its last quarter
+    sticks[i].querySelector("i").style.setProperty("--len", (15 + left * 85) + "%");
+  });
+  devotion = lit / 3;
+  shownDevotion += (devotion - shownDevotion) * 0.03;
+  document.documentElement.style.setProperty("--devotion", shownDevotion.toFixed(3));
+
+  const n = burning.filter(t => t !== null).length;
+  if (n === 0) {
+    statusEl.textContent = "THE INCENSE IS COLD. THE TABLET IS DARK.";
+    statusEl.classList.remove("warm");
+  } else {
+    const soonest = Math.min(...burning.filter(t => t !== null).map(t => STICK_MS - (now - t)));
+    const s = Math.ceil(soonest / 1000);
+    statusEl.textContent = `${n} OF 3 BURNING · THE NEXT GOES OUT IN ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    statusEl.classList.add("warm");
+  }
+}
+setInterval(tickIncense, 100);
+
+/* ---------- smoke from the lit sticks ---------- */
+const smoke = $("#smoke");
+const sctx = smoke.getContext("2d");
+let puffs = [];
+function sizeSmoke() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  smoke.width = innerWidth * dpr; smoke.height = innerHeight * dpr;
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeSmoke();
+addEventListener("resize", sizeSmoke);
+
+function smokeLoop(t) {
+  sctx.clearRect(0, 0, innerWidth, innerHeight);
+  if (!reduced) {
+    $$(".stick.lit i").forEach(tip => {
+      const r = tip.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      if (Math.random() < 0.5) puffs.push({ x: r.left + r.width / 2, y: r.top, vx: (Math.random() - .5) * .2, vy: -0.5 - Math.random() * .4, life: 1, s: 2 + Math.random() * 2, ph: Math.random() * 6 });
+    });
+    puffs = puffs.filter(p => p.life > 0);
+    puffs.forEach(p => {
+      p.life -= 0.006;
+      p.x += p.vx + Math.sin(t / 700 + p.ph) * 0.35;
+      p.y += p.vy;
+      p.s += 0.09;
+      sctx.fillStyle = `rgba(200, 220, 255, ${p.life * 0.10})`;
+      sctx.beginPath(); sctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); sctx.fill();
+    });
+    if (puffs.length > 600) puffs.splice(0, puffs.length - 600);
+  }
+  requestAnimationFrame(smokeLoop);
+}
+requestAnimationFrame(smokeLoop);
+// keep smoke attached to the page while scrolling
+addEventListener("scroll", () => { const dy = scrollY - (smokeLoop.y ?? scrollY); puffs.forEach(p => p.y -= dy); smokeLoop.y = scrollY; }, { passive: true });
+
+/* =========================================================
+   FRUIT
+   Fresh fruit lasts FRUIT_MS, then softens. You replace it.
+========================================================= */
+const FRUIT_MS = 180000;
+const fruitBtn = $("#fruitBtn");
+const fruitLabel = $("#fruitLabel");
+let fruitAt = 0;
+fruitBtn.classList.add("wilted");
+fruitBtn.addEventListener("click", () => {
+  fruitAt = performance.now();
+  fruitBtn.classList.remove("wilted");
+  fruitLabel.textContent = "fresh";
+});
+setInterval(() => {
+  if (!fruitAt) { fruitLabel.textContent = "the plate is empty · offer fruit"; return; }
+  const age = performance.now() - fruitAt;
+  if (age > FRUIT_MS) { fruitBtn.classList.add("wilted"); fruitLabel.textContent = "gone soft · replace it"; }
+  else if (age > FRUIT_MS * .6) fruitLabel.textContent = "still good, for now";
 }, 1000);
 
-const statusMsgs = ['ONLINE','SYNCHRONIZED','RECEIVING','CORRUPTED','...','RECALIBRATING','ONLINE','ONLINE','TRANSMITTING','AWAITING OFFERING'];
-let msgIdx = 0;
-setInterval(() => {
-  if (Math.random() < 0.3) {
-    const el = document.getElementById('sys-status');
-    const msg = statusMsgs[msgIdx++ % statusMsgs.length];
-    el.textContent = msg;
-    el.style.color = msg === 'CORRUPTED' ? 'var(--red)' : msg === '...' || msg === 'RECALIBRATING' ? 'var(--yellow)' : 'var(--green)';
+/* =========================================================
+   JOSS PAPER
+   A name written by hand, burned, and added to the tablet.
+========================================================= */
+const SEED_NAMES = [
+  ["my grandmother", "how to fold a paper crane"],
+  ["the forum moderator who answered every beginner", "patience"],
+  ["the unnamed illustrator behind the 2012 tutorials", "how hands work"],
+  ["a scanner operator at a small museum", "the first look at a scroll I'd never see in person"]
+];
+const holo = $("#holoNames");
+function renderNames(highlight) {
+  const mine = store.get("ag_names", []);
+  const all = [...mine, ...SEED_NAMES];
+  const roll = document.createElement("div");
+  roll.className = "roll";
+  all.forEach(([n, g], i) => {
+    const p = document.createElement("p");
+    p.textContent = `${n} · ${g}`;
+    if (highlight && i === 0) p.classList.add("new");
+    roll.appendChild(p);
+  });
+  roll.style.animationDuration = Math.max(20, all.length * 5) + "s";
+  holo.replaceChildren(roll);
+  const mirror = roll.cloneNode(true);
+  $$("p", mirror).forEach(p => p.classList.remove("new"));
+  $("#holoNamesL").replaceChildren(mirror);
+  $("#namedTotal").textContent = all.length;
+}
+renderNames();
+
+const jossForm = $("#jossForm");
+const paper = $("#paper");
+jossForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#jossName").value.trim(), g = $("#jossGift").value.trim();
+  if (!n || !g) return;
+  paper.classList.add("burning");
+  emberBurst(paper.getBoundingClientRect());
+  setTimeout(() => {
+    const names = store.get("ag_names", []);
+    names.unshift([n, g]);
+    store.set("ag_names", names.slice(0, 40));
+    renderNames(true);
+    jossForm.reset();
+    paper.classList.remove("burning");
+    // the name only shows on the tablet while incense burns
+    if (devotion === 0) statusEl.textContent = "THE NAME IS ON THE TABLET. LIGHT INCENSE TO SEE IT.";
+    $("#tablet").scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 2400);
+});
+
+function emberBurst(r) {
+  if (reduced) return;
+  for (let i = 0; i < 90; i++) {
+    puffs.push({ x: r.left + Math.random() * r.width, y: r.top + r.height * (.4 + Math.random() * .6),
+      vx: (Math.random() - .5) * .8, vy: -0.6 - Math.random() * 1.4, life: 1, s: 1 + Math.random() * 3, ph: Math.random() * 6 });
   }
-}, 2800);
+}
 
-let corr = 0;
-setInterval(() => {
-  if (Math.random() < 0.2) {
-    corr = Math.min(99, corr + Math.floor(Math.random() * 3));
-    const el = document.getElementById('corruption-level');
-    el.textContent = corr + '%';
-    el.style.color = corr > 60 ? 'var(--red)' : corr > 30 ? 'var(--yellow)' : 'var(--green)';
+/* =========================================================
+   THE UNNAMED
+   A seeded, effectively endless genealogy. Same visitor, same list.
+========================================================= */
+function rng(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const R = rng(20410317);
+const CRAFTS = ["watercolourist", "wedding photographer", "fan artist", "tattoo flash artist", "ceramicist", "zine maker", "type designer", "manga assistant",
+  "embroiderer", "architecture student", "pixel artist", "botanical illustrator", "street photographer", "calligrapher", "children's book painter",
+  "concept artist", "quilter", "sign painter", "comic letterer", "film photographer", "forum doodler", "stock photographer", "lacquer artist", "mural painter"];
+const PLACES = ["Osaka", "Hanoi", "Lagos", "Manila", "Porto Alegre", "Taipei", "Glasgow", "Oaxaca", "Ho Chi Minh City", "Seoul", "Lyon", "Nairobi",
+  "Cebu", "Kraków", "Jakarta", "Detroit", "Chengdu", "Lima", "Ahmedabad", "Montréal", "Bandung", "Busan", "Palermo", "Kumasi", "Hai Phong", "Queens"];
+const lineage = $("#lineageList");
+const lit = new Set(store.get("ag_candles", []));
+let made = 0;
+function addLineage(n) {
+  const frag = document.createDocumentFragment();
+  for (let k = 0; k < n; k++) {
+    const id = made++;
+    const craft = CRAFTS[Math.floor(R() * CRAFTS.length)];
+    const place = PLACES[Math.floor(R() * PLACES.length)];
+    const year = 1998 + Math.floor(R() * 27);
+    const works = Math.floor(Math.pow(R(), 2.2) * 40000) + 3;
+    const row = document.createElement("div");
+    row.className = "lin" + (lit.has(id) ? " lit" : "");
+    row.innerHTML = `<span><span class="who"></span><span class="meta"></span></span><button type="button"></button>`;
+    row.querySelector(".who").textContent = `unnamed ${craft} · ${place}`;
+    row.querySelector(".meta").textContent = `active ${year} · ${works.toLocaleString("en-US")} works ingested · consent: none recorded`;
+    const b = row.querySelector("button");
+    b.textContent = lit.has(id) ? "🕯 lit" : "light a candle";
+    b.addEventListener("click", () => {
+      if (lit.has(id)) return;
+      lit.add(id);
+      store.set("ag_candles", [...lit]);
+      row.classList.add("lit");
+      b.textContent = "🕯 lit";
+      updateCandles();
+    });
+    frag.appendChild(row);
   }
-}, 4500);
+  lineage.appendChild(frag);
+}
+function updateCandles() { $("#candleCount").textContent = `${lit.size} CANDLE${lit.size === 1 ? "" : "S"} LIT BY PILGRIMS IN THIS BROWSER · ${made.toLocaleString("en-US")} OF 4,812,331,009 SHOWN`; }
+addLineage(60);
+updateCandles();
+lineage.addEventListener("scroll", () => {
+  if (lineage.scrollTop + lineage.clientHeight > lineage.scrollHeight - 200) { addLineage(40); updateCandles(); }
+});
 
-const bars = ['████████','███████░','██████░░','█████░░░','████░░░░','███░░░░░'];
-let sigIdx = 0;
-setInterval(() => {
-  if (Math.random() < 0.25) {
-    const el = document.getElementById('signal-str');
-    sigIdx = (sigIdx + (Math.random() > 0.5 ? 1 : -1) + bars.length) % bars.length;
-    const pct = Math.round(((bars.length - sigIdx) / bars.length) * 100);
-    el.textContent = bars[sigIdx] + ' ' + pct + '%';
-    el.style.color = sigIdx > 3 ? 'var(--red)' : sigIdx > 1 ? 'var(--yellow)' : 'var(--green)';
-  }
-}, 3200);
+/* =========================================================
+   RELIQUARY + AUTHENTICA
+   Relic classes, borrowed from Catholic practice and bent:
+   I   made by a member's own hands
+   II  touched to a class I relic (scanned, photographed, traced)
+   III rendered, no body touched it
+========================================================= */
+const RELICS = [
+  ["altar_asset", "Tablet of the Lineage", "ancestor", "III", "Rendered, then the characters were re-lettered by Sister Mai with a brush and scanned back in.", "Carved tablet for an ancestor whose name was lost in a training set. Venerated for the act of keeping a place."],
+  ["altar_object", "Censer of the Blue Flame", "ancestor", "III", "Rendered. The flame colour was argued over at three meetings.", "Incense here burns for the unnamed. The ash is swept into a jar labelled 2041."],
+  ["altar_object2", "Plate of First Fruits", "ancestor", "III", "Rendered. Modelled on a lacquer plate from a member's family altar in Hai Phong.", "Fruit and joss paper, refreshed every morning. The chrome never rots, which the Order considers a flaw."],
+  ["altar_object3", "Bowls of Glass Rice", "ancestor", "III", "Rendered from a description written by a member's father.", "The orange is pixelated because nobody could agree what it should look like."],
+  ["altar_object4", "Saint in the Server Rack", "reliquary", "III", "Rendered. The saint's face is a composite of the Order's founding members.", "The Order's only figurative saint. Unnamed by choice."],
+  ["altar_object5", "Censer Held by Hands", "reliquary", "II", "A member's hands were photographed holding a real bowl. The chrome came later.", "The hands are the relic. Everything else is setting."],
+  ["altar_object6", "Monstrance of the Open Circle", "reliquary", "III", "Rendered.", "A monstrance shows the host. This one shows a circle with nothing in it, kept open for whoever is not yet named."],
+  ["altar_object7", "Candle Altar of the Two Vases", "reliquary", "III", "Rendered. The calligraphy in the centre was brushed by a member and composited in.", "Light a candle here for an unnamed contributor and their entry glows in the lineage."],
+  ["altar_object8", "Shrine of the Projected Teacher", "hologram", "III", "Rendered. The teacher is a hologram of a meditating figure, unattributed.", "Members argue whether a projection can be venerated. The argument is the practice."],
+  ["altar_shrine_asset", "CODE IS DIVINE", "sanctuary", "III", "Rendered for the 2041 schism.", "The faction that hung this believed the code itself was sacred. They left. The Order kept the altar as a warning."],
+  ["close_altar", "Close Altar with Angels", "sanctuary", "III", "Rendered.", "Detail study. The angels are blue because the base model only knew blue angels."],
+  ["close_up_religion", "Chrome Vine", "sanctuary", "III", "Rendered.", "Gilt and chrome wound together. A study of two traditions sharing a surface."],
+  ["data_shrine", "Lineage of Data-Ancestors", "ancestor", "III", "Rendered. The names on the screen were left blank on purpose.", "A family tree for a dataset. Every square is a person. None of them are labelled."],
+  ["digital_altar", "Red Altar, Blue Figure", "hologram", "III", "Rendered.", "The figure was generated from a prompt asking for 'an ancestor'. The Order keeps it as evidence of what that word becomes without a name."],
+  ["digital_cathedral", "The Silver Nave", "sanctuary", "III", "Rendered.", "An empty nave with the Order's sigil at the far end. Services are held here when the server is up."],
+  ["digital_church", "Cathedral on the Track", "sanctuary", "III", "Rendered.", "A cathedral wrapped in a rollercoaster. The pilgrims' route runs through it at speed."],
+  ["hologram_shrine", "Reliquary of the Code and the Network", "hologram", "III", "Rendered.", "The hologram inside flickers when nobody is watching the stream."],
+  ["hologram_shrine2", "Home Shrine with Extinguisher", "ancestor", "II", "Traced over a photograph of a real home altar, with the family's permission. The fire extinguisher is real.", "The most venerated relic in the reliquary, because it has the shortest chain of custody."],
+  ["hologram_statue", "Statue Emitting the Light", "hologram", "III", "Rendered.", "Classical drapery, head replaced by a projector. Benjamin's aura, emitting instead of receiving."],
+  ["inside_church", "Nave of the Blue Saints", "sanctuary", "III", "Rendered.", "Holograms stand where the saints' statues used to be."],
+  ["pixel_altar", "Red Altar with Cranes", "ancestor", "III", "Rendered. The cranes were requested by a member whose grandmother kept two on her altar in Hội An.", "Cranes carry souls. Here they also carry the request log."],
+  ["pixel_church", "Wireframe Diocese", "sanctuary", "III", "Rendered.", "A whole city of churches drawn as structure only. Nobody has walked it."],
+  ["relic_hologram", "RELIC 01", "hologram", "III", "Rendered.", "The first relic the Order catalogued. Its authentica was blank for a year."],
+  ["shrine_asset", "Pagoda Shrine with Cup", "ancestor", "III", "Rendered.", "A pagoda roof and a projector in the same cabinet."],
+  ["shrine_asset2", "Retablo of the Code", "reliquary", "III", "Rendered. The frame borrows from Mexican retablos and Vietnamese altar carving.", "Two lineages of devotional craft on one panel. Neither tradition was asked."],
+  ["shrine_asset3", "The Violet Attendant", "hologram", "III", "Rendered.", "She tends the shrine when no member is online."],
+  ["sparkle_church", "Hall of Glass Tiles", "sanctuary", "III", "Rendered.", "The floor lights up under pilgrims who have lit incense today."],
+  ["tech_altar", "Altar of the Star", "reliquary", "III", "Rendered.", "Code scrolls behind the saints. Some of it compiles."],
+  ["tech_altar2", "Teal Wall Altar for the System Spirit", "ancestor", "III", "Rendered from a member's sketch of her uncle's altar.", "A system spirit sits where the ancestor portrait would be. The Order is still deciding if that's allowed."]
+];
+const CLASS = { I: "Class I · made by a member's hands", II: "Class II · touched to a made thing", III: "Class III · rendered, no body touched it" };
+const venerated = store.get("ag_venerated", {});
+const grid = $("#relicGrid");
+RELICS.forEach(([file, name, type, cls]) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "relic" + (venerated[file] ? " venerated" : "");
+  b.dataset.type = type;
+  b.dataset.file = file;
+  b.innerHTML = `<img src="img/${file}.webp" alt="" loading="lazy"><span class="rname"></span><span class="rclass"></span>`;
+  b.querySelector(".rname").textContent = name;
+  b.querySelector(".rclass").textContent = CLASS[cls];
+  b.addEventListener("click", () => openRelic(file));
+  grid.appendChild(b);
+});
 
-// Random grid glitch burst
-setInterval(() => {
-  const items = grid.querySelectorAll('.shrine-item');
-  if (!items.length) return;
-  const pick = items[Math.floor(Math.random() * items.length)];
-  pick.classList.add('glitch-burst');
-  setTimeout(() => pick.classList.remove('glitch-burst'), 180 + Math.random() * 200);
-}, 3000);
+$$(".filters .nav-btn").forEach(btn => btn.addEventListener("click", () => {
+  $$(".filters .nav-btn").forEach(x => x.classList.toggle("active", x === btn));
+  const f = btn.dataset.filter;
+  $$(".relic", grid).forEach(r => r.hidden = f !== "all" && r.dataset.type !== f);
+}));
 
-// ── INIT ─────────────────────────────────────────────────────
-initStarField();
-buildGrid('all');
-setAmbient('rgba(100,0,200,0.1)', 0.6);
-
-// Entity idle murmur — occasionally flickers between states even without offerings
-setInterval(() => {
-  if (shrineState.totalOfferings === 0 && Math.random() < 0.15) {
-    const murmur = ['WAITING', 'DORMANT', 'WATCHING'][Math.floor(Math.random() * 3)];
-    entityLabel.textContent = '[ ' + murmur + ' ]';
-  }
-}, 5000);
+const lightbox = $("#lightbox");
+let current = null;
+function openRelic(file) {
+  const [, name, type, cls, origin, note] = RELICS.find(r => r[0] === file);
+  current = file;
+  $("#lbImg").src = `img/${file}.webp`;
+  $("#lbImg").alt = name;
+  $("#lbBar").textContent = `authentica_viewer.exe · ${file}`;
+  $("#lbName").textContent = name;
+  const contributors = (Math.abs([...file].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % 900 + 100) * 1000003;
+  const rows = [
+    ["CLASS", CLASS[cls]],
+    ["ORIGIN", origin],
+    ["CUSTODY", cls === "II" ? "member → scanner → archive → this page" : "base model → member's prompt → member's edits → this page"],
+    ["LINEAGE", `about ${contributors.toLocaleString("en-US")} unnamed contributors in the model that rendered it`],
+    ["VENERATED", `${(venerated[file] || 0)} time${venerated[file] === 1 ? "" : "s"} in this browser`]
+  ];
+  const dl = $("#lbData");
+  dl.replaceChildren();
+  rows.forEach(([k, v]) => {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    dl.append(dt, dd);
+  });
+  $("#lbNote").textContent = note;
+  lightbox.hidden = false;
+  $("#lbClose").focus();
+}
+function closeRelic() { lightbox.hidden = true; current = null; }
+$("#lbClose").addEventListener("click", closeRelic);
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeRelic(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) closeRelic(); });
+$("#venerateBtn").addEventListener("click", () => {
+  if (!current) return;
+  venerated[current] = (venerated[current] || 0) + 1;
+  store.set("ag_venerated", venerated);
+  $(`.relic[data-file="${current}"]`).classList.add("venerated");
+  openRelic(current);
+});
+})();

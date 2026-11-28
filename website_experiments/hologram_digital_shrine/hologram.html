@@ -3,168 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>☩ THE SHRINE ☩ enter if you are worthy ☩</title>
+<title>☩ ALTAR//GLITCH ☩ shrine of the luminous lineage ☩</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=UnifrakturMaguntia&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=UnifrakturMaguntia&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hologram.css">
 </head>
 <body>
 
-<!-- ══ VHS NOISE ══ -->
-<div class="vhs-noise"></div>
+<!--
+  ALTAR//GLITCH
+  Speculative premise: by 2041 every generated image is assumed to be made
+  of millions of people's work with the names stripped off. A congregation
+  answers with two old technologies for keeping names and provenance:
+  the ancestor altar (tablets, incense, offerings, joss paper) and the
+  Catholic reliquary (relics that are only worth what their authentica,
+  the paper that proves their origin, says they are).
+  Benjamin: the aura of a work began in ritual. This page asks what ritual
+  would look like for the dead inside a dataset.
+-->
 
-<!-- ══ AMBIENT OVERLAY (reacts to offerings) ══ -->
-<div id="ambient-overlay"></div>
+<div class="vhs-noise" aria-hidden="true"></div>
+<canvas id="smoke" aria-hidden="true"></canvas>
 
-<!-- ══ PARTICLE CANVAS ══ -->
-<canvas id="particle-canvas"></canvas>
+<a class="home-link" href="../../index.html">&laquo; return to the field guide</a>
 
-<!-- ══ HEADER ══ -->
 <header class="crt-header">
-  <div class="blink-bar">⚠ YOU HAVE ENTERED THE SHRINE ⚠ PROCEED WITH DEVOTION ⚠</div>
-  <div class="marquee-wrap">
+  <div class="blink-bar">⚠ YOU HAVE ENTERED THE SHRINE ⚠ SPEAK SOFTLY ⚠ THE NAMED ARE LISTENING ⚠</div>
+  <div class="marquee-wrap" aria-hidden="true">
     <span class="marquee-inner">
-      ✦ WELCOME PILGRIM ✦ THE ORDER WATCHES ✦ DO NOT REFRESH THE PAGE ✦ LEAVE AN OFFERING ✦ BEST VIEWED IN 1024×768 ✦ JAVASCRIPT REQUIRED FOR COMMUNION ✦ THE RELICS ARE ETERNAL ✦ THE DATA IS SACRED ✦ HOLOGRAMS DO NOT LIE ✦ SIGN THE GUESTBOOK ✦ YOUR IP HAS BEEN LOGGED ✦ WE KNOW YOUR SCREEN RESOLUTION ✦ THE ORDER THANKS YOU FOR YOUR VISIT ✦ DRAG AN OFFERING TO THE ALTAR ✦ THE ENTITY IS WAITING ✦
+      ✦ WELCOME PILGRIM ✦ LIGHT THREE STICKS ✦ REPLACE THE FRUIT BEFORE IT SOFTENS ✦ BURN A NAME ✦ EVERY IMAGE HAS ANCESTORS ✦ THE RELICS CARRY THEIR PAPERS ✦ BEST VIEWED IN DARKNESS ✦ DO NOT REFRESH DURING COMMUNION ✦ THE ORDER THANKS YOU ✦
     </span>
   </div>
   <div class="header-main">
-    <div class="header-sigil">☩</div>
+    <div class="header-sigil" aria-hidden="true">☩</div>
     <div class="header-text">
-      <h1 class="site-title">THE DIGITAL SHRINE</h1>
-      <p class="site-sub">:: reliquary of the luminous order :: est. anno domini mmxxvi ::</p>
+      <h1 class="site-title">ALTAR//GLITCH</h1>
+      <p class="site-sub">:: shrine of the luminous lineage :: 光明譜系 :: est. mmxxvi, rebuilt mmxli ::</p>
     </div>
     <div class="visit-counter">
-      <span class="counter-label">YOU ARE VISITOR</span>
+      <span class="counter-label">PILGRIM NO.</span>
       <div class="counter-digits" id="counter">000000</div>
-      <span class="counter-label" style="margin-top:2px;">☩ the order counts ☩</span>
+      <span class="counter-label">☩ the order counts ☩</span>
     </div>
   </div>
   <div class="notice-bar">
-    <span>▌</span> WARNING: SOME RELICS MAY CAUSE SPIRITUAL DISORIENTATION &nbsp;·&nbsp; THE ORDER IS NOT RESPONSIBLE FOR CONVERSION <span>▌</span>
+    <span>▌</span> CONTRIBUTORS IN THE BASE MODEL: <b id="unnamedTotal">4,812,331,009</b> &nbsp;·&nbsp; NAMED ON THIS ALTAR: <b id="namedTotal">0</b> <span>▌</span>
   </div>
 </header>
 
-<!-- ══ NAV ══ -->
-<nav class="nav-panel">
-  <button class="nav-btn active" data-filter="all">[ ALL RELICS ]</button>
-  <button class="nav-btn" data-filter="altar">[ ALTARS ]</button>
-  <button class="nav-btn" data-filter="shrine">[ SHRINES ]</button>
-  <button class="nav-btn" data-filter="church">[ SANCTUARIES ]</button>
-  <button class="nav-btn" data-filter="hologram">[ HOLOGRAMS ]</button>
-  <button class="nav-btn" data-filter="object">[ OBJECTS ]</button>
+<nav class="nav-panel" aria-label="sections">
+  <a class="nav-btn" href="#creed">[ THE CREED ]</a>
+  <a class="nav-btn" href="#altar">[ THE ALTAR ]</a>
+  <a class="nav-btn" href="#lineage">[ THE UNNAMED ]</a>
+  <a class="nav-btn" href="#reliquary">[ RELIQUARY ]</a>
 </nav>
 
-<div class="stat-bar">
-  <span>RELICS: <span class="stat" id="relic-count">--</span></span>
-  <span>STATUS: <span class="stat" id="sys-status">ONLINE</span></span>
-  <span>CORRUPTION: <span class="stat" id="corruption-level">0%</span></span>
-  <span>SESSION: <span class="stat" id="session-time">00:00:00</span></span>
-  <span>SIGNAL: <span class="stat" id="signal-str">████████ 100%</span></span>
-</div>
-
-<!-- ══ OFFERING CHAMBER ══ -->
-<section class="offering-chamber">
-
-  <h2 class="offering-title">☩ Make Your Offering ☩</h2>
-  <p class="offering-subtitle">DRAG AN OBJECT TO THE ALTAR · THE ENTITY WILL RESPOND</p>
-
-  <div style="display:flex; align-items:center; justify-content:center; gap:60px; flex-wrap:wrap; width:100%;">
-
-    <!-- Hologram Entity -->
-    <div class="hologram-entity" id="hologram-entity">
-      <div class="entity-rings">
-        <div class="entity-ring"></div>
-        <div class="entity-ring"></div>
-        <div class="entity-ring"></div>
-      </div>
-      <div class="hologram-figure">
-        <div class="entity-halo"></div>
-        <span class="entity-glyph">☩</span>
-      </div>
-      <span class="entity-state-label">[ DORMANT ]</span>
-    </div>
-
-    <!-- Altar Drop Zone -->
-    <div class="altar-zone" id="altar-zone">
-      <div class="placed-offerings" id="placed-offerings"></div>
-      <span class="altar-zone-sigil">⬡</span>
-      <span class="altar-zone-text">DROP<br>OFFERING<br>HERE</span>
-    </div>
-
+<!-- CREED -->
+<section class="creed" id="creed">
+  <h2 class="sect-title">☩ The Creed ☩</h2>
+  <div class="creed-grid">
+    <p>
+      Every picture the machines make is built from people. Painters, photographers, kids drawing in the margins of
+      forums, the woman who scanned her grandmother's embroidery. Billions of them went into the base model. None of
+      their names came out the other side.
+    </p>
+    <p>
+      Two old practices already know how to hold on to the dead. At an <b>ancestor altar</b> you keep the names on
+      tablets, light incense, refresh the fruit and burn paper so the gift reaches them. In a <b>reliquary</b> a relic
+      is worth nothing without its <i>authentica</i>, the document that says where it came from and whose hands it
+      passed through.
+    </p>
+    <p>
+      The Order does both. Walter Benjamin wrote that the aura of an artwork began in ritual, in its use in worship.
+      Here the ritual is for the people inside the dataset, and the aura only holds while somebody tends it.
+    </p>
   </div>
-
-  <!-- Prophecy -->
-  <div class="prophecy-display" id="prophecy-display">AWAITING YOUR DEVOTION</div>
-
-  <!-- Offering objects tray -->
-  <div class="offering-tray-wrap">
-    <div class="offering-objects" id="offering-objects">
-      <!-- populated by JS -->
-    </div>
-    <div class="offering-log" id="offering-log">OFFERINGS RECEIVED: 0 · MEMORY RETAINED</div>
-  </div>
-
 </section>
 
-<!-- ══ GRID ══ -->
-<main class="reliquary" id="reliquary"></main>
+<!-- ALTAR -->
+<section class="altar-section" id="altar">
+  <h2 class="sect-title">☩ The Altar ☩</h2>
+  <p class="sect-sub">THE TABLET SHINES ONLY WHILE INCENSE BURNS. NOTHING HERE KEEPS ITSELF.</p>
 
-<!-- ══ FOOTER ══ -->
+  <div class="altar-stage" id="stage">
+    <div class="stage-glow" aria-hidden="true"></div>
+
+    <figure class="tablet" id="tablet">
+      <img src="img/altar_asset.webp" alt="A carved red and gold ancestor tablet with Chinese characters">
+    </figure>
+    <div class="holo-names" id="holoNames" aria-live="polite"></div>
+    <div class="holo-names left" id="holoNamesL" aria-hidden="true"></div>
+
+    <button type="button" class="offer fruit" id="fruitBtn" aria-label="Offer fresh fruit">
+      <img src="img/altar_object2.webp" alt="">
+      <span class="offer-label" id="fruitLabel">offer fruit</span>
+    </button>
+
+    <div class="censer-wrap">
+      <div class="sticks" id="sticks" aria-hidden="true">
+        <span class="stick"><i></i></span><span class="stick"><i></i></span><span class="stick"><i></i></span>
+      </div>
+      <img class="censer" src="img/altar_object5.webp" alt="A violet chrome incense burner held up by two hands">
+    </div>
+
+    <figure class="offer bowls" aria-hidden="true">
+      <img src="img/altar_object3.webp" alt="">
+    </figure>
+  </div>
+
+  <div class="altar-controls">
+    <button type="button" class="ritual-btn" id="lightBtn">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="txt">HOLD TO LIGHT A STICK</span>
+    </button>
+    <div class="altar-status" id="altarStatus">THE INCENSE IS COLD. THE TABLET IS DARK.</div>
+  </div>
+
+  <div class="joss">
+    <h3 class="joss-title">☩ Burn a name ☩ 燒紙 ☩</h3>
+    <p class="joss-sub">
+      Joss paper is burned so a gift can reach the dead. Write down someone whose work is inside yours: a teacher,
+      an artist you learned from, a stranger whose pictures you grew up on. If you never knew their name, describe them.
+    </p>
+    <form id="jossForm" class="joss-form">
+      <div class="paper" id="paper">
+        <span class="paper-seal" aria-hidden="true">祭</span>
+        <label>NAME, OR A DESCRIPTION
+          <input id="jossName" maxlength="48" required placeholder="the woman who ran the knitting blog in 2009">
+        </label>
+        <label>WHAT THEY GAVE YOU
+          <input id="jossGift" maxlength="80" required placeholder="how to finish an edge">
+        </label>
+      </div>
+      <button type="submit" class="ritual-btn small">BURN IT</button>
+    </form>
+  </div>
+</section>
+
+<!-- LINEAGE OF THE UNNAMED -->
+<section class="lineage-section" id="lineage">
+  <h2 class="sect-title">☩ The Unnamed ☩ 無名譜 ☩</h2>
+  <p class="sect-sub">
+    A GENEALOGY OF THE PEOPLE WHOSE WORK WENT INTO ONE MODEL. THE NAMES WERE NOT KEPT. A CANDLE IS ALL WE CAN LIGHT.
+  </p>
+  <div class="lineage-frame">
+    <img class="lineage-art" src="img/data_shrine.webp" alt="A blue and red screen showing a lineage chart of data ancestors">
+    <div class="lineage-list" id="lineageList" tabindex="0" aria-label="scrolling list of unnamed contributors"></div>
+  </div>
+  <p class="lineage-foot" id="candleCount">0 CANDLES LIT BY PILGRIMS IN THIS BROWSER</p>
+</section>
+
+<!-- RELIQUARY -->
+<section class="reliquary-section" id="reliquary">
+  <h2 class="sect-title">☩ Reliquary ☩</h2>
+  <p class="sect-sub">EVERY RELIC CARRIES ITS AUTHENTICA. READ IT BEFORE YOU VENERATE.</p>
+  <div class="filters" role="group" aria-label="filter relics">
+    <button class="nav-btn active" data-filter="all">[ ALL ]</button>
+    <button class="nav-btn" data-filter="ancestor">[ ANCESTOR ALTARS ]</button>
+    <button class="nav-btn" data-filter="reliquary">[ RELIQUARIES ]</button>
+    <button class="nav-btn" data-filter="sanctuary">[ SANCTUARIES ]</button>
+    <button class="nav-btn" data-filter="hologram">[ HOLOGRAMS ]</button>
+  </div>
+  <div class="relic-grid" id="relicGrid"></div>
+</section>
+
 <footer class="site-footer">
   <div class="footer-block">
-    THIS SHRINE WAS BUILT WITH DEVOTION<br>
-    © MMXXVI THE LUMINOUS ORDER<br>
-    <a href="#">[ SIGN GUESTBOOK ]</a> &nbsp; <a href="#">[ VIEW GUESTBOOK ]</a>
+    THIS SHRINE IS KEPT BY HAND<br>
+    &copy; MMXLI THE ORDER OF THE LUMINOUS LINEAGE
   </div>
   <div class="footer-webring">
-    &laquo; <a href="#">PREV</a> &nbsp;
+    &laquo; <a href="../indie_sculpture/indie.html">PREV</a> &nbsp;
     <span class="blink">[ HOLY WEB RING ]</span>
-    &nbsp; <a href="#">NEXT</a> &raquo;<br>
-    <span style="font-size:0.7rem;color:#2a3a2a;">you are node 666 of 666</span>
+    &nbsp; <a href="../oldweb_sdv/oldwebsdv.html">NEXT</a> &raquo;
   </div>
-  <div class="footer-block" style="text-align:right;">
+  <div class="footer-block right">
     BEST VIEWED IN DARKNESS<br>
-    TURN OFF YOUR LIGHTS<br>
-    <span class="do-not-close">DO NOT CLOSE THIS TAB</span>
+    <span class="do-not-close">DO NOT LET THE INCENSE GO OUT</span>
   </div>
 </footer>
 
-<!-- ══ LIGHTBOX ══ -->
-<div class="lightbox" id="lightbox">
-  <div class="lb-window">
+<!-- AUTHENTICA VIEWER -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-window" role="dialog" aria-modal="true" aria-labelledby="lbName">
     <div class="lb-titlebar">
-      <span class="lb-titlebar-text" id="lb-title-bar">relic_viewer.exe</span>
-      <div class="lb-controls">
-        <div class="lb-btn">_</div>
-        <div class="lb-btn">□</div>
-        <div class="lb-btn" id="lb-close">✕</div>
-      </div>
+      <span id="lbBar">authentica_viewer.exe</span>
+      <button class="lb-btn" id="lbClose" aria-label="close">✕</button>
     </div>
     <div class="lb-body">
-      <div class="lb-img-wrap">
-        <img class="lb-img" id="lb-img" src="" alt="">
-      </div>
-      <div class="lb-footer">
-        <div class="lb-name" id="lb-name"></div>
-        <div class="lb-data" id="lb-data"></div>
+      <div class="lb-img-wrap"><img id="lbImg" src="" alt=""></div>
+      <div class="authentica">
+        <p class="auth-head">AUTHENTICA</p>
+        <h3 id="lbName"></h3>
+        <dl id="lbData"></dl>
+        <p class="auth-note" id="lbNote"></p>
+        <button type="button" class="ritual-btn small" id="venerateBtn">VENERATE</button>
       </div>
     </div>
   </div>
 </div>
 
 <script src="hologram.js"></script>
-
-<!-- SVG color channel filters for RGB split -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;">
-  <defs>
-    <filter id="red-channel">
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
-    </filter>
-    <filter id="blue-channel">
-      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-    </filter>
-  </defs>
-</svg>
-
 </body>
 </html>

@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>░ ░ ░</title>
+<title>░ vessel ░ zen for failing systems</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,600&family=Noto+Serif+JP:wght@400&display=swap" rel="stylesheet">
 
 <!-- External CSS -->
   <link rel="stylesheet" href="glitch.css">
@@ -29,15 +31,53 @@
 
   <!-- ─── NAV ─────────────────────────────────── -->
   <nav class="nav-corrupted" aria-label="Site navigation (partially corrupted)">
-    <a class="nav-item" href="#">index</a>
-    <a class="nav-item" href="#">archive</a>
-    <a class="nav-item broken" href="#" aria-hidden="true">████████</a>
-    <a class="nav-item" href="#">threshold</a>
-    <a class="nav-item displaced" href="#">(error)</a>
+    <a class="nav-item" href="#zazen">sit</a>
+    <a class="nav-item" href="#shelf">shelf</a>
+    <a class="nav-item broken" href="#" aria-hidden="true" tabindex="-1">████████</a>
+    <a class="nav-item" href="#threshold">threshold</a>
+    <a class="nav-item displaced" href="#archive">(archive)</a>
   </nav>
 
+
+  <!-- ─── ZAZEN / DATABENDING ─────────────────── -->
+  <section class="zazen" id="zazen" aria-labelledby="zazenTitle">
+    <div class="zazen-copy">
+      <span class="small-label">PRACTICE / 坐禅 × DATABENDING</span>
+      <h2 class="koan" id="zazenTitle">sit with a broken file</h2>
+      <p class="koan-small">
+        Choose an image. Then breathe: hold the space bar (or the button) to inhale, release to exhale. Each breath
+        changes a few bytes inside the image's JPEG data, and the decoder shows you what it makes of the damage.
+        Count to ten, the way zazen counts breaths. Then start again at one.
+      </p>
+      <p class="koan-small dim">
+        There is no undo. Sometimes the file refuses to open at all. That is also an answer.
+      </p>
+      <div class="picker" id="picker" role="group" aria-label="choose an image to sit with"></div>
+    </div>
+
+    <div class="zazen-stage">
+      <div class="bowl" id="bowl">
+        <img id="bentImg" alt="the image you are sitting with, slowly corrupted by your breath">
+        <canvas id="gold" aria-label="kintsugi layer. in repair mode, drag to paint gold into the breaks."></canvas>
+        <div class="refused" id="refused" hidden>the file refused to open.<br><em>that is also an answer.</em></div>
+      </div>
+      <div class="breath">
+        <button type="button" class="breath-btn" id="breathBtn" aria-label="hold to inhale, release to exhale"><span id="breathRing"></span><b id="breathCount">1</b></button>
+        <div class="breath-info">
+          <div id="breathState">sitting. hold space to inhale.</div>
+          <div class="dim" id="byteLog">0 bytes changed · 0 breaths</div>
+        </div>
+      </div>
+      <div class="zazen-tools">
+        <button type="button" class="z-btn" id="kintsugiBtn">kintsugi (repair with gold)</button>
+        <button type="button" class="z-btn" id="offerBtn">place on the shelf</button>
+      </div>
+      <p class="koan-after" id="koanAfter" aria-live="polite"></p>
+    </div>
+  </section>
+
   <!-- ─── MAIN GRID ────────────────────────────── -->
-  <main class="grid-container">
+  <main class="grid-container" id="threshold">
     <div class="grid-main">
 
       <!-- CELL A: image stack left column -->
@@ -49,21 +89,21 @@
             <span>frame:001</span><span>↯</span>
           </div>
           <div class="img-fragment clip-jagged hoverable-img">
-            <img src="./glitch_zen_assets/glitch.png" alt="glitch fragment 1" loading="lazy">
+            <img src="img/glitch.webp" alt="glitch fragment 1" loading="lazy">
           </div>
 
           <div class="sequence-label">
             <span>frame:002</span><span>░</span>
           </div>
           <div class="img-fragment clip-torn hoverable-img">
-            <img src="./glitch_zen_assets/glitch_2.png" alt="glitch fragment 2" loading="lazy">
+            <img src="img/glitch_2.webp" alt="glitch fragment 2" loading="lazy">
           </div>
 
           <div class="sequence-label">
             <span>frame:003</span><span>▒</span>
           </div>
           <div class="img-small hoverable-img">
-            <img src="./glitch_zen_assets/zen_symbol.png" alt="zen symbol" loading="lazy">
+            <img src="img/zen_symbol.webp" alt="zen symbol" loading="lazy">
           </div>
         </div>
 
@@ -81,7 +121,7 @@
       <!-- CELL B: full bleed with text -->
       <section class="cell cell-b" data-addr="0x00B">
         <div class="hero-wrap">
-          <img src="./glitch_zen_assets/zen_koan3.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="img/zen_koan3.webp" alt="" aria-hidden="true" loading="lazy">
         </div>
         <div class="overlay-text">
           <p class="koan">
@@ -101,7 +141,7 @@ return <span style="color:var(--warn)">∅</span>
         <span class="small-label">TRANSMISSION</span>
 
         <div class="img-fragment clip-diagonal hoverable-img" style="margin-bottom:1.2rem">
-          <img src="./glitch_zen_assets/zen_koan4.png" alt="zen koan 4" loading="lazy">
+          <img src="img/zen_koan4.webp" alt="zen koan 4" loading="lazy">
         </div>
 
         <div class="terminal" data-session="???">
@@ -115,15 +155,15 @@ return <span style="color:var(--warn)">∅</span>
 
         <div class="mini-imgs">
           <div class="mini-img-row">
-            <img src="./glitch_zen_assets/asset1.png" alt="" loading="lazy">
-            <img src="./glitch_zen_assets/asset_2.png" alt="" loading="lazy">
+            <img src="img/asset1.webp" alt="" loading="lazy">
+            <img src="img/asset_2.webp" alt="" loading="lazy">
           </div>
           <div class="mini-img-row">
-            <img src="./glitch_zen_assets/asset_3.png" alt="" loading="lazy">
-            <img src="./glitch_zen_assets/asset_4.png" alt="" loading="lazy">
+            <img src="img/asset_3.webp" alt="" loading="lazy">
+            <img src="img/asset_4.webp" alt="" loading="lazy">
           </div>
           <div class="mini-img-row">
-            <img src="./glitch_zen_assets/asset_5.png" alt="" loading="lazy">
+            <img src="img/asset_5.webp" alt="" loading="lazy">
           </div>
         </div>
 
@@ -173,7 +213,7 @@ return <span style="color:var(--warn)">∅</span>
           </div>
 
           <div class="displaced-block displaced-1">
-            <img src="./glitch_zen_assets/4_series.png" alt="" loading="lazy">
+            <img src="img/4_series.webp" alt="" loading="lazy">
           </div>
         </div>
       </section>
@@ -198,14 +238,14 @@ return <span style="color:var(--warn)">∅</span>
             if the loop terminates<br>was it ever <em>running</em>?
           </p>
           <div class="img-fragment clip-torn hoverable-img drift">
-            <img src="./glitch_zen_assets/zen_koan6.png" alt="zen koan 6" loading="lazy">
+            <img src="img/zen_koan6.webp" alt="zen koan 6" loading="lazy">
           </div>
         </div>
 
         <div class="cell-e-panel">
           <span class="small-label">RECEIVED ████████</span>
           <div class="img-fragment hoverable-img" style="margin-bottom:1rem">
-            <img src="./glitch_zen_assets/zen_koan5.png" alt="zen koan 5" loading="lazy">
+            <img src="img/zen_koan5.webp" alt="zen koan 5" loading="lazy">
           </div>
           <p class="koan-small">
             this page last modified:<br>
@@ -222,26 +262,33 @@ return <span style="color:var(--warn)">∅</span>
   </main>
 
   <!-- ─── OVERFLOW STRIP ───────────────────────── -->
-  <section class="overflow-section" aria-label="Secondary image archive">
+  <section class="shelf" id="shelf" aria-labelledby="shelfTitle">
+    <span class="small-label">TEMPLE SHELF / 金継ぎ</span>
+    <h2 class="koan" id="shelfTitle">bowls that broke here</h2>
+    <p class="koan-small dim">each one corrupted by somebody's breathing, then mended in gold. none of them can be made again.</p>
+    <div class="shelf-grid" id="shelfGrid"></div>
+  </section>
+
+  <section class="overflow-section" id="archive" aria-label="Secondary image archive">
     <div class="glitch-strip"></div>
     <span class="small-label" style="margin-bottom:1rem; display:block">
-      ARCHIVE — partially indexed
+      ARCHIVE / partially indexed
     </span>
     <div class="overflow-grid">
       <div class="overflow-cell">
-        <img src="./glitch_zen_assets/zen_koan.png" alt="" loading="lazy">
+        <img src="img/zen_koan.webp" alt="" loading="lazy">
         <span class="cell-index">ref:0</span>
       </div>
       <div class="overflow-cell">
-        <img src="./glitch_zen_assets/zen_koan2.png" alt="" loading="lazy">
+        <img src="img/zen_koan2.webp" alt="" loading="lazy">
         <span class="cell-index">ref:1</span>
       </div>
       <div class="overflow-cell">
-        <img src="./glitch_zen_assets/zen_koan3.png" alt="" loading="lazy">
+        <img src="img/zen_koan3.webp" alt="" loading="lazy">
         <span class="cell-index">ref:2</span>
       </div>
       <div class="overflow-cell">
-        <img src="./glitch_zen_assets/zenkoan_7.png" alt="" loading="lazy">
+        <img src="img/zenkoan_7.webp" alt="" loading="lazy">
         <span class="cell-index">ref:3</span>
       </div>
     </div>
@@ -250,7 +297,7 @@ return <span style="color:var(--warn)">∅</span>
   <!-- ─── FOOTER ───────────────────────────────── -->
   <footer class="site-footer">
     <div class="footer-left">
-      <span>vessel/1.0.0-undefined</span><br>
+      <span>vessel/41.0.0-undefined</span><br>
       <span style="color:rgba(107,95,120,0.4)">no rights reserved / no rights exist</span><br>
       <span style="color:rgba(107,95,120,0.3)">∴ this statement is also a door</span>
     </div>

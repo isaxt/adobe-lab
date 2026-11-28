@@ -3,331 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SV-FARM :: Welcome to My Farm!!</title>
+<title>SV-FARM :: Welcome to My Farm!! :: est. 2024</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="oldwebsdv.css">
 </head>
 <body>
 
-<!-- FLOATING POPUPS -->
+<!--
+  SV-FARM, a cozy-game fansite, still updated in 2041.
+  By now a model can hand you a "perfect" farm with 999 years of progress
+  in a second. This page is about the other thing: a garden that only grows
+  while somebody waters it, a site that grows weeds when nobody visits,
+  and a webring of people who keep showing up. Tending is the work.
+-->
+
+<a class="home-link" href="../../index.html">&lt;&lt; back to the field guide</a>
+
+<!-- FLOATING POPUPS (draggable by the title bar) -->
 <div class="popup" id="popup-welcome">
   <div class="popup-titlebar">
     <div class="title-text"><span class="popup-title-icon">🌾</span> Valley Update Wizard</div>
-    <div class="popup-controls">
-      <div class="popup-btn">_</div>
-      <div class="popup-btn">□</div>
-      <div class="popup-btn" onclick="this.closest('.popup').remove()">✕</div>
-    </div>
+    <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
-    <div class="popup-icon">❌</div>
-    <div class="popup-text">Junimos detected too many parsnips.<br>Please update configuration.</div>
+    <img class="popup-sprite" src="img/sdv_web_sprite.webp" alt="">
+    <div class="popup-text">A <b>Perfect Farm</b> is ready to import.<br>999 years of progress. Every bundle done.<br>Generated in 0.4 seconds.</div>
   </div>
   <div class="popup-footer">
-    <button class="win-btn" onclick="this.closest('.popup').remove()">OK</button>
+    <button class="win-btn" id="importBtn">Import</button>
+    <button class="win-btn close">Keep mine</button>
   </div>
 </div>
 
 <div class="popup" id="popup-error">
   <div class="popup-titlebar">
     <div class="title-text"><span class="popup-title-icon">☕</span> Internal Error</div>
-    <div class="popup-controls">
-      <div class="popup-btn">✕</div>
-    </div>
+    <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
     <div class="popup-icon">⚠️</div>
     <div class="popup-text">Your coffee boost has run for 1h 37m 23s. The game engine does not allow a system to run that long on caffeine.<br>Your computer will now rest.</div>
   </div>
-  <div class="popup-footer">
-    <button class="win-btn" onclick="this.closest('.popup').remove()">OK</button>
-  </div>
+  <div class="popup-footer"><button class="win-btn close">OK</button></div>
 </div>
 
 <div class="popup" id="popup-update">
   <div class="popup-titlebar">
     <div class="title-text"><span class="popup-title-icon">💿</span> CD-ROM error</div>
-    <div class="popup-controls">
-      <div class="popup-btn">✕</div>
-    </div>
+    <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
     <div class="popup-icon">❓</div>
     <div class="popup-text">Error reading "How to make void mayonnaise." Please insert other egg.</div>
   </div>
-  <div class="popup-footer">
-    <button class="win-btn" onclick="this.closest('.popup').remove()">OK</button>
-  </div>
+  <div class="popup-footer"><button class="win-btn close">OK</button></div>
 </div>
 
-<div class="popup" id="popup-cdrom">
+<!-- the imported farm, shown only if you ask for it -->
+<div class="popup hidden" id="popup-perfect">
   <div class="popup-titlebar">
-    <div class="title-text"><span class="popup-title-icon">🖥️</span> Windows FAT</div>
-    <div class="popup-controls">
-      <div class="popup-btn">?</div>
-      <div class="popup-btn">✕</div>
+    <div class="title-text"><span class="popup-title-icon">💾</span> perfect_farm.sav</div>
+    <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
+  </div>
+  <div class="popup-body column">
+    <img src="img/sdv_background.webp" alt="A flawless generated farm, every field planted" class="perfect-img">
+    <div class="popup-text small">
+      Import complete. Gold: 999,999,999g. Bundles: 100%.<br>
+      Hours played: <b>0:00:00</b>. Days tended: <b>0</b>.<br>
+      Nobody remembers planting any of this.
     </div>
   </div>
-  <div class="popup-body">
-    <div class="popup-icon">⚠️</div>
-    <div class="popup-text">Windows 98 has detected too much FAT already to muchthat. Please stay with FAT16.</div>
-  </div>
   <div class="popup-footer">
-    <button class="win-btn" onclick="this.closest('.popup').remove()">OK</button>
+    <button class="win-btn close">Close</button>
+    <button class="win-btn" id="deletePerfect">Delete it</button>
   </div>
 </div>
 
-<!-- MAIN SITE -->
 <div class="site-wrapper">
 
-  <!-- BANNER -->
   <div class="banner">
     <div class="banner-title">✦ SV-FARM ✦</div>
-    <div class="banner-sub">~*~ Pelican Town Fansite v2.3 ~*~</div>
+    <div class="banner-sub">~*~ Witchwood Farm fansite v19.0 ~*~ est. 2024 ~*~ still here ~*~</div>
   </div>
 
-  <!-- SPRITE BAR — now includes new sprites -->
-  <div class="sprite-bar">
-    <img src="sdv_oldweb_assets/chicken.png"        alt="chicken"    title="My chickens!!">
-    <img src="sdv_oldweb_assets/scarecrow_sprite.png" alt="scarecrow" title="Scarecrow">
-    <img src="sdv_oldweb_assets/misc_sprite.png"    alt="sprite">
-    <img src="sdv_oldweb_assets/misc_sprite_2.png"  alt="sprite2">
-    <img src="sdv_oldweb_assets/paper_sprite.png"   alt="paper"      title="Seed Packet">
-    <img src="sdv_oldweb_assets/cup_sprite.png"     alt="cup"        title="Morning Coffee">
-    <img src="sdv_oldweb_assets/calc_sprite.png"    alt="calculator" title="Farm Calculator">
-    <img src="sdv_oldweb_assets/sdv_web_sprite.png" alt="web sprite" title="??">
+  <!-- ADOPTABLES -->
+  <div class="sprite-bar" id="adoptBar">
     <span class="adopt-label">⟵ CLICK TO ADOPT ⟶</span>
-    <img src="sdv_oldweb_assets/sdv_asset.png"      alt="asset">
   </div>
+  <p class="adopt-note" id="adoptNote">adopted pets live on ur page and follow u around. (old web rules: link back if u adopt!!)</p>
 
-  <!-- THREE COLUMNS -->
   <div class="columns">
 
-    <!-- LEFT COLUMN -->
+    <!-- LEFT -->
     <div>
-      <!-- Navigation -->
-      <div class="panel" style="margin-bottom:8px;">
+      <div class="panel">
         <div class="panel-title">📁 Navigate</div>
-        <div class="panel-body" style="padding:4px 0;">
+        <div class="panel-body tight">
           <ul class="nav-links">
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">Home</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">My Farm</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/paper_sprite.png"  alt="">Diary</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">Crops</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">Animals</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">Guestbook</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">Links</a></li>
-            <li><a href="#"><img class="nav-icon" src="sdv_oldweb_assets/folder_sprite.png" alt="">About Me</a></li>
+            <li><a href="#garden"><img class="nav-icon" src="img/folder_sprite.webp" alt="">My Garden</a></li>
+            <li><a href="#diary"><img class="nav-icon" src="img/paper_sprite.webp" alt="">Diary</a></li>
+            <li><a href="#webring"><img class="nav-icon" src="img/folder_sprite.webp" alt="">Webring</a></li>
+            <li><a href="#guestbook"><img class="nav-icon" src="img/folder_sprite.webp" alt="">Guestbook</a></li>
+            <li><a href="#about"><img class="nav-icon" src="img/folder_sprite.webp" alt="">About Me</a></li>
           </ul>
         </div>
       </div>
 
-      <!-- Visitor Counter -->
-      <div class="panel" style="margin-bottom:8px;">
+      <div class="panel">
         <div class="panel-title">👁 Visitors</div>
         <div class="panel-body">
           <div class="visitor-counter">
-            <div class="visitor-digits">0031337</div>
+            <div class="visitor-digits" id="visitors">0031337</div>
             <div class="visitor-label">visitors since 2024</div>
           </div>
-          <div style="text-align:center; margin-top:6px;">
-            <span class="construction">🚧 UNDER CONSTRUCTION 🚧</span>
-          </div>
+          <div class="center" style="margin-top:6px;"><span class="construction" id="construction">🚧 UNDER CONSTRUCTION 🚧</span></div>
         </div>
       </div>
 
-      <!-- Inventory — now has sdv_asset_4 too -->
       <div class="panel">
         <div class="panel-title">🎒 Inventory</div>
         <div class="panel-body">
-          <div class="asset-row" style="flex-wrap:wrap;">
-            <img src="sdv_oldweb_assets/sdv_asset_2.png" alt="item" title="Rainbow Shell">
-            <img src="sdv_oldweb_assets/sdv_asset_3.png" alt="item" title="Potions">
-            <img src="sdv_oldweb_assets/sdv_asset_4.png" alt="item" title="Mystery Item">
-          </div>
-          <div style="text-align:center; margin-top:6px; font-size:13px; color:#555;">hover for item names!</div>
+          <ul class="inventory" id="inventory"></ul>
+          <div class="hint">harvests go here!!</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">💜 Today's Mood</div>
+        <div class="panel-body center">
+          <img src="img/sdv_asset.webp" alt="" class="mood-img">
+          <img src="img/cup_sprite.webp" alt="" class="mood-img small">
+          <div class="mood-text">✨ cottagecore witch ✨<br><span class="hint">now playing: peaceful farm ost (17 yrs on loop)</span></div>
         </div>
       </div>
     </div>
 
-    <!-- CENTER COLUMN -->
+    <!-- CENTER -->
     <div>
-      <!-- Farm Screenshots -->
-      <div class="farm-display" style="margin-bottom:8px;">
-        <div class="farm-label">📷 MY FARM :: "Witchwood Farm" (Spring Year 3)</div>
-        <img src="sdv_oldweb_assets/sdv_background_2.png" alt="Witchwood Farm">
+      <!-- GARDEN -->
+      <div class="panel" id="garden">
+        <div class="panel-title">🌱 My Garden :: grows in real time :: only when watered</div>
+        <div class="panel-body">
+          <div class="toolbar" role="toolbar" aria-label="garden tools">
+            <button class="tool active" data-tool="water" title="watering can"><img src="img/cup_sprite.webp" alt="">water</button>
+            <button class="tool" data-tool="parsnip" title="parsnip seeds, 2 min">🥔 parsnip <small>2m</small></button>
+            <button class="tool" data-tool="strawberry" title="strawberry seeds, 5 min">🍓 strawberry <small>5m</small></button>
+            <button class="tool" data-tool="blueberry" title="blueberry seeds, 8 min">🫐 blueberry <small>8m</small></button>
+            <button class="tool" data-tool="starfruit" title="starfruit seeds, 15 min">⭐ starfruit <small>15m</small></button>
+            <button class="tool" data-tool="ancient" title="ancient fruit seeds, 1 day">🏺 ancient <small>1 day</small></button>
+          </div>
+          <div class="plot" id="plot" aria-label="garden plot"></div>
+          <div class="garden-status" id="gardenStatus">pick seeds, click dirt to plant, then water!! plants only grow while the soil is dark.</div>
+        </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-        <div class="farm-display">
-          <div class="farm-label">📷 Overview Map</div>
-          <img src="sdv_oldweb_assets/sdv_background.png" alt="Farm Map">
-        </div>
-        <div class="farm-display">
-          <div class="farm-label">📷 The Gardens</div>
-          <img src="sdv_oldweb_assets/sdv_background_3.png" alt="Farm 3">
-        </div>
-      </div>
-
-      <!-- Terminal — now uses sdv_terminal.png as background/header image -->
-      <div class="panel" style="margin-bottom:8px;">
-        <div class="panel-title">
-          <img src="sdv_oldweb_assets/sdv_terminal.png" class="terminal-title-img" alt="terminal icon">
-          SV-FARM Terminal
-        </div>
-        <div class="panel-body" style="padding:0;">
+      <!-- TERMINAL -->
+      <div class="panel">
+        <div class="panel-title"><img src="img/sdv_terminal.webp" class="terminal-title-img" alt=""> SV-FARM Terminal</div>
+        <div class="panel-body flush">
           <div class="terminal-box">
-            <div class="terminal-text">
-              SV-FARM > <span style="color:white;">welcome.bat</span><br>
+            <div class="terminal-text" id="terminal">
+              SV-FARM &gt; <span class="w">welcome.bat</span><br>
               Loading farm data...<br>
-              Season: SPRING | Day: 14 | Year: 3<br>
-              Gold: 847,293g | Friendship: MAX<br>
-              Chickens: 8 | Cows: 3 | Ducks: 4<br>
-              > <span class="cursor-blink">_</span>
+              &gt; <span class="cursor-blink">_</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- About -->
-      <div class="panel">
+      <!-- FARM PHOTOS -->
+      <div class="farm-display">
+        <div class="farm-label">📷 MY FARM :: "Witchwood Farm" (Spring, Year 19)</div>
+        <img src="img/sdv_background_2.webp" alt="A purple witchy farm with a pentagram crop field">
+      </div>
+      <div class="two">
+        <div class="farm-display">
+          <div class="farm-label">📷 The Gardens</div>
+          <img src="img/sdv_background_3.webp" alt="The gardens and a cyber-mart sign">
+        </div>
+        <div class="farm-display">
+          <div class="farm-label">📷 woven_web.png</div>
+          <img src="img/woven_web.webp" alt="Windows error dialogs woven into a tapestry on a loom">
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="panel" id="about">
         <div class="panel-title">🌸 About My Farm</div>
         <div class="panel-body">
           <p class="about-text">
-            hi!!! welcome 2 my corner of the internet!! 🌾 this is my <span class="highlight">OFFICIAL FAN PAGE</span> for my stardew valley farm "Witchwood Farm"!!! <br><br>
-            i have been playing for <span class="highlight">847 hours</span> lol!! my farmer's name is <span class="highlight">Luna</span> and she is married to <span class="highlight">Sebastian</span>!! <span class="blink">♡</span><br><br>
-            the purple witch farm aesthetic is my EVERYTHING. if u also love purple and void chickens PLZ sign my guestbook!!
+            hi!!! welcome 2 my corner of the internet!! 🌾 this is my <span class="highlight">OFFICIAL FAN PAGE</span> for my farm
+            "Witchwood Farm"!!! my farmer's name is <span class="highlight">Luna</span>. i started this page in 2024 and i'm still updating it in 2041 lol.
+          </p>
+          <p class="about-text">
+            people ask why i don't just import a perfect farm like everyone else. the perfect farm is fine. it's just not mine.
+            i like that the pentagram field took me 3 in-game days to plan. i like that i know where every void chicken came from.
+            the garden on this page is the same idea: it only grows if u come back and water it.
           </p>
           <div class="badges">
             <div class="badge purple">Purple Farm</div>
             <div class="badge teal">Witch Aesthetic</div>
-            <div class="badge maroon">800+ Hours</div>
-            <div class="badge">SDV 1.6</div>
+            <div class="badge maroon">9,400+ Hours</div>
             <div class="badge teal">Void Enjoyer</div>
-            <div class="badge purple">Sebastian♡</div>
+            <div class="badge">No Imports</div>
+            <div class="badge purple">Webring Member</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN -->
+    <!-- RIGHT -->
     <div>
-      <!-- Woven Art -->
-      <div class="panel" style="margin-bottom:8px;">
-        <div class="panel-title">🧵 Woven Dialogs</div>
-        <div class="panel-body" style="padding:4px;">
-          <img src="sdv_oldweb_assets/woven_web.png" alt="Woven internet art" style="width:100%; display:block; image-rendering:pixelated; margin-bottom:4px;">
-          <div style="font-size:13px; color:#555; text-align:center;">found on the world wide web!!</div>
-        </div>
-      </div>
-
-      <!-- More woven -->
-      <div class="panel" style="margin-bottom:8px;">
-        <div class="panel-title">🖼 web_woven</div>
-        <div class="panel-body" style="padding:4px;">
-          <img src="sdv_oldweb_assets/web_woven.png" alt="Web woven" style="width:100%; display:block; image-rendering:pixelated;">
-        </div>
-      </div>
-
-      <!-- Today's Mood — now uses cup_sprite for flavour -->
-      <div class="panel" style="margin-bottom:8px;">
-        <div class="panel-title">💜 Today's Mood</div>
+      <div class="panel" id="webring">
+        <div class="panel-title">🔗 Cozy Valley Webring</div>
         <div class="panel-body">
-          <div style="text-align:center; display:flex; justify-content:center; gap:10px; align-items:flex-end;">
-            <img src="sdv_oldweb_assets/sdv_asset.png"  alt="mood"   style="image-rendering:pixelated; height:48px; animation:float 1.5s ease-in-out infinite;">
-            <img src="sdv_oldweb_assets/cup_sprite.png" alt="coffee" style="image-rendering:pixelated; height:36px; animation:float 1.5s ease-in-out 0.4s infinite;">
-          </div>
-          <div style="font-size:15px; text-align:center; margin-top:6px; color:#800080;">
-            ✨ cottagecore witch ✨<br>
-            <span style="font-size:13px; color:#555;">now playing: peaceful farm ost</span>
-          </div>
+          <ul class="ring" id="ring"></ul>
+          <div class="ring-nav"><a href="#webring" id="ringPrev">&laquo; prev</a> · <a href="#webring" id="ringRand">random</a> · <a href="#webring" id="ringNext">next &raquo;</a></div>
+          <div class="hint" id="ringNote">hours played = how we know ur real :)</div>
         </div>
       </div>
 
-      <!-- Links -->
       <div class="panel">
-        <div class="panel-title">🔗 Cool Links</div>
+        <div class="panel-title">🖼 found on the web!!</div>
+        <div class="panel-body tight">
+          <img src="img/web_woven.webp" alt="A collage of old web windows and car ads" class="full-img">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🧱 Tile Sets i made</div>
         <div class="panel-body">
-          <ul class="nav-links" style="font-size:14px;">
-            <li><a href="#">Stardew Wiki</a></li>
-            <li><a href="#">Nexus Mods</a></li>
-            <li><a href="#">r/StardewValley</a></li>
-            <li><a href="#">Discord</a></li>
-            <li><a href="#">YouTube Guides</a></li>
-          </ul>
+          <div class="asset-row">
+            <img src="img/sdv_asset.webp" alt="dark stone tiles" title="Graveyard Stone">
+            <img src="img/sdv_asset_2.webp" alt="purple tiles" title="Witch Floor">
+            <img src="img/sdv_asset_3.webp" alt="ice tiles" title="Frost Path">
+            <img src="img/sdv_asset_4.webp" alt="green tiles" title="Moss Path">
+          </div>
+          <div class="hint">free 2 use!! credit me plz</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">📊 Site Health</div>
+        <div class="panel-body">
+          <div class="health"><span>weeds</span><b id="weedCount">0</b></div>
+          <div class="health"><span>days since last visit</span><b id="awayDays">0</b></div>
+          <div class="health"><span>pages updated this year</span><b>14</b></div>
+          <div class="hint">if nobody visits, the weeds come back. that's how u know it's a real garden.</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DIARY SECTION -->
-  <div class="woven-section" style="margin-bottom:8px;">
-    <div class="panel-title">
-      <img src="sdv_oldweb_assets/paper_sprite.png" class="terminal-title-img" alt="">
-      Farm Diary — Digital Diary 1.0
-    </div>
-    <div style="display:grid; grid-template-columns:180px 1fr;">
-      <div style="background:#a0a0a0; border-right:2px solid #404040; padding:4px;">
-        <ul class="diary-entry-list">
-          <li class="active" onclick="showEntry(0, this)">Spring 14, Y3</li>
-          <li onclick="showEntry(1, this)">Spring 13, Y3</li>
-          <li onclick="showEntry(2, this)">Spring 10, Y3</li>
-          <li onclick="showEntry(3, this)">Winter 28, Y2</li>
-        </ul>
-      </div>
-      <div class="diary-content" id="diary-text">
-        <div class="diary-date">Spring 14, Year 3:</div>
-        Finally unlocked the greenhouse!! I spent ALL of spring getting those bundles done. Now I can grow strawberries all year round. Also the void chickens laid some eggs today which means MORE void mayo which means MORE gold. Perfection is within reach...
-      </div>
+  <!-- DIARY -->
+  <div class="woven-section" id="diary">
+    <div class="panel-title"><img src="img/paper_sprite.webp" class="terminal-title-img" alt=""> Farm Diary :: Digital Diary 1.0</div>
+    <div class="diary-grid">
+      <ul class="diary-entry-list" id="diaryList"></ul>
+      <div class="diary-content" id="diaryText"></div>
     </div>
   </div>
 
-  <!-- DESKTOP ICON BAR — new section using calc/folder/cup sprites -->
+  <!-- GUESTBOOK -->
+  <div class="panel" id="guestbook">
+    <div class="panel-title">📖 Guestbook :: sign it!!</div>
+    <div class="panel-body">
+      <form class="gb-form" id="gbForm">
+        <input id="gbName" maxlength="24" required placeholder="ur name">
+        <input id="gbFarm" maxlength="30" placeholder="ur farm name">
+        <input id="gbMsg" maxlength="140" required placeholder="message">
+        <button class="win-btn" type="submit">Sign</button>
+      </form>
+      <ul class="gb-list" id="gbList"></ul>
+    </div>
+  </div>
+
+  <!-- DESKTOP ICONS -->
   <div class="desktop-bar">
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/calc_sprite.png" alt="Calculator">
-      <span>Farm Calc</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/folder_sprite.png" alt="Folder">
-      <span>My Saves</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/paper_sprite.png" alt="Notes">
-      <span>Crop Notes</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/cup_sprite.png" alt="Cup">
-      <span>Coffee.exe</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/sdv_terminal.png" alt="Terminal">
-      <span>SV-FARM.bat</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/sdv_web_sprite.png" alt="Web">
-      <span>Ye Olde Web</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/scarecrow_sprite.png" alt="Scarecrow">
-      <span>Scarecrow</span>
-    </div>
-    <div class="desktop-icon">
-      <img src="sdv_oldweb_assets/chicken.png" alt="Chicken">
-      <span>Chickens</span>
-    </div>
+    <button class="desktop-icon" data-open="popup-error"><img src="img/calc_sprite.webp" alt=""><span>Farm Calc</span></button>
+    <button class="desktop-icon" data-jump="garden"><img src="img/folder_sprite.webp" alt=""><span>My Saves</span></button>
+    <button class="desktop-icon" data-jump="diary"><img src="img/paper_sprite.webp" alt=""><span>Crop Notes</span></button>
+    <button class="desktop-icon" data-open="popup-update"><img src="img/cup_sprite.webp" alt=""><span>Coffee.exe</span></button>
+    <button class="desktop-icon" data-open="popup-welcome"><img src="img/sdv_terminal.webp" alt=""><span>Wizard.exe</span></button>
+    <button class="desktop-icon" data-jump="webring"><img src="img/sdv_web_sprite.webp" alt=""><span>Ye Olde Web</span></button>
   </div>
 
-  <!-- FOOTER -->
   <div class="footer">
-    <img src="sdv_oldweb_assets/chicken.png" style="height:20px; image-rendering:pixelated; vertical-align:middle;" alt="chicken">
-    &nbsp; SV-FARM v2.3 :: Made with ♡ and way too many hours ::
-    <a href="#">Email me</a> | <a href="#">Sign Guestbook</a> | <a href="#">Top</a>
-    &nbsp; <img src="sdv_oldweb_assets/chicken.png" style="height:20px; image-rendering:pixelated; vertical-align:middle;" alt="chicken">
-    <br>
-    <span style="font-size:12px; color:#888;">Best viewed in Netscape Navigator 4.0 at 800×600. © 2024 SV-FARM. All rights reserved to ConcernedApe.</span>
+    <img src="img/chicken.webp" class="foot-chicken" alt="">
+    &nbsp; SV-FARM v19.0 :: made with ♡ and way too many hours :: no imports, ever ::
+    <a href="#guestbook">Sign Guestbook</a> | <a href="#top">Top</a>
+    &nbsp; <img src="img/chicken.webp" class="foot-chicken" alt="">
   </div>
-
 </div>
+
+<div id="pets" aria-hidden="true"></div>
 
 <script src="oldweb.js"></script>
 </body>

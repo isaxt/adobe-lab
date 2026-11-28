@@ -1,211 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Woven — Textile & Visualization</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-
-<!-- External CSS -->
-  <link rel="stylesheet" href="textile.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Woven · a guild of data weavers</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&family=DM+Mono:wght@300;400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="textile.css">
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#">Data Woven</a>
-    <ul class="nav-links">
-      <li><a href="#gallery">Collection</a></li>
-      <li><a href="#story">Method</a></li>
-      <li><a href="#technique">Technique</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
+<!--
+  Data Woven, 2041.
+  Dashboards are generated on demand now, perfectly, about anything.
+  This guild works the other way: one row a day, by hand, the way
+  knitters make temperature blankets and the way Andean khipu kept
+  records in knotted cord. The loom on this page asks for your day
+  and for the movement of your hand. It keeps both.
+-->
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-text">
-      <div class="hero-eyebrow">textile × data × perception</div>
-      <h1 class="hero-title">
-        Where<br/>
-        <em class="sketch-underline">threads</em><br/>
-        become<br/>
-        data
-      </h1>
-      <p class="hero-subtitle">
-        An exploration of tactile information — the intersection of woven structure and humanistic data visualization, in the tradition of <em>Giorgia Lupi</em>'s belief that data has a human face.
-      </p>
-      <div class="hero-annotation">
-        ↳ Each thread is a measurement.<br/>
-        Each knot, a data point.<br/>
-        Warp and weft as x and y.<br/>
-        Tension as standard deviation.
-      </div>
-    </div>
-    <div class="hero-viz">
-      <svg id="hero-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
-  </section>
+<nav class="topnav">
+  <a class="nav-logo" href="#top">Data Woven</a>
+  <ul class="nav-links">
+    <li><a href="#loom">The loom</a></li>
+    <li><a href="#gallery">Collection</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="../../index.html">&larr; Field guide</a></li>
+  </ul>
+</nav>
 
-  <!-- THREAD DIVIDER -->
-  <div class="thread-divider">
-    <svg viewBox="0 0 1200 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="24">
-      <path d="M0,12 Q50,2 100,12 Q150,22 200,12 Q250,2 300,12 Q350,22 400,12 Q450,2 500,12 Q550,22 600,12 Q650,2 700,12 Q750,22 800,12 Q850,2 900,12 Q950,22 1000,12 Q1050,2 1100,12 Q1150,22 1200,12" stroke="#b5471b" stroke-width="1" fill="none" opacity="0.4"/>
-      <path d="M0,12 Q60,18 120,12 Q180,6 240,12 Q300,18 360,12 Q420,6 480,12 Q540,18 600,12 Q660,6 720,12 Q780,18 840,12 Q900,6 960,12 Q1020,18 1080,12 Q1140,6 1200,12" stroke="#5c7a5e" stroke-width="0.5" fill="none" opacity="0.4"/>
-      <path d="M0,16 Q80,8 160,16 Q240,24 320,16 Q400,8 480,16 Q560,24 640,16 Q720,8 800,16 Q880,24 960,16 Q1040,8 1120,16 Q1160,22 1200,16" stroke="#4a6b8a" stroke-width="0.5" fill="none" opacity="0.3"/>
-    </svg>
+<header class="hero" id="top">
+  <div class="hero-text">
+    <h1 class="hero-title">Where <em class="sketch-underline">threads</em> become data</h1>
+    <p class="hero-subtitle">
+      Data Woven is a guild of weavers, knitters and quilters in 2041. A dashboard about anything takes a second
+      to generate now, so the guild only keeps records that somebody made by hand: one row for each day,
+      dyed and beaten into the cloth.
+    </p>
+    <p class="hero-subtitle">
+      We work in the tradition of Giorgia Lupi's data humanism, the temperature blankets knitters have made
+      for decades, and the khipu of the Andes, where knotted cords held a whole empire's records.
+    </p>
+    <a class="hero-cta" href="#loom">Weave today's row &darr;</a>
+  </div>
+  <figure class="hero-figure">
+    <img src="img/textile_data.webp" alt="A long textile hanging titled Textile Data Timeline, with beaded threads in columns">
+    <figcaption class="hand">exoplanet discoveries, 1 bead = 1 planet. 4 months on the loom.</figcaption>
+  </figure>
+</header>
+
+<!-- LOOM -->
+<section class="loom-section" id="loom">
+  <div class="loom-intro">
+    <h2>Your blanket</h2>
+    <p>
+      Answer four questions about today. Each answer dyes one row of weft. Then pass the shuttle across the warp
+      by dragging it from one side to the other. Go slowly and the row lies flat. Rush and it puckers. The cloth
+      records both your day and how you moved. Come back tomorrow and weave the next band.
+    </p>
   </div>
 
-  <!-- GALLERY -->
-  <section class="gallery-section" id="gallery">
-    <div class="section-label">§ 01 — Collection</div>
-    <div class="gallery-intro">
-      <h2 class="reveal">Fifteen<br/><em>data-woven</em><br/>studies</h2>
-      <p class="reveal delay-2">Each piece in this collection treats the loom as a computational instrument — warp threads as variables, weft passages as recorded observations. The resulting textiles are simultaneously functional objects and hand-drawn charts.</p>
-    </div>
-    <div class="gallery-grid" id="gallery-grid">
-      <!-- Populated by JS -->
-    </div>
-  </section>
-
-  <!-- THREAD DIVIDER 2 -->
-  <div class="thread-divider">
-    <svg viewBox="0 0 1200 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="24">
-      <path d="M0,8 Q100,16 200,8 Q300,0 400,8 Q500,16 600,8 Q700,0 800,8 Q900,16 1000,8 Q1100,0 1200,8" stroke="#c9922a" stroke-width="1.2" fill="none" opacity="0.5"/>
-      <path d="M0,14 Q80,6 160,14 Q240,22 320,14 Q400,6 480,14 Q560,22 640,14 Q720,6 800,14 Q880,22 960,14 Q1040,6 1120,14 Q1160,20 1200,14" stroke="#8b7ba8" stroke-width="0.7" fill="none" opacity="0.35"/>
-    </svg>
-  </div>
-
-  <!-- DATA STORY -->
-  <section class="data-story" id="story">
-    <div class="section-label">§ 02 — Method</div>
-    <h2>How information becomes material, and material becomes meaning</h2>
-    <div class="story-grid">
-      <div class="story-card reveal">
-        <div class="story-card-num">01 / COLLECT</div>
-        <h3>Gathering the weft</h3>
-        <p>Data is collected from ambient, ecological, and personal sources — sleep rhythms, urban noise levels, microbiome diversity. Each dataset becomes a palette of thread colors and tensions.</p>
-        <svg viewBox="0 0 240 80" id="chart-collect"></svg>
-      </div>
-      <div class="story-card reveal delay-2">
-        <div class="story-card-num">02 / ENCODE</div>
-        <h3>Mapping to material</h3>
-        <p>Variables are assigned to physical properties: color saturation maps to data magnitude, thread weight to frequency, crossing density to correlation strength between two observed phenomena.</p>
-        <svg viewBox="0 0 240 80" id="chart-encode"></svg>
-      </div>
-      <div class="story-card reveal delay-4">
-        <div class="story-card-num">03 / WEAVE</div>
-        <h3>The loom as algorithm</h3>
-        <p>The act of weaving executes the encoding. No two passes of the shuttle are identical — human variation becomes an aesthetic feature, a departure from machine precision that renders data humanistic.</p>
-        <svg viewBox="0 0 240 80" id="chart-weave"></svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="manifesto" id="about">
-    <div class="manifesto-num">I</div>
-    <div class="manifesto-body">
-      <div class="section-label">§ 03 — Philosophy</div>
-      <h2 class="reveal">Data is not <em>cold</em>. It is gathered by hands, about lives.</h2>
-      <p class="reveal delay-1">In the tradition of Giorgia Lupi's "data humanism," we believe that the visual representation of information should retain the fingerprint of its human origin. Statistics are not abstract — they are counts of people, measurements of growth, recordings of the world as someone experienced it on a specific day.</p>
-      <p class="reveal delay-2">Textile art embodies this philosophy physically. A woven piece remembers every hand that touched the loom, every decision made about color and tension. It is inherently imprecise, contextual, personal — and that is precisely what makes it true.</p>
-      <p class="reveal delay-3">Our work sits at the intersection of these two traditions: rigorous data collection married to tactile, imperfect, beautiful material encoding.</p>
-    </div>
-    <div class="manifesto-aside reveal delay-4">
-      <div class="annotation-block" data-label="Note on method">
-        <p>All datasets are treated as continuous observations rather than discrete values. Interpolation is applied before encoding to produce smooth gradient transitions in the woven surface.</p>
-      </div>
-      <div class="annotation-block" data-label="On imprecision">
-        <p>Human loom operation introduces ±3–7% variation in thread tension. This is considered signal, not noise. It is the mark of authorship.</p>
-      </div>
-      <div class="annotation-block" data-label="Materials used">
-        <p>Merino wool / 120 tex<br/>Raw silk / 40 denier<br/>Linen warp / 16/1 lea<br/>Cotton supplementary weft</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TECHNIQUE -->
-  <section class="technique-section" id="technique">
-    <div class="section-label">§ 04 — Technique</div>
-    <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:400;max-width:600px;line-height:1.15;margin-bottom:0;">The four languages of data weaving</h2>
-    <div class="technique-grid">
-      <div class="technique-panel reveal">
-        <div>
-          <div class="technique-tag">Technique I</div>
-          <h3>Ikat encoding</h3>
-          <p>Threads are resist-dyed before weaving according to a data distribution. The resulting bleed patterns mirror the natural uncertainty in ecological measurements.</p>
+  <div class="loom-grid">
+    <div class="loom-frame">
+      <div class="loom-beam top" aria-hidden="true"></div>
+      <canvas id="loomCanvas" aria-label="Your woven blanket. Each band is one day, each row one answer."></canvas>
+      <div class="shuttle-track" id="track">
+        <div class="shuttle" id="shuttle" role="slider" aria-label="Shuttle. Drag across to weave a row." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <span aria-hidden="true"></span>
         </div>
-        <svg viewBox="0 0 300 100" id="viz-ikat"></svg>
       </div>
-      <div class="technique-panel reveal delay-1">
-        <div>
-          <div class="technique-tag" style="color:rgba(245,240,232,0.4)">Technique II</div>
-          <h3>Supplementary weft</h3>
-          <p>Additional threads float above the base cloth to annotate outliers — the Lupi-esque act of circling and naming the exceptional datum.</p>
-        </div>
-        <svg viewBox="0 0 300 100" id="viz-weft"></svg>
-      </div>
-      <div class="technique-panel reveal delay-2">
-        <div>
-          <div class="technique-tag" style="color:rgba(245,240,232,0.4)">Technique III</div>
-          <h3>Pile and texture</h3>
-          <p>Raised pile encodes intensity — areas of high measurement density emerge physically from the surface, legible by touch as much as by sight.</p>
-        </div>
-        <svg viewBox="0 0 300 100" id="viz-pile"></svg>
-      </div>
-      <div class="technique-panel reveal delay-3">
-        <div>
-          <div class="technique-tag">Technique IV</div>
-          <h3>Color sequence</h3>
-          <p>A handcrafted palette of 47 dye baths, each corresponding to a quantile in the source dataset, applied sequentially to yarn before winding.</p>
-        </div>
-        <svg viewBox="0 0 300 100" id="viz-color"></svg>
-      </div>
+      <div class="loom-beam bottom" aria-hidden="true"></div>
+      <p class="loom-status" id="loomStatus">answer the first question, then drag the shuttle across</p>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer id="contact">
-    <div class="footer-grid">
-      <div>
-        <h4>Data Woven</h4>
-        <p>A project exploring the intersection of textile art and humanistic data visualization.</p>
-      </div>
-      <div>
-        <h4>Index</h4>
-        <a href="#gallery">Collection</a>
-        <a href="#story">Method</a>
-        <a href="#technique">Technique</a>
-        <a href="#about">Philosophy</a>
-      </div>
-      <div>
-        <h4>Influences</h4>
-        <a href="#">Giorgia Lupi — Data Humanism</a>
-        <a href="#">Anni Albers — On Weaving</a>
-        <a href="#">Sheila Hicks — Textiles</a>
-        <a href="#">Dear Data — Posavec & Lupi</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-logo">Data Woven</span>
-      <span class="footer-copy">Textile × Data × Perception</span>
-    </div>
-  </footer>
+    <div class="loom-side">
+      <ol class="questions" id="questions">
+        <li data-q="0">
+          <h3>How did you sleep?</h3>
+          <p class="hand">indigo, dyed darker for each hour</p>
+          <input type="range" min="2" max="11" value="7" step="0.5" id="q0" aria-label="hours of sleep">
+          <output for="q0" id="q0out">7 hours</output>
+        </li>
+        <li data-q="1">
+          <h3>What was the weather inside you?</h3>
+          <p class="hand">pick a dye bath</p>
+          <div class="swatches" id="q1"></div>
+        </li>
+        <li data-q="2">
+          <h3>How long were you outside?</h3>
+          <p class="hand">thicker yarn for more hours</p>
+          <input type="range" min="0" max="8" value="1" step="0.5" id="q2" aria-label="hours outside">
+          <output for="q2" id="q2out">1 hour</output>
+        </li>
+        <li data-q="3">
+          <h3>How many people did you really talk to?</h3>
+          <p class="hand">one knot each, like a khipu</p>
+          <input type="range" min="0" max="12" value="3" step="1" id="q3" aria-label="people you talked to">
+          <output for="q3" id="q3out">3 people</output>
+        </li>
+      </ol>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightbox-close">[ close ]</button>
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="legend" id="legend" aria-live="polite"></div>
+
+      <div class="loom-tools">
+        <button type="button" id="dashBtn" class="ghost">Render as a dashboard</button>
+        <button type="button" id="saveBtn" class="ghost">Download the cloth</button>
+      </div>
+      <div class="dash" id="dash" hidden>
+        <canvas id="dashCanvas" width="520" height="220" aria-label="The same data as a bar chart"></canvas>
+        <p class="hand" id="dashNote"></p>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-intro">
+    <h2>The guild's <em>collection</em></h2>
+    <p>
+      Fifteen studies by guild members. Each treats the loom, the hoop or the quilt frame as an instrument for recording.
+      Click one to read who made it and how long it took.
+    </p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- METHOD -->
+<section class="method" id="method">
+  <h2>How information becomes cloth</h2>
+  <div class="method-grid">
+    <article>
+      <span class="num">01 / gather</span>
+      <h3>One measurement at a time</h3>
+      <p>Guild members collect their own data: sleep, river levels, how many birds at the feeder. Nothing is downloaded. If you didn't watch it happen, you don't weave it.</p>
+    </article>
+    <article>
+      <span class="num">02 / encode</span>
+      <h3>A key you can feel</h3>
+      <p>Colour is a value. Yarn weight is a duration. Knots are counts, the way a khipu cord holds numbers in its knots. Every piece carries a hand-drawn legend, because a chart nobody can read back is just pattern.</p>
+    </article>
+    <article>
+      <span class="num">03 / weave</span>
+      <h3>The hand stays in it</h3>
+      <p>No two passes of the shuttle are alike. That variation is kept on purpose. Anni Albers wrote about letting the material lead. Here the material includes the weaver's tiredness on a Tuesday.</p>
+    </article>
+  </div>
+
+  <aside class="notes">
+    <div class="note"><span class="hand">on imprecision</span><p>A row woven by hand varies by a few percent in tension. The guild counts that as signal. It's the part of the record that says who made it.</p></div>
+    <div class="note"><span class="hand">on speed</span><p>A generated dashboard about your week takes under a millisecond. A temperature blanket takes a year. Both show the data. Only one of them was there.</p></div>
+    <div class="note"><span class="hand">materials</span><p>merino wool, 120 tex<br>raw silk, 40 denier<br>linen warp, 16/1 lea<br>cotton for knots</p></div>
+  </aside>
+</section>
+
+<footer class="foot">
+  <span class="nav-logo">Data Woven</span>
+  <span>a speculative guild, 2041 · after Lupi, Albers and the khipukamayuq · <a href="../../index.html">back to the field guide</a></span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-inner" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lightbox-close" id="lbClose">[ close ]</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-card">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <dl id="lbMeta"></dl>
+    </div>
+  </div>
+</div>
 
 <script src="textile.js"></script>
-
 </body>
 </html>

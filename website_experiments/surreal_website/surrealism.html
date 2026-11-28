@@ -3,41 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>glitch reliquary</title>
-
+<title>dreams in compression artifacts</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Micro+5&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Micro+5&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="surreal.css">
-
 </head>
 <body>
 
-<div class="scene" id="scene">
-  <img class="bg" src="./surreal_assets/colorful_background.png" alt="">
+<!--
+  dreams in compression artifacts, 2041.
+  Dream apps now generate a dream on request, in perfect resolution.
+  This page is a reliquary for the other kind: dreams somebody actually had,
+  written down the way the surrealists did it (fast, no correcting), and
+  kept at low quality on purpose. Look at anything too long and it degrades,
+  the way a dream does when you try to hold it still.
+-->
 
-  <span class="title">glitch reliquary</span>
+<img class="bg" src="img/colorful_background.webp" alt="" aria-hidden="true">
+<div class="grain" aria-hidden="true"></div>
 
-  
-  <img class="checker" src="./surreal_assets/checker_room.png" alt="Checker room" data-speed="0.3">
-  <img class="orb" src="./surreal_assets/orb.png" alt="Orb" data-speed="0.5">
-  <img class="angel-face" src="./surreal_assets/angel_face.png" alt="Angel face" data-speed="0.2">
-  <img class="hippo" src="./surreal_assets/hippo.png" alt="Hippo" data-speed="0.4">
-  <img class="split-statue" src="./surreal_assets/split_statue.png" alt="Split statue" data-speed="0.3">
-  <img class="stairwell" src="./surreal_assets/stairwell_door.png" alt="Stairwell door" data-speed="0.25">
-  <img class="sun-stairs" src="./surreal_assets/sun_stairs.png" alt="Sun stairs" data-speed="0.15">
+<a class="home-link" href="../../index.html">wake up (back to the field guide)</a>
 
+<main>
+  <section class="scene" id="scene" aria-label="a dream collage. objects fade if you stare at them.">
+    <h1 class="title">dreams in<br>compression artifacts</h1>
+    <p class="scene-note">don't stare. things here fall apart when you look straight at them.</p>
 
-  <div id="quote-container"></div>
-  
-  <div class="vignette"></div>
-  <div class="grain"></div>
-</div>
+    <figure class="obj" data-key="room" style="top:6%;left:3%;width:min(300px,26vw)"><canvas data-src="checker_room"></canvas><figcaption>a room you've been in</figcaption></figure>
+    <figure class="obj" data-key="orb" style="top:9%;right:6%;width:min(130px,11vw)"><canvas data-src="orb"></canvas><figcaption>the clock that was a planet</figcaption></figure>
+    <figure class="obj" data-key="face" style="top:16%;left:38%;width:min(300px,24vw)"><canvas data-src="angel_face"></canvas><figcaption>the moon, but it knew you</figcaption></figure>
+    <figure class="obj" data-key="animal" style="top:34%;right:3%;width:min(220px,18vw)"><canvas data-src="hippo"></canvas><figcaption>it had wings and nobody mentioned it</figcaption></figure>
+    <figure class="obj" data-key="statue" style="top:50%;left:40%;width:min(300px,24vw)"><canvas data-src="split_statue"></canvas><figcaption>two people who were one person</figcaption></figure>
+    <figure class="obj" data-key="door" style="top:46%;left:3%;width:min(170px,14vw)"><canvas data-src="stairwell_door"></canvas><figcaption>the door that said 13th</figcaption></figure>
+    <figure class="obj" data-key="stairs" style="bottom:2%;right:2%;width:min(420px,32vw)"><canvas data-src="sun_stairs"></canvas><figcaption>stairs that kept going up</figcaption></figure>
+    <figure class="obj" data-key="spiral" style="bottom:4%;left:20%;width:min(260px,20vw)"><canvas data-src="empty_stairs"></canvas><figcaption>the same stairs, empty</figcaption></figure>
 
+    <div id="quotes" aria-hidden="true"></div>
+  </section>
 
-<!-- JS -->
+  <section class="journal" id="journal">
+    <div class="journal-copy">
+      <h2>write down a dream</h2>
+      <p>
+        The surrealists kept dream journals and wrote by <i>automatic writing</i>: as fast as possible, without
+        stopping, without correcting. Breton's rule was to keep going even when the sentence stops making sense,
+        because that's where it starts being yours.
+      </p>
+      <p>
+        So the rules here are his. Backspace doesn't work. You get ninety seconds from the first key. Write down
+        a dream you actually had, even a piece of one. The collage above wakes up when your dream mentions
+        something it knows.
+      </p>
+    </div>
+
+    <div class="writer">
+      <div class="writer-bar">
+        <span id="timer">01:30</span>
+        <span id="recall">0 of 8 objects remembered</span>
+      </div>
+      <textarea id="dream" rows="9" spellcheck="false" placeholder="last night I was in a building that..." aria-describedby="rules"></textarea>
+      <p id="rules" class="rules">no backspace · no delete · no going back · 90 seconds</p>
+      <div class="writer-tools">
+        <label>hours since waking <input type="number" id="hours" min="0" max="72" value="2"></label>
+        <button type="button" id="seal">keep this dream</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reliquary" id="reliquary">
+    <h2>the reliquary</h2>
+    <p class="rel-note">every dream kept here is stored at low quality, on purpose. a dream at full resolution is a render.</p>
+    <div class="rel-grid" id="relGrid"></div>
+  </section>
+</main>
+
+<footer class="foot">dreams in compression artifacts · a speculative reliquary, 2041 · <a href="../../index.html">back to the field guide</a></footer>
+
 <script src="surreal.js"></script>
-
 </body>
 </html>
