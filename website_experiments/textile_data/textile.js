@@ -41,7 +41,7 @@ const GLYPH = {
   const ox = Math.round((W - cols * s) / 2), oy = Math.round((H - 7 * s) / 2);
   const r = rng(7);
   // aida cloth: a grid of holes
-  x.fillStyle = "#f4eedf"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#f3f5f8"; x.fillRect(0, 0, W, H);
   x.fillStyle = "rgba(90,70,40,.18)";
   for (let gx = 0; gx < W; gx += s / 2) for (let gy = 0; gy < H; gy += s / 2) x.fillRect(gx - .8, gy - .8, 1.6, 1.6);
   // running stitch border in lichen green
@@ -138,7 +138,7 @@ function drawBlanket() {
   const rows = allRows();
   bcv.width = PAD_L + 48 * SW + PAD_R; bcv.height = rows.length * SH + 16;
   const x = bcv.getContext("2d");
-  x.fillStyle = "#fbf8f0"; x.fillRect(0, 0, bcv.width, bcv.height);
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, bcv.width, bcv.height);
   rows.forEach((row, i) => {
     const y0 = 8 + i * SH;
     drawStitches(x, row, y0, SW, SH);
@@ -180,7 +180,7 @@ const knit = { holds: [], drops: 0, start: 0, down: 0, raf: 0, timer: 0 };
 const steps = n => ["#rs1", "#rs2", "#rs3", "#rs4"].forEach((s, i) => $(s).hidden = i !== n - 1);
 const rowCv = $("#rowCv"), rx = rowCv.getContext("2d");
 function drawRow(rowOverride) {
-  rx.fillStyle = "#fffdf7"; rx.fillRect(0, 0, rowCv.width, rowCv.height);
+  rx.fillStyle = "#ffffff"; rx.fillRect(0, 0, rowCv.width, rowCv.height);
   const cw = (rowCv.width - PAD_L - PAD_R) / 48, sh = 40;
   // the needle
   rx.strokeStyle = "#a89c80"; rx.lineWidth = 5; rx.lineCap = "round";
@@ -274,7 +274,7 @@ const SUBS = [
     verdict: "in", reg: "Entered, tagged AI-assisted. Ines came to circle with the sketchbook. The layout was traced from a generated mockup and she said so before anyone asked. Then she stitched a row of the next week in front of us. June witnessed it." },
   { key: "plant", img: "img/plant_growth.webp", title: "Plant growth & stress chart", from: "a member's cousin, by email", claim: "pieced denim and linen, hand quilted, 60 hours",
     tells: [
-      { x: .09, y: .53, r: .08, t: "PERFORMANCE INEX. The D is missing on a label someone supposedly embroidered." },
+      { x: .09, y: .53, r: .08, t: "The label reads \"PERFORMANCE INEX\". The D is missing from a word someone supposedly embroidered." },
       { x: .52, y: .64, r: .12, t: "The wavy couching passes over every bar with no tacking stitch where it crosses a seam." },
       { x: .53, y: .81, r: .07, t: "The axis says stress and gives no scale, no units, nothing to read off." },
       { x: .45, y: .87, r: .09, t: "A performance scale of beads with no values. Decoration shaped like data." }
@@ -292,7 +292,7 @@ const SUBS = [
     verdict: "out", reg: "Not entered. The river-walk group exists and their samples are real. This piece isn't made from them. They're bringing the jars to circle next month and starting over." },
   { key: "global", img: "img/global_textile.webp", title: "Global CO₂ emissions", from: "unsigned, by post", claim: "scrap fabric, cord and ceramic beads, 1850 to 2020",
     tells: [
-      { x: .12, y: .12, r: .08, t: "THE FIRST AID, stitched around a ring, means nothing here." },
+      { x: .12, y: .12, r: .08, t: "\"THE FIRST AID\" is stitched around a ring and means nothing here." },
       { x: .86, y: .76, r: .11, t: "The key-code lists elurope, naim and eurcority." },
       { x: .21, y: .40, r: .08, t: "The printed chart underneath has an axis label in letters that don't form words." },
       { x: .60, y: .34, r: .13, t: "Nine key codes and no bead carries any of them. Bead size follows nothing." }

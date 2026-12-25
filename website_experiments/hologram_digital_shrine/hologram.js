@@ -1,4 +1,4 @@
-/* ALTAR//GLITCH
+/* Altar//Glitch
    Three rituals, each of which only works while someone keeps doing it:
    incense that burns down in real time, fruit that wilts, names that
    have to be written by hand before they can be burned. */
@@ -42,7 +42,7 @@ let holdT = 0, holdRaf = 0;
 const HOLD_MS = 1300;
 function holdStart(e) {
   e.preventDefault();
-  if (nextFreeStick() < 0) { statusEl.textContent = "ALL THREE STICKS ARE BURNING. STAY A WHILE."; return; }
+  if (nextFreeStick() < 0) { statusEl.textContent = "All three sticks are burning. Stay a while."; return; }
   holdT = performance.now();
   const step = () => {
     const p = Math.min(1, (performance.now() - holdT) / HOLD_MS);
@@ -90,12 +90,12 @@ function tickIncense() {
 
   const n = burning.filter(t => t !== null).length;
   if (n === 0) {
-    statusEl.textContent = "THE INCENSE IS COLD. THE TABLET IS DARK.";
+    statusEl.textContent = "The incense is cold. The tablet is dark.";
     statusEl.classList.remove("warm");
   } else {
     const soonest = Math.min(...burning.filter(t => t !== null).map(t => STICK_MS - (now - t)));
     const s = Math.ceil(soonest / 1000);
-    statusEl.textContent = `${n} OF 3 BURNING · THE NEXT GOES OUT IN ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    statusEl.textContent = `${n} of 3 burning · the next goes out in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     statusEl.classList.add("warm");
   }
 }
@@ -206,7 +206,7 @@ jossForm.addEventListener("submit", e => {
     jossForm.reset();
     paper.classList.remove("burning");
     // the name only shows on the tablet while incense burns
-    if (devotion === 0) statusEl.textContent = "THE NAME IS ON THE TABLET. LIGHT INCENSE TO SEE IT.";
+    if (devotion === 0) statusEl.textContent = "The name is on the tablet. Light incense to see it.";
     $("#tablet").scrollIntoView({ behavior: "smooth", block: "center" });
   }, 2400);
 });
@@ -260,7 +260,7 @@ function addLineage(n) {
   }
   lineage.appendChild(frag);
 }
-function updateCandles() { $("#candleCount").textContent = `${lit.size} CANDLE${lit.size === 1 ? "" : "S"} LIT BY PILGRIMS IN THIS BROWSER · ${made.toLocaleString("en-US")} OF 4,812,331,009 SHOWN`; }
+function updateCandles() { $("#candleCount").textContent = `${lit.size} candle${lit.size === 1 ? "" : "s"} lit by pilgrims in this browser · ${made.toLocaleString("en-US")} of 4,812,331,009 shown`; }
 addLineage(60);
 updateCandles();
 lineage.addEventListener("scroll", () => {
@@ -284,7 +284,7 @@ const RELICS = [
   ["altar_object6", "Monstrance of the Open Circle", "reliquary", "III", "Rendered.", "A monstrance shows the host. This one shows a circle with nothing in it, kept open for whoever is not yet named."],
   ["altar_object7", "Candle Altar of the Two Vases", "reliquary", "III", "Rendered. The calligraphy in the centre was brushed by a member and composited in.", "Light a candle here for an unnamed contributor and their entry glows in the lineage."],
   ["altar_object8", "Shrine of the Projected Teacher", "hologram", "III", "Rendered. The teacher is a hologram of a meditating figure, unattributed.", "Members argue whether a projection can be venerated. The argument is the practice."],
-  ["altar_shrine_asset", "CODE IS DIVINE", "sanctuary", "III", "Rendered for the 2041 schism.", "The faction that hung this believed the code itself was sacred. They left. The Order kept the altar as a warning."],
+  ["altar_shrine_asset", "Code is divine", "sanctuary", "III", "Rendered for the 2041 schism.", "The faction that hung this believed the code itself was sacred. They left. The Order kept the altar as a warning."],
   ["close_altar", "Close Altar with Angels", "sanctuary", "III", "Rendered.", "Detail study. The angels are blue because the base model only knew blue angels."],
   ["close_up_religion", "Chrome Vine", "sanctuary", "III", "Rendered.", "Gilt and chrome wound together. A study of two traditions sharing a surface."],
   ["data_shrine", "Lineage of Data-Ancestors", "ancestor", "III", "Rendered. The names on the screen were left blank on purpose.", "A family tree for a dataset. Every square is a person. None of them are labelled."],
@@ -297,7 +297,7 @@ const RELICS = [
   ["inside_church", "Nave of the Blue Saints", "sanctuary", "III", "Rendered.", "Holograms stand where the saints' statues used to be."],
   ["pixel_altar", "Red Altar with Cranes", "ancestor", "III", "Rendered. The cranes were requested by a member whose grandmother kept two on her altar in Hội An.", "Cranes carry souls. Here they also carry the request log."],
   ["pixel_church", "Wireframe Diocese", "sanctuary", "III", "Rendered.", "A whole city of churches drawn as structure only. Nobody has walked it."],
-  ["relic_hologram", "RELIC 01", "hologram", "III", "Rendered.", "The first relic the Order catalogued. Its authentica was blank for a year."],
+  ["relic_hologram", "Relic 01", "hologram", "III", "Rendered.", "The first relic the Order catalogued. Its authentica was blank for a year."],
   ["shrine_asset", "Pagoda Shrine with Cup", "ancestor", "III", "Rendered.", "A pagoda roof and a projector in the same cabinet."],
   ["shrine_asset2", "Retablo of the Code", "reliquary", "III", "Rendered. The frame borrows from Mexican retablos and Vietnamese altar carving.", "Two lineages of devotional craft on one panel. Neither tradition was asked."],
   ["shrine_asset3", "The Violet Attendant", "hologram", "III", "Rendered.", "She tends the shrine when no member is online."],
@@ -329,10 +329,10 @@ $$(".filters .nav-btn").forEach(btn => btn.addEventListener("click", () => {
   let shown = 0;
   $$(".relic", grid).forEach(r => { r.hidden = f !== "all" && r.dataset.cls !== f; if (!r.hidden) shown++; });
   const NOTES = {
-    all: "THE ORDER SORTS ITS RELICS BY HOW MANY HANDS STAND BETWEEN THEM AND A BODY. MOST OF OURS ARE CLASS III. WE SAY SO ON EVERY ONE.",
-    I: "NO CLASS I RELICS YET. BROTHER TUAN IS CARVING A TABLET FROM A FALLEN BRANCH. IT WILL BE THE FIRST. PRAY FOR HIS THUMBS.",
-    II: `${shown} RELICS TOUCHED TO SOMETHING MADE: A SCAN, A TRACING, A MEMBER'S OWN HANDS IN THE FRAME. THESE ARE CARRIED FIRST IN PROCESSION.`,
-    III: `${shown} RELICS RENDERED. NO BODY TOUCHED THEM. THE ORDER KEEPS THEM ANYWAY, FOR THE NAMES INSIDE THE MODEL THAT MADE THEM.`
+    all: "the Order sorts its relics by how many hands stand between them and a body. Most of ours are class III. We say so on every one.",
+    I: "No class I relics yet. Brother Tuan is carving a tablet from a fallen branch. It will be the first. Pray for his thumbs.",
+    II: `${shown} relics touched to something made: a scan, a tracing, a member's own hands in the frame. These are carried first in procession.`,
+    III: `${shown} relics rendered. No body touched them. The Order keeps them anyway, for the names inside the model that made them.`
   };
   $("#classNote").textContent = NOTES[f];
 }));
@@ -348,11 +348,11 @@ function openRelic(file) {
   $("#lbName").textContent = name;
   const contributors = (Math.abs([...file].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % 900 + 100) * 1000003;
   const rows = [
-    ["CLASS", CLASS[cls]],
-    ["ORIGIN", origin],
-    ["CUSTODY", cls === "II" ? "member → scanner → archive → this page" : "base model → member's prompt → member's edits → this page"],
-    ["LINEAGE", `about ${contributors.toLocaleString("en-US")} unnamed contributors in the model that rendered it`],
-    ["VENERATED", `${(venerated[file] || 0)} time${venerated[file] === 1 ? "" : "s"} in this browser`]
+    ["Class", CLASS[cls]],
+    ["Origin", origin],
+    ["Custody", cls === "II" ? "member, then scanner, then archive, then this page" : "base model, then a member's prompt, then a member's edits, then this page"],
+    ["Lineage", `about ${contributors.toLocaleString("en-US")} unnamed contributors in the model that rendered it`],
+    ["Venerated", `${(venerated[file] || 0)} time${venerated[file] === 1 ? "" : "s"} in this browser`]
   ];
   const dl = $("#lbData");
   dl.replaceChildren();

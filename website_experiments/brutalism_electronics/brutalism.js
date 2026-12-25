@@ -65,8 +65,8 @@ const JACKS = {
   "dly.in":    { in: () => M.dlyIn },
   "out.in":    { in: () => M.outIn }
 };
-const NAMES = { "vco.out": "VCO", "noise.out": "NOISE", "lfo.out": "LFO", "vcf.out": "VCF", "vca.out": "VCA", "dly.out": "DELAY",
-  "vco.fm": "VCO FM", "vcf.in": "VCF IN", "vcf.cv": "VCF CUTOFF", "vca.in": "VCA IN", "vca.cv": "VCA LEVEL", "dly.in": "DELAY IN", "out.in": "OUT" };
+const NAMES = { "vco.out": "VCO out", "noise.out": "noise out", "lfo.out": "LFO out", "vcf.out": "VCF out", "vca.out": "VCA out", "dly.out": "delay out",
+  "vco.fm": "VCO FM", "vcf.in": "VCF in", "vcf.cv": "VCF cutoff", "vca.in": "VCA in", "vca.cv": "VCA level", "dly.in": "delay in", "out.in": "output" };
 
 /* =========================================================
    CABLES
@@ -142,13 +142,13 @@ function updateSheet() {
   ol.replaceChildren();
   if (!cables.length) ol.innerHTML = '<li class="muted">no cables yet</li>';
   if (sealed) {
-    ol.innerHTML = '<li class="muted">PROPRIETARY PATCH. CONTENTS NOT DISCLOSED.</li>';
+    ol.innerHTML = '<li class="muted">Proprietary patch. Contents not disclosed.</li>';
     $("#cableCount").textContent = "?? cables";
     return;
   }
   cables.forEach(c => {
     const li = document.createElement("li");
-    li.textContent = `${NAMES[c.from]} → ${NAMES[c.to]}`;
+    li.textContent = `${NAMES[c.from]} into ${NAMES[c.to]}`;
     li.style.borderLeft = `6px solid ${c.color}`;
     li.style.paddingLeft = "6px";
     ol.appendChild(li);
@@ -160,7 +160,7 @@ function updateSheet() {
 // tell the player what their patch is doing, in plain words
 function explain() {
   if (sealed) return;
-  if (!powered) { readout.textContent = "POWER IS OFF. FLIP THE ROCKER, THEN PATCH."; return; }
+  if (!powered) { readout.textContent = "Power is off. Flip the rocker, then patch."; return; }
   const reaches = new Set(["out.in"]);
   let grew = true;
   const feeds = { "vcf.out": ["vcf.in"], "vca.out": ["vca.in"], "dly.out": ["dly.in"] };
@@ -176,11 +176,11 @@ function explain() {
     });
   }
   const srcs = ["vco.out", "noise.out", "lfo.out"].filter(s => audible.has(s));
-  if (!cables.length) readout.textContent = "POWERED. SILENT. NOTHING IS CONNECTED, SO NOTHING HAPPENS. DRAG FROM VCO OUT TO OUT IN.";
-  else if (!srcs.length) readout.textContent = "CABLES IN, BUT NO SOUND SOURCE REACHES THE OUT JACK YET. FOLLOW THE SIGNAL.";
+  if (!cables.length) readout.textContent = "Powered and silent. Nothing is connected yet. Drag from VCO out to the output jack.";
+  else if (!srcs.length) readout.textContent = "Cables are in, but no sound source reaches the output yet. Follow the signal.";
   else {
     const mods = cables.filter(c => JACKS[c.to].cv).map(c => `${NAMES[c.from]} moving ${NAMES[c.to]}`);
-    readout.textContent = `YOU'RE HEARING ${srcs.map(s => NAMES[s]).join(" + ")}${audible.has("vcf.out") ? " THROUGH THE FILTER" : ""}${audible.has("dly.out") ? " WITH ECHO" : ""}.` + (mods.length ? ` ${mods.join(", ")}.` : " TRY PATCHING THE LFO INTO A CV JACK.");
+    readout.textContent = `You're hearing ${srcs.map(s => NAMES[s]).join(" and ")}${audible.has("vcf.out") ? " through the filter" : ""}${audible.has("dly.out") ? " with echo" : ""}.` + (mods.length ? ` ${mods.join(", ")}.` : " TRY PATCHING THE LFO INTO A CV JACK.");
   }
 }
 
@@ -211,7 +211,7 @@ rack.addEventListener("pointerup", e => {
     const a = dragFrom, b = target.dataset.jack;
     const from = JACKS[a].out ? a : b, to = JACKS[a].out ? b : a;
     if (JACKS[from].out && JACKS[to].in) connect(from, to);
-    else readout.textContent = "OUTPUT TO INPUT ONLY. RED JACKS SEND, WHITE JACKS RECEIVE.";
+    else readout.textContent = "Outputs connect to inputs only. Red jacks send and white jacks receive.";
   }
   dragFrom = null;
 });
@@ -261,13 +261,13 @@ sealBtn.addEventListener("click", async () => {
     [["vco.out", "vcf.in"], ["vcf.out", "vca.in"], ["vca.out", "dly.in"], ["dly.out", "out.in"], ["lfo.out", "vcf.cv"]].forEach(([a, b]) => connect(a, b, "#d8dade"));
     lid.classList.add("on");
     updateSheet();
-    sealBtn.textContent = "VOID WARRANTY (OPEN IT)";
-    readout.textContent = "CONSUMER MODE. IT SOUNDS GOOD. YOU CAN'T SEE WHY AND YOU CAN'T CHANGE IT.";
+    sealBtn.textContent = "Void the warranty and open it";
+    readout.textContent = "Consumer mode. It sounds good, and you can't see why or change it.";
   } else {
     lid.classList.remove("on");
     updateSheet();
-    sealBtn.textContent = "CONSUMER MODE (SEALED)";
-    readout.textContent = "LID OFF. THERE'S THE PATCH THAT WAS UNDER IT. PULL A CABLE AND HEAR WHAT IT WAS DOING.";
+    sealBtn.textContent = "Consumer mode (sealed)";
+    readout.textContent = "Lid off. That's the patch that was under it. Pull a cable and hear what it was doing.";
   }
 });
 
@@ -311,15 +311,15 @@ const store = {
 };
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED_SHEETS = [
-  { id: "s1", name: "FIRST LIGHT", who: "ozzy", date: "2038-02-11", why: "the patch we teach. one oscillator, one door.", wave: "sawtooth",
+  { id: "s1", name: "First light", who: "ozzy", date: "2038-02-11", why: "the patch we teach. one oscillator, one door.", wave: "sawtooth",
     cables: [["vco.out", "vca.in"], ["vca.out", "out.in"]], k: { vcoFreq: 110, vcaLvl: .7 } },
-  { id: "s2", name: "WET CONCRETE", who: "R. Adeyemi", date: "2039-10-03", why: "rain on the skylight, slowed down", wave: "sawtooth",
+  { id: "s2", name: "Wet concrete", who: "R. Adeyemi", date: "2039-10-03", why: "rain on the skylight, slowed down", wave: "sawtooth",
     cables: [["noise.out", "vcf.in"], ["vcf.out", "vca.in"], ["vca.out", "dly.in"], ["dly.out", "out.in"], ["lfo.out", "vcf.cv"]], k: { vcfCut: 600, vcfRes: 14, lfoRate: .4, dlyTime: .62, dlyFb: .7, vcaLvl: .6 } },
-  { id: "s3", name: "WASHER SPIN CYCLE", who: "nell", date: "2040-06-19", why: "the laundromat upstairs, minute 34", wave: "square",
+  { id: "s3", name: "Washer spin cycle", who: "nell", date: "2040-06-19", why: "the laundromat upstairs, minute 34", wave: "square",
     cables: [["vco.out", "vcf.in"], ["lfo.out", "vco.fm"], ["vcf.out", "vca.in"], ["vca.out", "out.in"]], k: { vcoFreq: 70, lfoRate: 6.5, vcfCut: 1400, vcfRes: 4 } },
-  { id: "s4", name: "TEARDOWN 0412", who: "kit", date: "2041-04-12", why: "what the sealed speaker would sound like if it confessed", wave: "triangle",
+  { id: "s4", name: "Teardown 0412", who: "kit", date: "2041-04-12", why: "what the sealed speaker would sound like if it confessed", wave: "triangle",
     cables: [["vco.out", "dly.in"], ["dly.out", "vcf.in"], ["vcf.out", "vca.in"], ["lfo.out", "vca.cv"], ["vca.out", "out.in"]], k: { vcoFreq: 330, dlyTime: .18, dlyFb: .8, vcfCut: 2200, lfoRate: 2.2 } },
-  { id: "s5", name: "GROUND LOOP", who: "anon (signed it anyway)", date: "2041-01-08", why: "a mistake we liked. the hum is the point", wave: "sine",
+  { id: "s5", name: "Ground loop", who: "anon (signed it anyway)", date: "2041-01-08", why: "a mistake we liked. the hum is the point", wave: "sine",
     cables: [["vco.out", "vca.in"], ["noise.out", "vca.cv"], ["vca.out", "out.in"]], k: { vcoFreq: 60, vcaLvl: .4 } }
 ];
 let book = store.get("ne_book", null) || SEED_SHEETS.map(x => x.id);
@@ -336,7 +336,7 @@ async function loadSheet(sh) {
   Object.entries(sh.k || {}).forEach(([id, v]) => { const el = $("#" + id); el.value = v; el.dispatchEvent(new Event("input")); });
   sh.cables.forEach(([a, b]) => connect(a, b));
   updateSheet();
-  readout.textContent = `LOADED "${sh.name}" BY ${sh.who.toUpperCase()}. IT'S YOURS NOW. PULL SOMETHING OUT.`;
+  readout.textContent = `Loaded "${sh.name}" by ${sh.who}. Change anything you like.`;
   $("#synth").scrollIntoView({ behavior: "smooth" });
 }
 function renderBook() {
@@ -344,16 +344,16 @@ function renderBook() {
   book.map(sheetById).filter(Boolean).forEach((sh, i) => {
     const li = document.createElement("li");
     li.className = "psheet" + (sh.mine ? " mine" : "");
-    li.innerHTML = `<div class="ps-top"><span>SHEET ${String(i + 1).padStart(2, "0")}</span><span>${esc(sh.date)}</span></div>
+    li.innerHTML = `<div class="ps-top"><span>sheet ${i + 1}</span><span>${esc(sh.date)}</span></div>
       <h3>${esc(sh.name)}</h3><p class="ps-who">patched by ${esc(sh.who)}</p><p class="ps-why">“${esc(sh.why)}”</p>
-      <ul>${sh.cables.map(([a, b]) => `<li>${esc(NAMES[a])} → ${esc(NAMES[b])}</li>`).join("")}</ul>
-      <div class="ps-btns"><button type="button" class="btn" data-load>LOAD INTO RACK</button></div>`;
+      <ul>${sh.cables.map(([a, b]) => `<li>${esc(NAMES[a])} into ${esc(NAMES[b])}</li>`).join("")}</ul>
+      <div class="ps-btns"><button type="button" class="btn" data-load>Load into the rack</button></div>`;
     li.querySelector("[data-load]").addEventListener("click", () => loadSheet(sh));
     if (pendingFile) {
-      const pull = document.createElement("button"); pull.type = "button"; pull.className = "btn red"; pull.textContent = "PULL THIS ONE OUT";
+      const pull = document.createElement("button"); pull.type = "button"; pull.className = "btn red"; pull.textContent = "Pull this sheet out";
       pull.addEventListener("click", () => {
         const reason = $("#pullWhy").value;
-        if (!reason.trim()) { $("#ffOut").textContent = "WRITE WHY IT COMES OUT FIRST. IT GOES IN THE BOX UNDER THE BENCH WITH YOUR REASON."; $("#pullWhy").focus(); return; }
+        if (!reason.trim()) { $("#ffOut").textContent = "Write why it comes out first. The sheet goes in the box under the bench with your reason."; $("#pullWhy").focus(); return; }
         const pulled = store.get("ne_pulled", []); pulled.unshift({ name: sh.name, who: sh.who, reason: reason.trim() }); store.set("ne_pulled", pulled.slice(0, 20));
         book = book.filter(id => id !== sh.id); const f = pendingFile; pendingFile = null; $("#pullLbl").hidden = true; $("#pullWhy").value = ""; fileNow(f);
       });
@@ -364,29 +364,29 @@ function renderBook() {
   const pulled = store.get("ne_pulled", []);
   if (pulled.length) {
     const li = document.createElement("li"); li.className = "psheet box";
-    li.innerHTML = `<div class="ps-top"><span>THE BOX UNDER THE BENCH</span></div><ul>${pulled.map(p => `<li>${esc(p.name)} (${esc(p.who)}): ${esc(p.reason)}</li>`).join("")}</ul>`;
+    li.innerHTML = `<div class="ps-top"><span>The box under the bench</span></div><ul>${pulled.map(p => `<li>${esc(p.name)} (${esc(p.who)}): ${esc(p.reason)}</li>`).join("")}</ul>`;
     ol.appendChild(li);
   }
 }
 function fileNow(sh) {
   const mine = mySheets(); mine.push(sh); store.set("ne_mine", mine);
   book.push(sh.id); store.set("ne_book", book);
-  $("#ffOut").textContent = `FILED AS SHEET ${String(book.length).padStart(2, "0")}. SOMEONE WILL LOAD IT ON THURSDAY AND RUIN IT. THAT'S THE IDEA.`;
+  $("#ffOut").textContent = `Filed as sheet ${book.length}. Someone will load it on Thursday and change it.`;
   $("#fileForm").reset(); renderBook();
 }
 $("#fileForm").addEventListener("submit", e => {
   e.preventDefault();
   const out = $("#ffOut");
-  if (sealed) { out.textContent = "THE LID IS ON. YOU CAN'T FILE A PATCH YOU CAN'T SEE."; return; }
-  if (cables.length < 2) { out.textContent = "THAT'S NOT A PATCH YET. AT LEAST TWO CABLES, AND SOMETHING HAS TO REACH OUT."; return; }
-  if (!cables.some(c => c.to === "out.in")) { out.textContent = "NOTHING REACHES THE OUTPUT. FILE IT WHEN IT MAKES A SOUND."; return; }
+  if (sealed) { out.textContent = "The lid is on. You can't file a patch you can't see."; return; }
+  if (cables.length < 2) { out.textContent = "That isn't a patch yet. Use at least two cables, and make sure something reaches the output."; return; }
+  if (!cables.some(c => c.to === "out.in")) { out.textContent = "Nothing reaches the output. File it once it makes a sound."; return; }
   const k = {}; KNOBS.forEach(id => k[id] = +$("#" + id).value);
-  const sh = { id: "m" + Date.now(), mine: true, name: $("#pName").value.trim().toUpperCase(), who: $("#pWho").value.trim(), why: $("#pWhy").value.trim(),
+  const sh = { id: "m" + Date.now(), mine: true, name: $("#pName").value.trim(), who: $("#pWho").value.trim(), why: $("#pWhy").value.trim(),
     date: (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 15); return d.toISOString().slice(0, 10); })(),
     wave: $(".wave-sel button.on").dataset.w, cables: cables.map(c => [c.from, c.to]), k };
   if (book.length >= LIMIT) {
     pendingFile = sh;
-    out.textContent = "THE BINDER IS FULL. SAY WHY SOMETHING SHOULD COME OUT, THEN PULL THAT SHEET.";
+    out.textContent = "The binder is full. Say why a sheet should come out, then pull that sheet.";
     $("#pullLbl").hidden = false;
     renderBook(); $("#sheets").scrollIntoView({ behavior: "smooth" }); return;
   }

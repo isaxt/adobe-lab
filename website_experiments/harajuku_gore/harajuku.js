@@ -1,5 +1,5 @@
 /* bl00dy_princess · community journal
-   floor flat lay → proof card → rundown → mod check → coords this week
+   order of a post: floor flat lay, proof card, rundown, mod check, coords this week
    everything is saved in this browser only */
 (() => {
 "use strict";
@@ -227,8 +227,8 @@ $("#postCoord").addEventListener("click", () => {
   $$("#rundown li").forEach(li => li.classList.toggle("bad", missing.some(m => String(m.id) === li.dataset.id)));
   const gen = items.filter(i => i.src === "gen");
   const ok = checks.every(x => x[0]) && !gen.length;
-  let html = `<ul>${checks.map(([p, t]) => `<li class="${p ? "ok" : "no"}">${p ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>`;
-  if (gen.length) html += `<p class="verdict no">✗ ${esc(gen.map(i => PIECES[i.k].name).join(", "))} marked generated. Rule 4. A mod would remove this post and probably you.</p>`;
+  let html = `<ul>${checks.map(([p, t]) => `<li class="${p ? "ok" : "no"}">${p ? "done:" : "missing:"} ${esc(t)}</li>`).join("")}</ul>`;
+  if (gen.length) html += `<p class="verdict no">${esc(gen.map(i => PIECES[i.k].name).join(", "))} marked generated. Rule 4. A mod would remove this post and probably you.</p>`;
   else if (!ok) html += `<p class="verdict no">Not approved yet. Fix the red lines and try again. Nobody's in a hurry here.</p>`;
   else {
     const mine = store.get("bp_coords", []);
@@ -236,7 +236,7 @@ $("#postCoord").addEventListener("click", () => {
       items: items.map(i => ({ ...i })), card: { ...c } };
     entry.comments = concrit(entry);
     mine.unshift(entry); store.set("bp_coords", mine.slice(0, 6));
-    html += `<p class="verdict ok">✓ Approved by ribbon_ghoul. It's at the top of coords this week.</p>`;
+    html += `<p class="verdict ok">Approved by ribbon_ghoul. It's at the top of coords this week.</p>`;
     renderCoords(); markCal();
     setTimeout(() => $("#p-coords").scrollIntoView({ behavior: "smooth" }), 600);
   }
@@ -276,7 +276,7 @@ const SEED = [
   { user: "pastel_bones", date: "2041-03-12", note: "yami kawaii day, mostly handmade", floor: "carpet",
     items: [{ k: "dress", x: 48, y: 46, w: 46, rot: -6, src: "me", who: "3 weekends" }, { k: "clip", x: 50, y: 10, w: 24, rot: 0, src: "offbrand", who: "" }, { k: "shoes", x: 24, y: 82, w: 26, rot: -10, src: "second", who: "kumo_chan" }, { k: "stitches", x: 74, y: 74, w: 22, rot: -20, src: "me", who: "" }, { k: "eyepatch", x: 78, y: 22, w: 16, rot: -8, src: "me", who: "" }],
     card: { u: "pastel_bones", word: "lace", date: "2041-03-12", x: 80, y: 90, w: 22, rot: 3 },
-    comments: [["mintgrave", "THREE WEEKENDS. the gathers are so even"], ["kumo_chan", "seeing my old shoes again makes me happy"]] }
+    comments: [["mintgrave", "three weekends!! the gathers are so even"], ["kumo_chan", "seeing my old shoes again makes me happy"]] }
 ];
 const imgCache = {};
 const loadImg = src => imgCache[src] || (imgCache[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
@@ -412,7 +412,7 @@ const FEED_CMTS = [
   ["hollow.lamb", "it looks like every coord averaged together", false],
   ["kumo_chan", "post removed in 7 days. screenshotting it is fine, reposting it isn't", true]
 ];
-$$(".comments[data-thread=feed]").forEach(c => c.innerHTML = FEED_CMTS.map(([u, t, mod]) => `<div class="cmt${mod ? " mod" : ""}"><i>${mod ? "雲" : "♡"}</i><span><b>${esc(u)}</b>: ${esc(t)}</span></div>`).join(""));
+$$(".comments[data-thread=feed]").forEach(c => c.innerHTML = FEED_CMTS.map(([u, t, mod]) => `<div class="cmt${mod ? " mod" : ""}"><i>${mod ? "雲" : esc(u.slice(0, 2))}</i><span><b>${esc(u)}</b>: ${esc(t)}</span></div>`).join(""));
 
 /* ---------- start ---------- */
 $$("#floors button").forEach(b => b.classList.toggle("on", b.dataset.f === state.floor));

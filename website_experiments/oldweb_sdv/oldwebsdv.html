@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SV-FARM :: Welcome to My Farm!! :: est. 2024</title>
+<title>SV-FARM, Welcome to My Farm!!, est. 2024</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="oldwebsdv.css">
 </head>
@@ -21,7 +21,7 @@
 <!-- FLOATING POPUPS (draggable by the title bar) -->
 <div class="popup" id="popup-welcome">
   <div class="popup-titlebar">
-    <div class="title-text"><span class="popup-title-icon">🌾</span> Valley Update Wizard</div>
+    <div class="title-text">Valley Update Wizard</div>
     <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
@@ -36,11 +36,11 @@
 
 <div class="popup" id="popup-error">
   <div class="popup-titlebar">
-    <div class="title-text"><span class="popup-title-icon">☕</span> Internal Error</div>
+    <div class="title-text">Internal error</div>
     <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
-    <div class="popup-icon">⚠️</div>
+    <div class="popup-icon">!</div>
     <div class="popup-text">Your coffee boost has run for 1h 37m 23s. The game engine does not allow a system to run that long on caffeine.<br>Your computer will now rest.</div>
   </div>
   <div class="popup-footer"><button class="win-btn close">OK</button></div>
@@ -48,11 +48,11 @@
 
 <div class="popup" id="popup-update">
   <div class="popup-titlebar">
-    <div class="title-text"><span class="popup-title-icon">💿</span> CD-ROM error</div>
+    <div class="title-text">CD-ROM error</div>
     <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body">
-    <div class="popup-icon">❓</div>
+    <div class="popup-icon">?</div>
     <div class="popup-text">Error reading "How to make void mayonnaise." Please insert other egg.</div>
   </div>
   <div class="popup-footer"><button class="win-btn close">OK</button></div>
@@ -61,7 +61,7 @@
 <!-- the imported farm, shown only if you ask for it -->
 <div class="popup hidden" id="popup-perfect">
   <div class="popup-titlebar">
-    <div class="title-text"><span class="popup-title-icon">💾</span> perfect_farm.sav</div>
+    <div class="title-text"><span class="popup-title-icon"></span> perfect_farm.sav</div>
     <div class="popup-controls"><button class="popup-btn close" aria-label="close">✕</button></div>
   </div>
   <div class="popup-body column">
@@ -81,13 +81,13 @@
 <div class="site-wrapper">
 
   <div class="banner">
-    <div class="banner-title">✦ SV-FARM ✦</div>
-    <div class="banner-sub">~*~ Witchwood Farm fansite v19.0 ~*~ est. 2024 ~*~ still here ~*~</div>
+    <h1 class="banner-title">SV-FARM</h1>
+    <div class="banner-sub">Witchwood Farm fansite, version 19. Online since 2024 and still here.</div>
   </div>
 
   <!-- ADOPTABLES -->
   <div class="sprite-bar" id="adoptBar">
-    <span class="adopt-label">⟵ CLICK TO ADOPT ⟶</span>
+    <span class="adopt-label">Click a pet to adopt it</span>
   </div>
   <p class="adopt-note" id="adoptNote">adopted pets live on ur page and follow u around. (old web rules: link back if u adopt!!)</p>
 
@@ -96,31 +96,31 @@
     <!-- LEFT -->
     <div>
       <div class="panel">
-        <div class="panel-title">📁 Navigate</div>
+        <div class="panel-title">Pages</div>
         <div class="panel-body tight">
           <ul class="nav-links">
-            <li><a href="#garden"><img class="nav-icon" src="img/folder_sprite.webp" alt="">My Garden</a></li>
+            <li><a href="#garden"><img class="nav-icon" src="img/folder_sprite.webp" alt="">My garden</a></li>
             <li><a href="#diary"><img class="nav-icon" src="img/paper_sprite.webp" alt="">Diary</a></li>
             <li><a href="#webring"><img class="nav-icon" src="img/folder_sprite.webp" alt="">Webring</a></li>
             <li><a href="#guestbook"><img class="nav-icon" src="img/folder_sprite.webp" alt="">Guestbook</a></li>
-            <li><a href="#about"><img class="nav-icon" src="img/folder_sprite.webp" alt="">About Me</a></li>
+            <li><a href="#about"><img class="nav-icon" src="img/folder_sprite.webp" alt="">About me</a></li>
           </ul>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">👁 Visitors</div>
+        <div class="panel-title">Visitors</div>
         <div class="panel-body">
           <div class="visitor-counter">
             <div class="visitor-digits" id="visitors">0031337</div>
             <div class="visitor-label">visitors since 2024</div>
           </div>
-          <div class="center" style="margin-top:6px;"><span class="construction" id="construction">🚧 UNDER CONSTRUCTION 🚧</span></div>
+          <div class="center" style="margin-top:6px;"><span class="construction" id="construction">Under construction</span></div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">🎒 Inventory</div>
+        <div class="panel-title">Inventory</div>
         <div class="panel-body">
           <ul class="inventory" id="inventory"></ul>
           <div class="hint">harvests go here!!</div>
@@ -128,11 +128,11 @@
       </div>
 
       <div class="panel">
-        <div class="panel-title">💜 Today's Mood</div>
+        <div class="panel-title">Today's mood</div>
         <div class="panel-body center">
           <img src="img/sdv_asset.webp" alt="" class="mood-img">
           <img src="img/cup_sprite.webp" alt="" class="mood-img small">
-          <div class="mood-text">✨ cottagecore witch ✨<br><span class="hint">now playing: peaceful farm ost (17 yrs on loop)</span></div>
+          <div class="mood-text">cottagecore witch<br><span class="hint">now playing: peaceful farm ost (17 yrs on loop)</span></div>
         </div>
       </div>
     </div>
@@ -141,15 +141,15 @@
     <div>
       <!-- GARDEN -->
       <div class="panel" id="garden">
-        <div class="panel-title">🌱 My Garden :: grows in real time :: only when watered</div>
+        <div class="panel-title">My garden, grows in real time, only when watered</div>
         <div class="panel-body">
           <div class="toolbar" role="toolbar" aria-label="garden tools">
             <button class="tool active" data-tool="water" title="watering can"><img src="img/cup_sprite.webp" alt="">water</button>
-            <button class="tool" data-tool="parsnip" title="parsnip seeds, 2 min">🥔 parsnip <small>2m</small></button>
-            <button class="tool" data-tool="strawberry" title="strawberry seeds, 5 min">🍓 strawberry <small>5m</small></button>
-            <button class="tool" data-tool="blueberry" title="blueberry seeds, 8 min">🫐 blueberry <small>8m</small></button>
-            <button class="tool" data-tool="starfruit" title="starfruit seeds, 15 min">⭐ starfruit <small>15m</small></button>
-            <button class="tool" data-tool="ancient" title="ancient fruit seeds, 1 day">🏺 ancient <small>1 day</small></button>
+            <button class="tool" data-tool="parsnip" title="parsnip seeds, 2 min">parsnip <small>2m</small></button>
+            <button class="tool" data-tool="strawberry" title="strawberry seeds, 5 min">strawberry <small>5m</small></button>
+            <button class="tool" data-tool="blueberry" title="blueberry seeds, 8 min">blueberry <small>8m</small></button>
+            <button class="tool" data-tool="starfruit" title="starfruit seeds, 15 min">starfruit <small>15m</small></button>
+            <button class="tool" data-tool="ancient" title="ancient fruit seeds, 1 day">ancient <small>1 day</small></button>
           </div>
           <div class="plot" id="plot" aria-label="garden plot"></div>
           <div class="garden-status" id="gardenStatus">pick seeds, click dirt to plant, then water!! plants only grow while the soil is dark.</div>
@@ -172,26 +172,26 @@
 
       <!-- FARM PHOTOS -->
       <div class="farm-display">
-        <div class="farm-label">📷 MY FARM :: "Witchwood Farm" (Spring, Year 19)</div>
+        <div class="farm-label">My farm, "Witchwood Farm" (spring, year 19)</div>
         <img src="img/sdv_background_2.webp" alt="A purple witchy farm with a pentagram crop field">
       </div>
       <div class="two">
         <div class="farm-display">
-          <div class="farm-label">📷 The Gardens</div>
+          <div class="farm-label">The gardens</div>
           <img src="img/sdv_background_3.webp" alt="The gardens and a cyber-mart sign">
         </div>
         <div class="farm-display">
-          <div class="farm-label">📷 woven_web.png</div>
+          <div class="farm-label">woven_web.png</div>
           <img src="img/woven_web.webp" alt="Windows error dialogs woven into a tapestry on a loom">
         </div>
       </div>
 
       <!-- ABOUT -->
       <div class="panel" id="about">
-        <div class="panel-title">🌸 About My Farm</div>
+        <div class="panel-title">About my farm</div>
         <div class="panel-body">
           <p class="about-text">
-            hi!!! welcome 2 my corner of the internet!! 🌾 this is my <span class="highlight">OFFICIAL FAN PAGE</span> for my farm
+            hi!!! welcome 2 my corner of the internet!! this is my <span class="highlight">Official fan page</span> for my farm
             "Witchwood Farm"!!! my farmer's name is <span class="highlight">Luna</span>. i started this page in 2024 and i'm still updating it in 2041 lol.
           </p>
           <p class="about-text">
@@ -200,12 +200,12 @@
             the garden on this page is the same idea: it only grows if u come back and water it.
           </p>
           <div class="badges">
-            <div class="badge purple">Purple Farm</div>
-            <div class="badge teal">Witch Aesthetic</div>
-            <div class="badge maroon">9,400+ Hours</div>
-            <div class="badge teal">Void Enjoyer</div>
-            <div class="badge">No Imports</div>
-            <div class="badge purple">Webring Member</div>
+            <div class="badge purple">purple farm</div>
+            <div class="badge teal">witch aesthetic</div>
+            <div class="badge maroon">9,400 hours and counting</div>
+            <div class="badge teal">void enjoyer</div>
+            <div class="badge">no imports</div>
+            <div class="badge purple">webring member</div>
           </div>
         </div>
       </div>
@@ -214,23 +214,23 @@
     <!-- RIGHT -->
     <div>
       <div class="panel" id="webring">
-        <div class="panel-title">🔗 Cozy Valley Webring</div>
+        <div class="panel-title">Cozy Valley Webring</div>
         <div class="panel-body">
           <ul class="ring" id="ring"></ul>
-          <div class="ring-nav"><a href="#webring" id="ringPrev">&laquo; prev</a> · <a href="#webring" id="ringRand">random</a> · <a href="#webring" id="ringNext">next &raquo;</a></div>
+          <div class="ring-nav"><a href="#webring" id="ringPrev">previous site</a> · <a href="#webring" id="ringRand">random site</a> · <a href="#webring" id="ringNext">next site</a></div>
           <div class="hint" id="ringNote">hours played = how we know ur real :)</div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">🖼 found on the web!!</div>
+        <div class="panel-title">found on the web!!</div>
         <div class="panel-body tight">
           <img src="img/web_woven.webp" alt="A collage of old web windows and car ads" class="full-img">
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">🧱 Tile Sets i made</div>
+        <div class="panel-title">Tile sets I made</div>
         <div class="panel-body">
           <div class="asset-row">
             <img src="img/sdv_asset.webp" alt="dark stone tiles" title="Graveyard Stone">
@@ -243,7 +243,7 @@
       </div>
 
       <div class="panel">
-        <div class="panel-title">📊 Site Health</div>
+        <div class="panel-title">Site health</div>
         <div class="panel-body">
           <div class="health"><span>weeds</span><b id="weedCount">0</b></div>
           <div class="health"><span>days since last visit</span><b id="awayDays">0</b></div>
@@ -256,7 +256,7 @@
 
   <!-- DIARY -->
   <div class="woven-section" id="diary">
-    <div class="panel-title"><img src="img/paper_sprite.webp" class="terminal-title-img" alt=""> Farm Diary :: Digital Diary 1.0</div>
+    <div class="panel-title"><img src="img/paper_sprite.webp" class="terminal-title-img" alt=""> Farm Diary, Digital Diary 1.0</div>
     <div class="diary-grid">
       <ul class="diary-entry-list" id="diaryList"></ul>
       <div class="diary-content" id="diaryText"></div>
@@ -265,7 +265,7 @@
 
   <!-- GUESTBOOK -->
   <div class="panel" id="guestbook">
-    <div class="panel-title">📖 Guestbook :: sign it!!</div>
+    <div class="panel-title">Guestbook, sign it!!</div>
     <div class="panel-body">
       <form class="gb-form" id="gbForm">
         <input id="gbName" maxlength="24" required placeholder="ur name">
@@ -289,7 +289,7 @@
 
   <div class="footer">
     <img src="img/chicken.webp" class="foot-chicken" alt="">
-    &nbsp; SV-FARM v19.0 :: made with ♡ and way too many hours :: no imports, ever ::
+    &nbsp; SV-FARM version 19, made by hand over way too many hours. No imports, ever.
     <a href="#guestbook">Sign Guestbook</a> | <a href="#top">Top</a>
     &nbsp; <img src="img/chicken.webp" class="foot-chicken" alt="">
   </div>

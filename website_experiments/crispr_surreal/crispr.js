@@ -58,13 +58,13 @@ function start() {
   member = MEMBERS[Math.floor(Math.random() * MEMBERS.length)];
   folds.forEach((f, n) => {
     f.classList.remove("open", "current");
-    f.querySelector(".flap span").textContent = `FOLDED · ${["HEAD", "THORAX", "LIMBS"][n]}`;
+    f.querySelector(".flap span").textContent = `Folded · ${["head", "thorax", "limbs"][n]}`;
   });
   $("#classifier").hidden = true;
   $("#accession").hidden = true;
   $("#paper").classList.remove("unfolded");
   foldBtn.disabled = false;
-  foldBtn.textContent = "FOLD AND PASS ON";
+  foldBtn.textContent = "Fold and pass on";
   show();
 }
 
@@ -74,7 +74,7 @@ function show() {
     f.classList.add("open", "current");
     setStrip(step, cursor);
     fragName.textContent = F[cursor][1];
-    stepLabel.textContent = step === 0 ? "FOLD 1 OF 3 · YOU DRAW THE HEAD" : "FOLD 3 OF 3 · YOU DRAW THE LIMBS";
+    stepLabel.textContent = step === 0 ? "Fold 1 of 3 · you draw the head" : "Fold 3 of 3 · you draw the limbs";
     $("#prev").disabled = $("#next").disabled = false;
   }
 }
@@ -98,13 +98,13 @@ foldBtn.addEventListener("click", () => {
     parts[step] = cursor;
     const f = folds[step];
     f.classList.remove("open", "current");
-    f.querySelector(".flap span").textContent = `FOLDED · ${step === 0 ? "HEAD" : "LIMBS"} · BY YOU`;
+    f.querySelector(".flap span").textContent = `Folded · ${step === 0 ? "head" : "limbs"} · by you`;
     if (step === 0) {
       // the sheet goes to a member, who draws the middle without seeing the head
       step = 1;
       foldBtn.disabled = true;
       $("#prev").disabled = $("#next").disabled = true;
-      stepLabel.textContent = `FOLD 2 OF 3 · ${member.toUpperCase()} IS DRAWING THE THORAX`;
+      stepLabel.textContent = `Fold 2 of 3 · ${member} is drawing the thorax`;
       fragName.textContent = "you can't look";
       folds[1].classList.add("current");
       setTimeout(() => {
@@ -112,7 +112,7 @@ foldBtn.addEventListener("click", () => {
         parts[1] = m;
         setStrip(1, m);
         folds[1].classList.remove("current");
-        folds[1].querySelector(".flap span").textContent = `FOLDED · THORAX · BY ${member.toUpperCase()}`;
+        folds[1].querySelector(".flap span").textContent = `Folded · thorax · by ${member}`;
         step = 2;
         cursor = Math.floor(Math.random() * F.length);
         foldBtn.disabled = false;
@@ -120,16 +120,16 @@ foldBtn.addEventListener("click", () => {
       }, 1800);
     } else {
       step = 3;
-      stepLabel.textContent = "ALL THREE FOLDS DRAWN";
+      stepLabel.textContent = "All three folds drawn";
       fragName.textContent = "nobody has seen it yet";
       $("#prev").disabled = $("#next").disabled = true;
-      foldBtn.textContent = "UNFOLD THE SHEET";
+      foldBtn.textContent = "Unfold the sheet";
     }
   } else if (step === 3) {
     step = 4;
     $("#paper").classList.add("unfolded");
     folds.forEach((f, n) => setTimeout(() => f.classList.add("open"), n * 350));
-    stepLabel.textContent = "THE CREATURE";
+    stepLabel.textContent = "The creature";
     fragName.textContent = parts.map(p => F[p][1].split(" ")[0]).join(" / ");
     foldBtn.disabled = true;
     setTimeout(classify, 1400);
@@ -162,8 +162,8 @@ function classify() {
   });
   setTimeout(() => {
     const best = Math.max(...scores);
-    $("#clResult").textContent = `NO CLASS ABOVE THRESHOLD 0.70 (BEST: ${best.toFixed(2)}). SPECIMEN FALLS OUTSIDE THE TAXONOMY. THE SOCIETY KEEPS IT. GIVE IT A NAME.`;
-    $(".cl-title", box).textContent = "AUTO_TAXONOMY v9 // failed";
+    $("#clResult").textContent = `No class above threshold 0.70 (best: ${best.toFixed(2)}). Specimen falls outside the taxonomy. The Society keeps it. Give it a name.`;
+    $(".cl-title", box).textContent = "Auto-taxonomy v9, failed";
     $("#accession").hidden = false;
     $("#genus").focus();
   }, 2200);
@@ -186,7 +186,7 @@ function renderOutside() {
     const mini = document.createElement("div");
     mini.className = "mini";
     s.parts.forEach(p => { const d = document.createElement("div"); d.style.backgroundImage = `url(${img(p)})`; mini.appendChild(d); });
-    const h = document.createElement("h4"); h.textContent = `${s.genus} ${s.species}`;
+    const h = document.createElement("h3"); h.textContent = `${s.genus} ${s.species}`;
     const n = document.createElement("p"); n.textContent = s.note || "no field note";
     const a = document.createElement("p"); a.className = "acc";
     a.textContent = `ACC. ${String(s.no).padStart(4, "0")} · drawn by ${s.by} · ${s.date} · class: none`;
@@ -201,13 +201,13 @@ $("#accession").addEventListener("submit", e => {
   const no = 212 + list.length;
   list.unshift({
     parts: [...parts], genus: cap($("#genus").value), species: $("#species").value.trim().toLowerCase(),
-    note: $("#note").value.trim(), by: `you + ${member}`, date: (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 15); return d.toISOString().slice(0, 10); })(), no
+    note: $("#note").value.trim(), by: `you and ${member}`, date: (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 15); return d.toISOString().slice(0, 10); })(), no
   });
   store.set("su_outside", list.slice(0, 24));
   renderOutside();
   e.target.reset();
   $("#accession").hidden = true;
-  stepLabel.textContent = `ACCESSIONED AS NO. ${no}. NEW SHEET?`;
+  stepLabel.textContent = `Accessioned as no. ${no}. Start a new sheet?`;
   $("#outside").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -247,7 +247,7 @@ function openDrawer(i) {
 function showDrawer(i) {
   const [file, title, desc] = F[i];
   const by = MEMBERS[(i * 5 + 1) % MEMBERS.length];
-  view.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><p class="dv-code"></p><h3></h3><p class="dv-desc"></p><p class="dv-by"></p><button type="button" class="btn ghost">CLOSE THE DRAWER</button>`;
+  view.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><p class="dv-code"></p><h3></h3><p class="dv-desc"></p><p class="dv-by"></p><button type="button" class="btn ghost">Close the drawer</button>`;
   view.querySelector("img").src = `img/${file}.webp`; view.querySelector("img").alt = title;
   view.querySelector("figcaption").textContent = `label, in ${by}'s hand: “${LABELS[i]}”`;
   view.querySelector(".dv-code").textContent = `S_${String(i + 1).padStart(3, "0")} · class: none`;

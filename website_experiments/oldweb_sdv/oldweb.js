@@ -251,7 +251,7 @@ function plantWeeds() {
 }
 function updateWeeds() {
   $("#weedCount").textContent = weedCount;
-  $("#construction").textContent = weedCount ? `🚧 ${weedCount} WEEDS ON THIS PAGE 🚧` : "✅ ALL WEEDED, THANK U ✅";
+  $("#construction").textContent = weedCount ? `${weedCount} weeds on this page` : "All weeded, thank u";
 }
 addEventListener("load", plantWeeds);
 
@@ -264,7 +264,7 @@ const ADOPT = [
   ["scarecrow_sprite", "rarecrow", ["the crows respect me", "i've been standing here since 2024"]],
   ["sdv_web_sprite", "floppy junimo", ["*squeak*", "the bundle is almost done!!"]],
   ["misc_sprite", "mystery bag", ["don't open me", "ok fine i'm full of seeds"]],
-  ["misc_sprite_2", "prismatic shard", ["✨", "i am very rare"]],
+  ["misc_sprite_2", "prismatic shard", ["*sparkle*", "i am very rare"]],
   ["calc_sprite", "calculator", ["597 parsnips", "0 imports. i checked."]],
   ["cup_sprite", "watering can", ["did u water the starfruit", "10 minutes. go."]],
   ["paper_sprite", "seed packet", ["plant me", "i take 2 minutes, i'm easy"]]
@@ -386,9 +386,9 @@ const RING = [
   ["Moss & Parsnip", "moss_n_parsnip", 6120],
   ["Witchwood Farm", "you are here", 9412, "here"],
   ["the slime hutch archive", "slimequeen", 3307],
-  ["PERFECT VALLEY (imported)", "removed from ring", 0, "gen"],
+  ["Perfect Valley (imported)", "removed from ring", 0, "gen"],
   ["Ginger Isle Fishing Log", "reel_kev", 11870],
-  ["cozy farm diaries ♡", "pumpkin.tea", 2240],
+  ["cozy farm diaries", "pumpkin.tea", 2240],
   ["Night Market Mermaid Fans", "bubblegirl", 980],
   ["junimo hut webmaster", "jjj", 15004]
 ];

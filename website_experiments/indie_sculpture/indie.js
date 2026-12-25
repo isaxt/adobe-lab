@@ -54,7 +54,7 @@ const W = {
       medium: "As above", credit: "As above.", text: "The same installation from the other side of the room. Same people. Same credits. Different light.", seed: 99, size: 140 },
     { img: "room8", artist: "after Lucas Pope", life: "Return of the Obra Dinn, 2018", title: "Return (Ship in Two Halves)", year: 2034,
       medium: "Wire mesh, cast coral, sand, cyan light", credit: "Lent by the fan collective.", text: "The ship split in two, as in the game. The collective spent a month arguing about the dithering pattern on the floor.", seed: 23, size: 31 },
-    { img: "room9", artist: "Mira Okonkwo-Hall", life: "b. 2004, Manchester", title: "NO EXIT (Tree)", year: 2038, medium: "Cast resin, figurines, moon, neon", credit: "Commissioned. Backer names in credits.", text: "Each figurine on the tree is a player who found the secret ending. There are nineteen.", seed: 34, size: 19 },
+    { img: "room9", artist: "Mira Okonkwo-Hall", life: "b. 2004, Manchester", title: "No Exit (Tree)", year: 2038, medium: "Cast resin, figurines, moon, neon", credit: "Commissioned. Backer names in credits.", text: "Each figurine on the tree is a player who found the secret ending. There are nineteen.", seed: 34, size: 19 },
     { img: "room6", artist: "Tape Loop Collective", life: "Osaka and Glasgow", title: "Entanglement", year: 2036, medium: "Aluminium scaffold, hammocks, monitors, rope", credit: "Every knot tied by a visitor at the 2036 opening.", text: "Climbable on Thursdays. The credits include everyone who tied a knot.", seed: 45, size: 64 }
   ],
   wing: [
@@ -163,10 +163,10 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !roll.hidden) close
 
 function rollWork(w) {
   setTimeout(() => rolling = w.title, 0);
-  const nodes = [el("h3", null, w.title.toUpperCase()), el("p", "sub", `${w.artist} · ${w.year}`)];
+  const nodes = [el("h3", null, w.title), el("p", "sub", `${w.artist} · ${w.year}`)];
   const groups = creditsFor(w);
   if (!groups) {
-    nodes.push(el("p", "empty", "NO CREDITS AVAILABLE"));
+    nodes.push(el("p", "empty", "No credits available"));
     nodes.push(el("p", "sub", "engine build 41.2 · trained on an estimated 3.1 billion images · contributors not recorded"));
     runRoll(nodes, 9);
     return;
@@ -194,8 +194,8 @@ setInterval(() => {
   const t = performance.now();
   if (document.visibilityState === "visible") seenTime[currentRoom] = (seenTime[currentRoom] || 0) + (t - lastT);
   lastT = t;
-  $("#hudRoom").textContent = "ROOM: " + currentRoom.toUpperCase();
-  $("#hudTime").textContent = "IN BUILDING: " + fmt(t - startT);
+  $("#hudRoom").textContent = "Room: " + currentRoom;
+  $("#hudTime").textContent = "In building: " + fmt(t - startT);
   $$(".map-room").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + (rooms.find(r => r.dataset.room === currentRoom)?.id)));
 }, 500);
 
@@ -211,7 +211,7 @@ $("#creditForm").addEventListener("submit", e => {
   e.preventDefault();
   const who = $("#visName").value.trim() || "anonymous visitor";
   const role = $("#visRole").value.trim() || "visitor";
-  const nodes = [el("h3", null, "LIMINAL"), el("p", "sub", "the gallery at the end of the engine · 2041")];
+  const nodes = [el("h3", null, "Liminal"), el("p", "sub", "the gallery at the end of the engine · 2041")];
   const R = rng(4041);
   [["Hung by", 4], ["Exhibition design", 3], ["Fabrication", 6], ["Lighting", 2], ["Conservation", 2], ["Guards", 5], ["Cleaning", 3], ["Front desk", 3]].forEach(([g, n]) => {
     nodes.push(el("div", "grp", g));

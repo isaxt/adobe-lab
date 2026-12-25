@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEQUENCE_UNKNOWN // archive of speculative biology</title>
+<title>Sequence_UNKNOWN // archive of speculative biology</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,8 @@
 
 <header class="hero">
   <div class="scan" aria-hidden="true"></div>
-  <p class="code">BIO_SEQ v.41 · COMMUNITY LAB, 3RD FLOOR · SOCIÉTÉ D'HISTOIRE SURNATURELLE</p>
-  <h1 class="hero-title">SEQUENCE<br><span>UNKNOWN</span></h1>
+  <h1 class="hero-title">Sequence<br><span>unknown</span></h1>
+  <p class="code">Community lab, 3rd floor. Société d'Histoire Surnaturelle.</p>
   <div class="hero-cols">
     <p>
       An archive kept by a community biolab that is also, since 2034, a surrealist society. Members come for the
@@ -35,15 +35,15 @@
     </p>
     <p>
       By 2041 classifiers sort every image, cell and face into a table. The society collects the things the tables
-      can't hold. Crawford calls that space the "outside." Breton would have called it the marvellous. Down here
-      it's just called the freezer.
+      can't hold. Kate Crawford's <em>Atlas of AI</em> shows how much every classification scheme leaves out, and Breton
+      would have called the leftovers the marvellous. Down here the leftovers live in the freezer.
     </p>
   </div>
 </header>
 
 <!-- EXQUISITE CORPSE -->
 <section class="corpse-section" id="corpse">
-  <div class="sec-title"><span>01 //</span> CADAVRE EXQUIS</div>
+  <h2 class="sec-title">Cadavre Exquis</h2>
   <p class="sec-intro">
     In 1925 Breton, Tanguy, Prévert and Duhamel folded paper so each player drew one part of a body without seeing the
     rest. Play it with the archive. You draw the head and fold it away. An archive member draws the thorax without seeing yours. You draw the limbs
@@ -52,33 +52,33 @@
 
   <div class="corpse-wrap">
     <div class="paper" id="paper" aria-live="polite">
-      <div class="fold" data-part="0"><div class="strip"></div><div class="flap"><span>FOLDED · HEAD</span></div></div>
-      <div class="fold" data-part="1"><div class="strip"></div><div class="flap"><span>FOLDED · THORAX</span></div></div>
-      <div class="fold" data-part="2"><div class="strip"></div><div class="flap"><span>FOLDED · LIMBS</span></div></div>
+      <div class="fold" data-part="0"><div class="strip"></div><div class="flap"><span>Folded · head</span></div></div>
+      <div class="fold" data-part="1"><div class="strip"></div><div class="flap"><span>Folded · thorax</span></div></div>
+      <div class="fold" data-part="2"><div class="strip"></div><div class="flap"><span>Folded · limbs</span></div></div>
     </div>
 
     <div class="corpse-ctrl">
-      <p class="step" id="stepLabel">FOLD 1 OF 3 · THE HEAD</p>
+      <p class="step" id="stepLabel">Fold 1 of 3 · the head</p>
       <div class="picker">
-        <button type="button" id="prev" aria-label="previous fragment">◀</button>
+        <button type="button" id="prev">Previous</button>
         <span id="fragName">...</span>
-        <button type="button" id="next" aria-label="next fragment">▶</button>
+        <button type="button" id="next">Next</button>
       </div>
-      <button type="button" class="btn" id="foldBtn">FOLD AND PASS ON</button>
-      <button type="button" class="btn ghost" id="restartBtn">NEW SHEET</button>
+      <button type="button" class="btn" id="foldBtn">Fold and pass on</button>
+      <button type="button" class="btn ghost" id="restartBtn">New sheet</button>
 
       <div class="classifier" id="classifier" hidden>
-        <p class="cl-title">AUTO_TAXONOMY v9 // running</p>
+        <p class="cl-title">Auto-taxonomy v9, running</p>
         <ul id="clBars"></ul>
         <p class="cl-result" id="clResult"></p>
       </div>
 
       <form class="accession" id="accession" hidden>
-        <p class="cl-title">ACCESSION INTO THE OUTSIDE</p>
-        <label>GENUS <input id="genus" required maxlength="24" placeholder="Auricula"></label>
-        <label>SPECIES <input id="species" required maxlength="24" placeholder="somnambula"></label>
-        <label>FIELD NOTE <input id="note" maxlength="90" placeholder="hums when the fridge door opens"></label>
-        <button class="btn" type="submit">ACCESSION</button>
+        <p class="cl-title">Accession into the outside</p>
+        <label>Genus <input id="genus" required maxlength="24" placeholder="Auricula"></label>
+        <label>Species <input id="species" required maxlength="24" placeholder="somnambula"></label>
+        <label>Field note <input id="note" maxlength="90" placeholder="hums when the fridge door opens"></label>
+        <button class="btn" type="submit">Accession</button>
       </form>
     </div>
   </div>
@@ -86,14 +86,14 @@
 
 <!-- THE OUTSIDE -->
 <section class="outside" id="outside">
-  <div class="sec-title"><span>02 //</span> THE OUTSIDE</div>
-  <p class="sec-intro">Specimens the classifier refused. Named by whoever made them. Nothing here has a class.</p>
+  <h2 class="sec-title">The outside</h2>
+  <p class="sec-intro">These are the specimens the classifier refused, each named by whoever drew it.</p>
   <div class="outside-grid" id="outsideGrid"></div>
 </section>
 
 <!-- CABINET -->
 <section class="cabinet-sec" id="archive">
-  <div class="sec-title"><span>03 //</span> THE CABINET</div>
+  <h2 class="sec-title">The cabinet</h2>
   <p class="sec-intro">The fragments the corpse is drawn from live in a steel cabinet by the freezer, one per drawer, labelled by whoever made them. The lab owns one magnifier, so one drawer is open at a time. Close it before you open the next.</p>
   <div class="cabinet-wrap">
     <div class="cabinet" id="cabinet" role="list"></div>
@@ -106,7 +106,7 @@
 
 <!-- MINUTES -->
 <section class="minutes" id="minutes">
-  <div class="sec-title"><span>04 //</span> MINUTES, READ ALOUD TO THE OBSERVATION JOURNALS</div>
+  <h2 class="sec-title">Minutes, read aloud to the observation journals</h2>
   <ol class="mins" id="mins">
     <li><b>1.</b> Freezer B is humming again. Ilse says that's fine. Nobody else is sure.</li>
     <li><b>2.</b> Twelve new specimens drawn on Tuesday. The classifier refused all twelve. Applause.</li>
@@ -115,13 +115,13 @@
     <li><b>5.</b> The ears on the journals twitched during item 3. Recorded without comment.</li>
   </ol>
   <form class="motion" id="motionForm">
-    <label>RAISE A MOTION FOR NEXT TUESDAY<input id="motion" maxlength="120" required placeholder="that the fridge be named" autocomplete="off"></label>
-    <button class="btn" type="submit">TABLE IT</button>
+    <label>Raise a motion for next Tuesday<input id="motion" maxlength="120" required placeholder="that the fridge be named" autocomplete="off"></label>
+    <button class="btn" type="submit">Table it</button>
   </form>
 </section>
 
 <footer class="foot">
-  <p>SEQUENCE_UNKNOWN · a speculative community biolab and surrealist society · no real organisms were edited for this page</p>
+  <p>Sequence_UNKNOWN · a speculative community biolab and surrealist society · no real organisms were edited for this page</p>
   <p><a href="../../index.html">back to the index</a></p>
 </footer>
 

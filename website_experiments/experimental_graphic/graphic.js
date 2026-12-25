@@ -27,8 +27,8 @@ let poster = store.get("sir_poster", null) || {
     { kind: "img", src: "spirl_1", x: .05, y: .06, w: .62, drum: "A" },
     { kind: "img", src: "starish", x: .52, y: .38, w: .42, drum: "B" },
     { kind: "img", src: "orbs", x: .08, y: .58, w: .38, drum: "B" },
-    { kind: "type", text: "ADHESION", x: .06, y: .80, fs: .13, drum: "A" },
-    { kind: "type", text: "FRUITS 果実", x: .06, y: .905, fs: .055, drum: "B" }
+    { kind: "type", text: "Adhesion", x: .06, y: .80, fs: .13, drum: "A" },
+    { kind: "type", text: "Fruits 果実", x: .06, y: .905, fs: .055, drum: "B" }
   ]
 };
 let selected = -1;
@@ -250,7 +250,7 @@ $("#printBtn").addEventListener("click", async () => {
     saved.unshift({ data: small.toDataURL("image/jpeg", .75), caption });
     store.set("sir_prints", saved.slice(0, 10));
   } catch { /* opened from disk: keep prints for this visit only */ }
-  btn.disabled = false; btn.textContent = "PRINT ONE";
+  btn.disabled = false; btn.textContent = "Print one";
 });
 
 $("#pdfBtn").addEventListener("click", async () => {

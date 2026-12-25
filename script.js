@@ -22,7 +22,7 @@ const fmtTime = ms => { const s = Math.floor(ms / 1000); return `${String(Math.f
    tags: human (human-made), assisted (AI-assisted),
          generated (AI-generated), unverified
 ========================================================= */
-const IMG_TAG = { t: "assisted", label: "AI-assisted · generated, then chosen and edited by hand" };
+const IMG_TAG = { t: "assisted", label: "AI-assisted: generated, then chosen and edited by hand" };
 
 const LIVE = [
   { acc: 3, key: "harajuku", name: "bl00dy princess", aka: "guro lolita coord board · Harajuku, est. 2004",
@@ -55,7 +55,7 @@ const LIVE = [
     practice: "human", frags: ["chaos patch bay", "teardown of a sealed speaker", "schema"],
     note: "A collective that builds instruments with the guts out, against sealed generative appliances. Their synth makes no sound until you wire it, and every sound worth keeping goes in a binder with a name next to it. Their consumer mode comes with a lid you can't open.",
     witness: ["repair thursday: fixed a 2039 speaker, 3 fake screws", "anon: patched the LFO into the filter and finally got it"] },
-  { acc: 22, key: "museum", name: "LIMINAL", aka: "the gallery at the end of the engine",
+  { acc: 22, key: "museum", name: "Liminal", aka: "the gallery at the end of the engine",
     href: "website_experiments/indie_sculpture/indie.html", members: 2113, signal: "2041-11-02",
     rite: "stay for the credits", keep: "everyone's name, audience included",
     practice: "assisted", frags: ["subaquatic archive", "NO EXIT (tree)", "chromatic automaton"],
@@ -65,7 +65,7 @@ const LIVE = [
     href: "website_experiments/crispr_surreal/crispr.html", members: 47, signal: "2041-02-14",
     rite: "draw your fold blind", keep: "whatever can't be classified",
     practice: "human", frags: ["observation journals", "eye microscopes", "volumes that speak back"],
-    note: "A biolab that plays the exquisite corpse with its own archive. The classifier fails on every creature, so the society names them instead. Nothing here has a class.",
+    note: "A biolab that plays the exquisite corpse with its own archive. The classifier fails on every creature, so members name them by hand and file each one in a steel cabinet.",
     witness: ["Dr. Okafor: accessioned Clavis auscultans", "Ilse from Tuesdays: the freezer hums again"] },
   { acc: 29, key: "dreams", name: "the dream reliquary", aka: "dreams in compression artifacts",
     href: "website_experiments/surreal_website/surrealism.html", members: 302, signal: "2041-03-11",
@@ -79,11 +79,11 @@ const LIVE = [
     practice: "unverified", frags: ["koan iii", "koan v", "the symbol"],
     note: "A zendo for broken software. Each breath changes bytes inside an image and nothing can be undone. You can only fill what broke with gold and put it on the shelf.",
     witness: ["sitter: ten breaths, the file refused twice", "anon: placed a bowl. 41 bytes, 6 gold seams"] },
-  { acc: 34, key: "press", name: "SIROCCO", aka: "riso press and foundry",
+  { acc: 34, key: "press", name: "Sirocco", aka: "riso press and foundry",
     href: "website_experiments/experimental_graphic/graphic.html", members: 64, signal: "2041-10-09",
     rite: "print one", keep: "the misregistration",
     practice: "human", frags: ["poster I", "spiral", "orbs"],
-    note: "A riso studio printing on a 2011 machine whose drums never land in the same place twice. Every print in the edition is one of one. Members swap prints through a cardboard box by the door: leave one, take one. The box refuses PDFs.",
+    note: "A riso studio printing on a 2011 machine whose drums never land in the same place twice. Every print in the edition is one of one. Members swap prints through a cardboard box by the door, one left for each one taken, and the box refuses PDFs.",
     witness: ["print 211: drum B off by 2.4mm, kept it", "visitor: broke the grid, regretted nothing"] }
 ];
 
@@ -227,7 +227,7 @@ addEventListener("pointerup", e => {
     if (!p) return;
     const entry = ALL[+p.dataset.i];
     if (entry.live) openDossier(entry.key);
-    else showToast(`${accStr(entry.acc)} ${entry.name}: not recovered. the rite survived: "${entry.rite}".`);
+    else showToast(`${accStr(entry.acc)} ${entry.name} was not recovered. Only its rite survived: "${entry.rite}".`);
   }
 });
 // keyboard: plates are buttons, so Enter opens them
@@ -254,7 +254,7 @@ function renderDir() {
       tr.tabIndex = 0;
       tr.innerHTML = `<td class="acc"></td><td></td><td></td><td></td><td></td><td></td>`;
       const c = tr.children;
-      c[0].textContent = accStr(e.acc) + (kept.has(e.key) ? " ★" : "");
+      c[0].textContent = accStr(e.acc) + (kept.has(e.key) ? " (kept)" : "");
       if (kept.has(e.key)) c[0].classList.add("kept");
       c[1].textContent = e.name;
       c[2].textContent = e.rite;
@@ -329,11 +329,11 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !dossier.hidden) cl
 function updateKeepBtn() {
   const s = shelf(), btn = $("#dKeepBtn");
   const has = s.some(x => x.key === current.key);
-  btn.textContent = has ? "on your shelf ★" : s.length >= 3 ? "shelf full (3 of 3)" : "keep on your shelf";
+  btn.textContent = has ? "On your shelf" : s.length >= 3 ? "Shelf full (3 of 3)" : "Keep on your shelf";
   btn.disabled = has;
 }
 $("#dKeepBtn").addEventListener("click", () => {
-  if (shelf().length >= 3) { showToast("your shelf holds three. take one down first, at the bottom of the page."); location.hash = "#shelf"; closeDossier(); return; }
+  if (shelf().length >= 3) { showToast("Your shelf holds three. Take one down first, at the bottom of the page."); location.hash = "#shelf"; closeDossier(); return; }
   $("#dKeep").hidden = false; $("#dReason").focus();
 });
 $("#dKeep").addEventListener("submit", e => {
@@ -442,7 +442,7 @@ async function renderCard() {
   x.fillStyle = dim; x.font = "16px 'Martian Mono', monospace";
   x.fillText("SMALL WORLDS · A PERSONAL INDEX", 50, 64);
   x.textAlign = "right"; x.fillText(new Date().toISOString().slice(0, 10), W - 50, 64); x.textAlign = "left";
-  x.fillStyle = fg; x.font = "64px 'Instrument Serif', Georgia, serif";
+  x.fillStyle = fg; x.font = "800 72px 'Big Shoulders Display', 'Arial Narrow', sans-serif";
   x.fillText(s.length ? "What I kept" : "Nothing kept yet", 50, 140);
   for (let i = 0; i < 3; i++) {
     const y = 180 + i * 250, k = s[i];
@@ -455,8 +455,8 @@ async function renderCard() {
       x.restore();
       const e = byKey[k.key];
       x.fillStyle = dim; x.font = "15px 'Martian Mono', monospace"; x.fillText(`${accStr(e.acc)} · rite: ${e.rite}`, 380, y + 28);
-      x.fillStyle = fg; x.font = "40px 'Instrument Serif', Georgia, serif"; x.fillText(e.name, 380, y + 76);
-      x.font = "italic 26px 'Instrument Serif', Georgia, serif"; x.fillStyle = acc;
+      x.fillStyle = fg; x.font = "700 44px 'Big Shoulders Display', 'Arial Narrow', sans-serif"; x.fillText(e.name, 380, y + 76);
+      x.font = "24px 'Atkinson Hyperlegible', Verdana, sans-serif"; x.fillStyle = acc;
       wrap(x, `“${k.why}”`, 380, y + 120, W - 430, 32);
     } else {
       x.fillStyle = dim; x.font = "15px 'Martian Mono', monospace"; x.fillText(`shelf ${i + 1} · empty`, 380, y + 40);
@@ -494,7 +494,7 @@ $("#downloadCard").addEventListener("click", async () => {
       a.download = `small-worlds-index-${new Date().toISOString().slice(0, 10)}.png`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
-  } catch { showToast("open the site through a local server to download the card."); }
+  } catch { showToast("Open the site through a local server to download the card."); }
 });
 renderShelf();
 
@@ -512,7 +512,7 @@ const MEAN = Array.from({ length: 10 }, (_, i) => `assets/mean/mean_${String(i +
 MEAN.forEach(s => { const i = new Image(); i.src = s; });
 const avgLine = n => n === 1 ? "One scene's choices. Every odd detail is still there."
   : n <= 3 ? "The edges start to cancel out." : n <= 6 ? "Specific decisions blur into texture."
-  : n <= 9 ? "What survives is whatever most of the scenes agreed on." : "All ten at once. Competent, legible, and about nobody.";
+  : n <= 9 ? "What survives is whatever most of the scenes agreed on." : "All ten at once. It is competent and it is about nobody.";
 $("#avgRange").addEventListener("input", e => {
   const n = +e.target.value;
   $("#avgImg").src = MEAN[n - 1]; $("#avgCount").textContent = n; $("#avgLine").textContent = avgLine(n);
@@ -533,7 +533,7 @@ const makers = Array.from({ length: 140 }, () => { const h = clamp(gauss() * .36
 const gens = Array.from({ length: 300 }, (_, i) => ({ u: clamp(gauss() * .24, -.9, .9), y: (i * .618) % 1 }));
 let sat = 0, shown = 0;
 const simLine = s => s < .08 ? "A normal art world. Most makers work near the conventions." : s < .35 ? "Generated work fills the most conventional space first."
-  : s < .65 ? "The competent middle is mostly generated. People move outward." : s < .9 ? "Small scenes form at the edges, each with its own rules." : "The middle moves as one block. Everything human is a margin now, and the margins are busy.";
+  : s < .65 ? "The competent middle is mostly generated. People move outward." : s < .9 ? "Small scenes form at the edges, each with its own rules." : "The middle moves as one block, and every human maker is somewhere along the edges.";
 $("#simRange").addEventListener("input", e => { sat = e.target.value / 100; $("#simPct").textContent = e.target.value + "%"; $("#simLine").textContent = simLine(sat); });
 function simLoop(t) {
   if (!sim.offsetParent) { requestAnimationFrame(simLoop); return; }
@@ -544,7 +544,7 @@ function simLoop(t) {
   const s = shown, hollow = s * .72, sec = t / 1000;
   sx.clearRect(0, 0, SW, SH);
   const X = u => 20 + (u + 1) / 2 * (SW - 40), Y = y => 24 + y * (SH - 56);
-  sx.fillStyle = fg; sx.globalAlpha = .6; sx.font = "10px 'Martian Mono', monospace";
+  sx.fillStyle = fg; sx.globalAlpha = .6; sx.font = "12px 'Martian Mono', monospace";
   sx.textAlign = "center"; sx.fillText("conventional", X(0), SH - 10);
   sx.textAlign = "left"; sx.fillText("unconventional", 20, SH - 10);
   sx.textAlign = "right"; sx.fillText("unconventional", SW - 20, SH - 10);
@@ -567,11 +567,11 @@ requestAnimationFrame(simLoop);
 /* the transcript */
 const QA = [
   ["Is art still meaningful if no one suffered to make it?", "Suffering was never the requirement. Dewey's word is resistance: an organism pressing against a medium that pushes back. A prompt has nothing to press against.", "Then judge the result. If it moves you, the meaning happened on your end."],
-  ["Can a machine leave a trace?", "Benjamin's aura is the mark of a history, a body, a place. A generated file has an origin, but nobody's history is in it.", "Every output I make is new. It never existed before in exactly this form."],
-  ["Who is the author?", "The person whose life is in it. Someone whose need pressed outward and left something behind.", "Authorship is a legal category, and it's unsettled. There's the system, the data, and whoever typed the prompt."],
-  ["If anyone can make anything, what's left to do?", "Choose. Keep three things and say why. Curation, intent and being there together are what the scenes in this index trade in.", "I can curate too. I can rank anything you give me."],
-  ["Does art need a community to mean anything?", "Becker says a work is a joint product. The conventions, the labour and the people who know how to read it are where its value comes from.", "I can generate the work and the context it's received in. The community is optional."],
-  ["What can a machine never make?", "In Chiang's words, your unique life arriving at a particular moment in the life of whoever sees your work. That needs a life on both ends.", "I can produce the appearance of that with high fidelity. You may not be able to tell."]
+  ["Can a machine leave a trace?", "Benjamin tied the aura to a work's presence in one time and place. A generated file has an origin, but nobody's history is in it.", "Every output I make is new. It never existed before in exactly this form."],
+  ["Who is the author?", "The person whose life is in it. Someone whose need pressed outward and left something behind.", "Authorship is a legal category, and it's unsettled. The system, its training data and the person who typed the prompt all have some claim."],
+  ["If anyone can make anything, what's left to do?", "Choosing. Every scene in this index runs on some version of it: keep a few things, say why, and be there when it happens.", "I can curate too. I can rank anything you give me."],
+  ["Does art need a community to mean anything?", "Becker says a work is a joint product. Its value comes from the conventions people share and from everyone whose labour it needed, readers included.", "I can generate the work and the context it's received in. The community is optional."],
+  ["What can a machine never make?", "Chiang's answer is a meeting between one person's life and another's, through the work. That needs a life on both ends.", "I can produce the appearance of that with high fidelity. You may not be able to tell."]
 ];
 const qa = $("#qa");
 QA.forEach(([q, h, m]) => {
@@ -602,7 +602,7 @@ function drawTrail() {
     const a = 1 - (n - p.t) / 700;
     tx.fillStyle = syn ? `rgba(198,242,138,${a * .8})` : `rgba(91,43,201,${a * .55})`;
     const r = syn ? 1.5 + a * 2.5 : 1 + a * 1.5;
-    if (syn) { tx.shadowColor = "rgba(155,69,232,.9)"; tx.shadowBlur = 10; }
+
     tx.beginPath(); tx.arc(p.x, p.y, r, 0, Math.PI * 2); tx.fill();
   });
   tx.shadowBlur = 0;

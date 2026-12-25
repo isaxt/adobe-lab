@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMALL WORLDS · an index recovered from 2041</title>
+<title>Small Worlds · an index recovered from 2041</title>
 <meta name="description" content="A lost index of subcultures from after generative AI, recovered from a mirror server. Isabella Tedesco.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -29,14 +29,14 @@
 <!-- recovery sequence, once per session -->
 <div class="boot" id="boot" aria-hidden="true">
   <pre id="bootText"></pre>
-  <button type="button" id="bootSkip">skip ›</button>
+  <button type="button" id="bootSkip">skip the recovery</button>
 </div>
 
 <!-- ======================
      TOP BAR
 ====================== -->
 <header class="top">
-  <a class="brand" href="#ring">SMALL&nbsp;WORLDS <span>/ recovered index</span></a>
+  <a class="brand" href="#ring">Small Worlds <span>recovered index</span></a>
 
   <div class="register" role="group" aria-label="Register">
     <button type="button" class="reg on" data-reg="synthetic" aria-pressed="true">synthetic</button>
@@ -63,14 +63,14 @@
   </div>
 
   <div class="ring-copy">
-    <p class="found">found on a mirror server · 34 entries indexed · 10 recovered</p>
-    <h1>Small<br><em>Worlds</em></h1>
+    <h1>Small Worlds</h1>
     <p class="lede">
       An index of the scenes that grew up after generative AI made finished images free.
-      Whoever kept it cared less about what each scene made than about how it chose:
-      the rituals, the rules for what counts, the records of who was there.
+      Whoever kept it wrote down how each scene decided what counts and who was there,
+      and barely described the work itself.
     </p>
-    <p class="hint">drag to turn the ring · click a screen to open its entry</p>
+    <p class="found">Found on a mirror server in 2041. 34 entries indexed, 10 recovered.</p>
+    <p class="hint">Drag to turn the ring. Click a screen to open its entry.</p>
   </div>
 
   <div class="ring-toast" id="toast" role="status" aria-live="polite"></div>
@@ -83,8 +83,8 @@
   <div class="index-head">
     <h2>Index of /scenes/</h2>
     <p class="mono-note">
-      Apache/2.4.71 (mirror) · last crawl 2041-11-02 · <span id="liveCount">10</span> of 34 entries readable ·
-      provenance check partial
+      Apache/2.4.71 (mirror), last crawl 2041-11-02. <span id="liveCount">10</span> of 34 entries readable.
+      The provenance check stopped partway.
     </p>
   </div>
 
@@ -106,8 +106,9 @@
   <div class="hover-preview" id="hoverPreview" aria-hidden="true"><img alt=""></div>
 
   <p class="archivist">
-    <b>archivist's note, undated:</b> I stopped indexing what scenes made. Anyone can make anything now. I started
-    indexing what they refuse, what they keep, and what you have to do to get in. Those turned out to be the art.
+    <b>Archivist's note, undated.</b> I stopped indexing what scenes made, since anyone can make anything now.
+    I started writing down what each one refuses to accept and what you have to do before they let you in.
+    That told me more about them than their pictures did.
   </p>
 </section>
 
@@ -118,8 +119,8 @@
   <div class="shelf-head">
     <h2>Your shelf</h2>
     <p>
-      The index lets every visitor keep three entries, and only three, each with a reason written by hand.
-      Keeping is a choice. Choosing is the work. What you keep becomes your own small index, and you can take it with you.
+      Every visitor can keep three entries, and each one needs a reason in your own words.
+      The three you keep become a small index of your own, which you can download as a card.
     </p>
   </div>
   <div class="slots" id="slots"></div>
@@ -127,11 +128,11 @@
     <canvas id="indexCard" width="900" height="1200" aria-label="Your index card: the three entries you kept, with your reasons and your path through the archive"></canvas>
     <div class="card-side">
       <p>
-        Your card records what you kept, why, and the path your cursor took through the archive while you decided.
-        Two visitors who keep the same three entries still get different cards.
+        The card shows what you kept and why. Along the bottom it draws the path your cursor took while you decided,
+        so two visitors who keep the same entries still get different cards.
       </p>
-      <button type="button" class="btn" id="downloadCard">keep the card (png)</button>
-      <button type="button" class="btn ghost" id="clearShelf">empty the shelf</button>
+      <button type="button" class="btn" id="downloadCard">Download your card (PNG)</button>
+      <button type="button" class="btn ghost" id="clearShelf">Empty the shelf</button>
     </div>
   </div>
 </section>
@@ -143,8 +144,8 @@
   <div class="appendix-head">
     <h2>Appendix A</h2>
     <p>
-      Field notes recovered with the index. They come from a 2026 research paper on what art means after generative AI,
-      the one that seems to have predicted these scenes. Open a file.
+      These files were recovered with the index. They come from a 2026 research paper on art after generative AI,
+      which describes scenes much like these fifteen years before the mirror was written.
     </p>
   </div>
 
@@ -160,33 +161,34 @@
     <div class="doc-pane">
       <!-- README -->
       <article class="doc" data-doc="readme">
-        <p class="doc-path">/appendix/README.txt · 4 KB · human-made</p>
-        <h3>What will art look like?</h3>
+        <h3>The paper behind the index</h3>
+        <p class="doc-path">/appendix/README.txt, 4 KB, human-made</p>
         <p>
-          When the machine can make anything, making becomes an act of meaning rather than production. It's a claim that a
-          particular life, pressed against particular resistance at a particular moment, still matters. The value of human
-          creativity has always sat in the conditions of its making (embodiment, intention, community, time) more than in
-          the artifact.
+          The paper argues that once a machine can produce any image on request, the reason to make something by hand
+          is to put a particular life on record. Human creative work has always drawn its value from how it was made: a body
+          working a material, over time, among other people. The finished object matters less than those conditions.
         </p>
         <p>
-          The paper predicted that the generated middle of culture would push people out to the edges, into small art worlds
-          with their own conventions: scenes organised around embodied process, communities of practice, provenance,
-          widening what is legible, and productive idiosyncrasy. The index above reads like a catalogue of exactly that.
+          It predicts that generated work will fill the conventional middle of culture and push people out to the edges,
+          into small art worlds with their own conventions. Those scenes would be organised around embodied process,
+          communities of practice, provenance, widening what is legible, and productive idiosyncrasy. The index reads
+          like a list of them.
         </p>
         <p>
-          Benjamin located the aura in a work's here and now. Dewey said expression is a construction in time. Becker
-          said every artwork is a joint product of everyone it needs. In the scenes above, all three became rituals.
+          Benjamin located the aura in a work's here and now, and Dewey described expression as something built up over
+          time. Becker added that every artwork is a joint product of everyone it needs. The scenes in the index turned
+          each of those ideas into a weekly habit.
         </p>
         <p class="sig">Isabella Tedesco · NMDS 5352, AI Deception and Manipulation · Spring 2026</p>
       </article>
 
       <!-- AVERAGE -->
       <article class="doc" data-doc="average" hidden>
-        <p class="doc-path">/appendix/the_average.exe · after Chiang, Yanagi, Crawford</p>
         <h3>The average of every choice</h3>
+        <p class="doc-path">/appendix/the_average.exe, after Chiang, Yanagi and Crawford</p>
         <p>
-          Ted Chiang calls model output an average of other people's choices, &ldquo;the least interesting choices
-          possible.&rdquo; The ten recovered scenes, averaged pixel by pixel, show where that goes.
+          Ted Chiang describes model output as an average of choices other people already made. Averaging the ten
+          recovered scenes pixel by pixel shows where that leads.
         </p>
         <div class="avg">
           <img id="avgImg" src="assets/mean/mean_01.jpg" alt="The pixel average of the selected scene images">
@@ -200,8 +202,8 @@
 
       <!-- MARGINS -->
       <article class="doc" data-doc="margins" hidden>
-        <p class="doc-path">/appendix/margins.sim · after Becker, Bourdieu, Crawford</p>
         <h3>The middle hollows out</h3>
+        <p class="doc-path">/appendix/margins.sim, after Becker, Bourdieu and Crawford</p>
         <p>
           Circles are human makers, each moving on their own. Squares are generated work, moving in lockstep. As generated
           work fills the conventional middle, people move to the edges and form scenes. Becker called it unconventional trouble.
@@ -214,21 +216,21 @@
 
       <!-- TRANSCRIPT -->
       <article class="doc" data-doc="transcript" hidden>
-        <p class="doc-path">/appendix/transcript.txt · two voices, one interview</p>
         <h3>Both sides</h3>
+        <p class="doc-path">/appendix/transcript.txt, one interview with two voices</p>
         <div class="qa" id="qa"></div>
       </article>
 
       <!-- SOURCES -->
       <article class="doc" data-doc="sources" hidden>
-        <p class="doc-path">/appendix/sources.bib</p>
         <h3>Works cited</h3>
+        <p class="doc-path">/appendix/sources.bib</p>
         <ol class="cited">
           <li>Becker, Howard S. <em>Art Worlds.</em> 25th anniversary ed. University of California Press, 2008.</li>
-          <li>Benjamin, Walter. &ldquo;The Work of Art in the Age of Its Technological Reproducibility.&rdquo; Belknap Press, 2008.</li>
+          <li>Benjamin, Walter. <em>The Work of Art in the Age of Its Technological Reproducibility, and Other Writings on Media.</em> Belknap Press of Harvard University Press, 2008.</li>
           <li>Chiang, Ted. &ldquo;Why A.I. Isn't Going to Make Art.&rdquo; <em>The New Yorker</em>, August 31, 2024.</li>
           <li>Crawford, Kate. <em>The Atlas of AI.</em> Yale University Press, 2021.</li>
-          <li>Dewey, John. <em>Art as Experience.</em> Perigee Books, 1934.</li>
+          <li>Dewey, John. <em>Art as Experience.</em> Perigee, 2005. First published 1934.</li>
           <li>O'Brien, Dave, and Lisa Ianni. &ldquo;New Forms of Distinction.&rdquo; <em>The Sociological Review</em> 71, no. 1 (2023).</li>
           <li>Ranci&egrave;re, Jacques. &ldquo;The Aesthetic Revolution and Its Outcomes.&rdquo; <em>New Left Review</em> 14 (2002).</li>
           <li>Sennett, Richard. <em>The Craftsman.</em> Yale University Press, 2008.</li>
@@ -240,9 +242,9 @@
   </div>
 
   <p class="colophon">
-    <b>provenance of this archive.</b> The scenes are fiction. The images were generated with AI tools, then chosen, edited,
-    sequenced and re-processed by hand into the two registers you can switch between at the top. Every entry carries a
-    provenance tag. The making here is mostly in the choosing.
+    <b>Provenance of this archive.</b> The scenes are fiction. The images were generated with AI tools, then chosen,
+    edited, sequenced and processed by hand into the two registers you can switch between at the top. Every entry
+    carries a provenance tag saying so.
   </p>
 </section>
 
@@ -255,7 +257,7 @@
   <div class="dossier-win" role="dialog" aria-modal="true" aria-labelledby="dName">
     <div class="d-bar">
       <span id="dPath">/scenes/</span>
-      <button type="button" id="dClose" aria-label="close entry">close ×</button>
+      <button type="button" id="dClose" aria-label="Close entry">Close</button>
     </div>
     <div class="d-body">
       <div class="d-media">
@@ -266,27 +268,27 @@
         <div class="d-frags" id="dFrags"></div>
       </div>
       <div class="d-text">
-        <p class="d-acc" id="dAcc"></p>
         <h3 id="dName"></h3>
         <p class="d-aka" id="dAka"></p>
+        <p class="d-acc" id="dAcc"></p>
         <dl class="d-facts" id="dFacts"></dl>
         <p class="d-note" id="dNote"></p>
         <div class="d-actions">
-          <a class="btn" id="dEnter" href="#">enter the scene ›</a>
-          <button type="button" class="btn ghost" id="dKeepBtn">keep on your shelf</button>
+          <a class="btn" id="dEnter" href="#">Enter the scene</a>
+          <button type="button" class="btn ghost" id="dKeepBtn">Keep on your shelf</button>
         </div>
         <form class="d-keep" id="dKeep" hidden>
-          <label for="dReason">why this one? (you only get three)</label>
+          <label for="dReason">Why this one? You can keep three.</label>
           <input id="dReason" maxlength="90" required placeholder="because they keep the receipts">
-          <button type="submit" class="btn">keep it</button>
+          <button type="submit" class="btn">Keep it with this reason</button>
         </form>
         <div class="witness">
-          <p class="w-title">witness log</p>
+          <h4>Witness log</h4>
           <ol id="wLog"></ol>
           <form id="wForm" class="w-form">
             <label class="sr-only" for="wText">leave a witness mark</label>
-            <input id="wText" maxlength="80" placeholder="leave a mark: what did you see?">
-            <button type="submit" class="btn small">sign</button>
+            <input id="wText" maxlength="80" placeholder="What did you see?">
+            <button type="submit" class="btn small">Sign the log</button>
           </form>
         </div>
       </div>
@@ -295,7 +297,7 @@
 </div>
 
 <footer class="status">
-  <span>mirror://smallworlds/2041 · read only</span>
+  <span>mirror://smallworlds/2041, read only</span>
   <span id="statusTrace">you've been here 00:00</span>
   <span id="statusClock"></span>
 </footer>

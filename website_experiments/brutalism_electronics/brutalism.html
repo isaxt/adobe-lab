@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BRUTALISM_ELECTRONICS // NODE_04</title>
+<title>NODE_04 · brutalism electronics</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,35 +24,35 @@
 
 <header class="hero">
   <div class="topbar">
-    <span>NODE_04 // BASEMENT UNDER THE LAUNDROMAT // OPEN THU 18:00 TIL LATE</span>
-    <span class="status"><i class="pulse"></i> SYS_ACTIVE · VCC 9.0V · GND ⏚</span>
+    <span>NODE_04, the basement under the laundromat. Open Thursdays from 18:00.</span>
+    <span class="status">Bench supply 9.0 V</span>
   </div>
-  <h1 class="hero-title"><span>BRUTAL</span><span class="red">ISM_EL</span><span>ECTRONICS</span></h1>
+  <h1 class="hero-title">Brutalism <span class="red">electronics</span></h1>
   <div class="hero-body">
     <p>
       A collective that builds instruments with the guts showing. By 2041 most devices are sealed generative
-      appliances: you ask, they produce, and there are no user-serviceable parts inside. We build the opposite.
-      Through-hole components, point-to-point wiring, dead-bug soldering, every schematic published.
+      appliances that answer a request and have no user-serviceable parts inside. We build with through-hole
+      components and point-to-point wiring, solder dead-bug when we have to, and publish every schematic.
     </p>
     <p>
       Brutalist architecture left the concrete bare so you could see how the building stood up. We leave the
-      wires bare for the same reason. If you can see it, you can fix it. If you can fix it, it's yours.
+      wires bare for the same reason: anything you can see, you can repair, and a thing you can repair belongs to you.
     </p>
   </div>
   <div class="tags">
-    <span class="tag on">THROUGH-HOLE</span><span class="tag on">POINT-TO-POINT</span><span class="tag">PERFBOARD</span>
-    <span class="tag on">NO_ENCLOSURES</span><span class="tag">REPAIR_CAFÉ: THURS</span><span class="tag on">OPEN_SCHEMATICS</span>
+    <span class="tag on">through-hole</span><span class="tag on">point-to-point</span><span class="tag">perfboard</span>
+    <span class="tag on">no enclosures</span><span class="tag">repair café on Thursdays</span><span class="tag on">open schematics</span>
   </div>
 </header>
 
 <!-- THE INSTRUMENT -->
 <section class="synth-section" id="synth">
   <div class="sec-head">
-    <h2>NODE_04 <span class="red">// PATCH IT YOURSELF</span></h2>
+    <h2>Patch it yourself</h2>
     <p>
       A small modular synth in the Eurorack tradition. It makes no sound until you connect it.
       Drag from a red output jack to a white input jack to run a cable. Click a cable to pull it out.
-      Start with <b>VCO → VCA → OUT</b>, then add the filter, then let the LFO move something.
+      Start by running the VCO into the VCA and the VCA into the output. Then add the filter, and let the LFO move something.
     </p>
   </div>
 
@@ -60,7 +60,7 @@
     <div class="rack" id="rack">
       <!-- POWER -->
       <div class="module power">
-        <div class="m-name">PWR</div>
+        <div class="m-name">Power</div>
         <button class="rocker" id="power" aria-pressed="false" aria-label="power switch"><span></span></button>
         <div class="led" id="powerLed"></div>
         <div class="m-note">9V DC</div>
@@ -69,26 +69,26 @@
       <!-- VCO -->
       <div class="module" data-mod="vco">
         <div class="m-name">VCO</div>
-        <label class="knob-wrap">FREQ<input type="range" class="knob" id="vcoFreq" min="40" max="880" value="110"></label>
+        <label class="knob-wrap">Freq<input type="range" class="knob" id="vcoFreq" min="40" max="880" value="110"></label>
         <div class="wave-sel" role="group" aria-label="VCO waveform">
-          <button data-w="sawtooth" class="on">SAW</button><button data-w="square">SQR</button><button data-w="triangle">TRI</button><button data-w="sine">SIN</button>
+          <button data-w="sawtooth" class="on">saw</button><button data-w="square">square</button><button data-w="triangle">tri</button><button data-w="sine">sine</button>
         </div>
         <div class="jacks"><span class="jack in" data-jack="vco.fm" title="FM in"></span><span class="jack out" data-jack="vco.out" title="out"></span></div>
-        <div class="jack-labels"><span>FM</span><span>OUT</span></div>
+        <div class="jack-labels"><span>FM</span><span>out</span></div>
       </div>
 
       <!-- NOISE -->
       <div class="module slim" data-mod="noise">
-        <div class="m-name">NOISE</div>
-        <div class="m-note">WHITE</div>
+        <div class="m-name">Noise</div>
+        <div class="m-note">white</div>
         <div class="jacks"><span class="jack out" data-jack="noise.out" title="out"></span></div>
-        <div class="jack-labels"><span>OUT</span></div>
+        <div class="jack-labels"><span>out</span></div>
       </div>
 
       <!-- LFO -->
       <div class="module" data-mod="lfo">
         <div class="m-name">LFO</div>
-        <label class="knob-wrap">RATE<input type="range" class="knob" id="lfoRate" min="0.1" max="12" step="0.1" value="2"></label>
+        <label class="knob-wrap">Rate<input type="range" class="knob" id="lfoRate" min="0.1" max="12" step="0.1" value="2"></label>
         <div class="led blink" id="lfoLed"></div>
         <div class="jacks"><span class="jack out" data-jack="lfo.out" title="CV out"></span></div>
         <div class="jack-labels"><span>CV</span></div>
@@ -97,36 +97,36 @@
       <!-- VCF -->
       <div class="module" data-mod="vcf">
         <div class="m-name">VCF</div>
-        <label class="knob-wrap">CUTOFF<input type="range" class="knob" id="vcfCut" min="80" max="6000" value="900"></label>
-        <label class="knob-wrap">RES<input type="range" class="knob" id="vcfRes" min="0.5" max="18" step="0.1" value="6"></label>
+        <label class="knob-wrap">Cutoff<input type="range" class="knob" id="vcfCut" min="80" max="6000" value="900"></label>
+        <label class="knob-wrap">Res<input type="range" class="knob" id="vcfRes" min="0.5" max="18" step="0.1" value="6"></label>
         <div class="jacks"><span class="jack in" data-jack="vcf.in" title="audio in"></span><span class="jack in" data-jack="vcf.cv" title="cutoff CV"></span><span class="jack out" data-jack="vcf.out" title="out"></span></div>
-        <div class="jack-labels"><span>IN</span><span>CV</span><span>OUT</span></div>
+        <div class="jack-labels"><span>in</span><span>CV</span><span>out</span></div>
       </div>
 
       <!-- VCA -->
       <div class="module" data-mod="vca">
         <div class="m-name">VCA</div>
-        <label class="knob-wrap">LEVEL<input type="range" class="knob" id="vcaLvl" min="0" max="1" step="0.01" value="0.7"></label>
+        <label class="knob-wrap">Level<input type="range" class="knob" id="vcaLvl" min="0" max="1" step="0.01" value="0.7"></label>
         <div class="jacks"><span class="jack in" data-jack="vca.in" title="audio in"></span><span class="jack in" data-jack="vca.cv" title="level CV"></span><span class="jack out" data-jack="vca.out" title="out"></span></div>
-        <div class="jack-labels"><span>IN</span><span>CV</span><span>OUT</span></div>
+        <div class="jack-labels"><span>in</span><span>CV</span><span>out</span></div>
       </div>
 
       <!-- DELAY -->
       <div class="module" data-mod="dly">
-        <div class="m-name">DELAY</div>
-        <label class="knob-wrap">TIME<input type="range" class="knob" id="dlyTime" min="0.05" max="0.9" step="0.01" value="0.3"></label>
-        <label class="knob-wrap">FDBK<input type="range" class="knob" id="dlyFb" min="0" max="0.85" step="0.01" value="0.45"></label>
+        <div class="m-name">Delay</div>
+        <label class="knob-wrap">Time<input type="range" class="knob" id="dlyTime" min="0.05" max="0.9" step="0.01" value="0.3"></label>
+        <label class="knob-wrap">Feedback<input type="range" class="knob" id="dlyFb" min="0" max="0.85" step="0.01" value="0.45"></label>
         <div class="jacks"><span class="jack in" data-jack="dly.in" title="in"></span><span class="jack out" data-jack="dly.out" title="out"></span></div>
-        <div class="jack-labels"><span>IN</span><span>OUT</span></div>
+        <div class="jack-labels"><span>in</span><span>out</span></div>
       </div>
 
       <!-- OUT -->
       <div class="module out-mod" data-mod="out">
-        <div class="m-name">OUT</div>
-        <label class="knob-wrap">VOL<input type="range" class="knob" id="outVol" min="0" max="1" step="0.01" value="0.5"></label>
+        <div class="m-name">Out</div>
+        <label class="knob-wrap">Volume<input type="range" class="knob" id="outVol" min="0" max="1" step="0.01" value="0.5"></label>
         <div class="speaker" aria-hidden="true"></div>
         <div class="jacks"><span class="jack in" data-jack="out.in" title="to speaker"></span></div>
-        <div class="jack-labels"><span>IN</span></div>
+        <div class="jack-labels"><span>in</span></div>
       </div>
 
       <svg class="cables" id="cables" aria-hidden="true"></svg>
@@ -134,7 +134,7 @@
       <!-- the lid that consumer mode puts on -->
       <div class="lid" id="lid" aria-hidden="true">
         <div class="lid-inner">
-          <div class="lid-brand">SONA&nbsp;<span>one</span></div>
+          <div class="lid-brand">Sona&nbsp;<span>one</span></div>
           <div class="lid-orb"></div>
           <p>Your perfect sound, generated.</p>
           <p class="lid-fine">No user-serviceable parts inside. Opening voids warranty. Patch not available for inspection.</p>
@@ -144,17 +144,17 @@
 
     <div class="rack-side">
       <div class="scope">
-        <div class="scope-lbl">CH1 // OUT // 1ms/div</div>
+        <div class="scope-lbl">ch1, output, 1 ms/div</div>
         <canvas id="scope" width="560" height="220" aria-label="oscilloscope showing the output signal"></canvas>
       </div>
-      <div class="readout" id="readout" aria-live="polite">POWER IS OFF. FLIP THE ROCKER, THEN PATCH.</div>
+      <div class="readout" id="readout" aria-live="polite">Power is off. Flip the rocker, then patch.</div>
       <div class="patchlist">
-        <div class="pl-title">PATCH SHEET <span id="cableCount">0 cables</span></div>
+        <div class="pl-title">Patch sheet <span id="cableCount">0 cables</span></div>
         <ol id="patchList"><li class="muted">no cables yet</li></ol>
       </div>
       <div class="side-btns">
-        <button type="button" id="sealBtn" class="btn red">CONSUMER MODE (SEALED)</button>
-        <button type="button" id="clearBtn" class="btn">PULL ALL CABLES</button>
+        <button type="button" id="sealBtn" class="btn red">Consumer mode (sealed)</button>
+        <button type="button" id="clearBtn" class="btn">Pull all cables</button>
       </div>
     </div>
   </div>
@@ -163,7 +163,7 @@
 <!-- THE PATCH BOOK -->
 <section class="book" id="book">
   <div class="sec-head">
-    <h2>THE PATCH <span class="red">BOOK</span></h2>
+    <h2>The patch book</h2>
     <p>
       NODE_04 ships with no presets. Every sound worth keeping goes in the binder by the rack, on a sheet with a name next to it.
       Load one and the cables go in where its author put them. Then change it. The binder holds twelve sheets. When it's full,
@@ -173,13 +173,13 @@
   <div class="book-wrap">
     <ol class="sheets" id="sheets"></ol>
     <form class="file-form" id="fileForm">
-      <p class="ff-title">FILE THE PATCH THAT'S IN THE RACK NOW</p>
-      <label>NAME OF THE PATCH<input id="pName" maxlength="28" required autocomplete="off" placeholder="BASEMENT RAIN"></label>
-      <label>WHO PATCHED IT<input id="pWho" maxlength="20" required autocomplete="off" placeholder="your handle"></label>
-      <label>WHAT YOU WERE GOING FOR<input id="pWhy" maxlength="90" required autocomplete="off" placeholder="the dryer next door at 2am"></label>
-      <label id="pullLbl" hidden>WHY THE SHEET YOU PULL COMES OUT<input id="pullWhy" maxlength="80" autocomplete="off"></label>
+      <p class="ff-title">File the patch that's in the rack now</p>
+      <label>Name of the patch<input id="pName" maxlength="28" required autocomplete="off" placeholder="Basement rain"></label>
+      <label>Who patched it<input id="pWho" maxlength="20" required autocomplete="off" placeholder="your handle"></label>
+      <label>What you were going for<input id="pWhy" maxlength="90" required autocomplete="off" placeholder="the dryer next door at 2am"></label>
+      <label id="pullLbl" hidden>Why the sheet you pull comes out<input id="pullWhy" maxlength="80" autocomplete="off"></label>
       <div class="ff-out" id="ffOut" aria-live="polite"></div>
-      <button class="btn red" type="submit">FILE IT IN THE BINDER</button>
+      <button class="btn red" type="submit">File it in the binder</button>
     </form>
   </div>
 </section>
@@ -187,7 +187,7 @@
 <!-- REPAIR THURSDAY -->
 <section class="bench" id="bench">
   <div class="sec-head">
-    <h2>REPAIR <span class="red">THURSDAY</span></h2>
+    <h2>Repair Thursday</h2>
     <p>
       Downstairs from the laundromat, 18:00 until whenever. Bring anything with a screw. If it's glued shut we open it anyway,
       photograph it for the wall and log what we found. The log is the most-read thing we publish.
@@ -197,14 +197,14 @@
     <div class="wall" id="wall" aria-label="photos taped above the bench"></div>
     <div class="log-col">
       <table class="log">
-        <thead><tr><th>DATE</th><th>DEVICE</th><th>FOUND</th><th>BY</th></tr></thead>
+        <thead><tr><th>Date</th><th>Device</th><th>What we found</th><th>Fixed by</th></tr></thead>
         <tbody id="logBody"></tbody>
       </table>
       <form class="signin" id="signin">
-        <p class="ff-title">SIGN IN FOR THIS THURSDAY · <span id="thu"></span></p>
-        <label>NAME<input id="sName" maxlength="20" required autocomplete="off"></label>
-        <label>WHAT ARE YOU BRINGING<input id="sWhat" maxlength="60" required autocomplete="off" placeholder="a speaker that only talks to its app"></label>
-        <button class="btn" type="submit">SIGN THE SHEET</button>
+        <p class="ff-title">Sign in for this Thursday · <span id="thu"></span></p>
+        <label>Name<input id="sName" maxlength="20" required autocomplete="off"></label>
+        <label>What are you bringing<input id="sWhat" maxlength="60" required autocomplete="off" placeholder="a speaker that only talks to its app"></label>
+        <button class="btn" type="submit">Sign the sheet</button>
       </form>
       <ol class="sheet-in" id="signList"></ol>
     </div>
@@ -212,14 +212,14 @@
 </section>
 
 <footer class="foot">
-  <div><span class="foot-brand">BRUTAL<span>ELECTRONICS</span></span><p>Handmade instruments, open schematics, no enclosures. Est. 2026 as a zine, a hackerspace by 2033. Binder and sign-in sheet are kept in this browser.</p></div>
-  <div><span class="foot-col">BOM // NODE_04</span><p>1× TL074 · 2× LM13700 · 1× PT2399 · 14× jacks · 9V · a lot of solder</p></div>
-  <div><span class="foot-col">ELSEWHERE</span><p><a href="../../index.html">back to the index</a></p></div>
+  <div><span class="foot-brand">NODE_04</span><p>Handmade instruments, open schematics, no enclosures. Est. 2026 as a zine, a hackerspace by 2033. Binder and sign-in sheet are kept in this browser.</p></div>
+  <div><span class="foot-col">Bill of materials</span><p>One TL074, two LM13700, one PT2399, fourteen jacks, a 9 V supply and a lot of solder.</p></div>
+  <div><span class="foot-col">Elsewhere</span><p><a href="../../index.html">back to the index</a></p></div>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>
   <figure role="dialog" aria-modal="true" aria-labelledby="lbCap">
-    <button id="lbClose" class="btn">CLOSE ✕</button>
+    <button id="lbClose" class="btn">Close photo</button>
     <img id="lbImg" src="" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>

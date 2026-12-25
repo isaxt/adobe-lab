@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIROCCO · riso press &amp; asset library</title>
+<title>Sirocco · riso press and asset library</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&family=Space+Mono:wght@400;700&family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="graphic.css">
 </head>
 <body>
@@ -23,25 +23,23 @@
 
 
 <header class="hero">
-  <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <p class="tag">SIROCCO · riso press + foundry · vol. XVII · 2041</p>
-  <h1 class="hero-title"><span class="l1">SIRO</span><span class="l2">CCO</span><span class="jp">シロッコ</span></h1>
+  <h1 class="hero-title" aria-label="Sirocco"><span class="l1" aria-hidden="true">Siro</span><span class="l2" aria-hidden="true">cco</span><span class="jp" aria-hidden="true">シロッコ</span></h1>
+  <p class="tag">Riso press and type foundry, volume XVII, 2041</p>
   <p class="hero-lede">
     A risograph studio that grew out of a 2024 asset library. Everyone else exports perfect files now. We print
-    two colours at a time on a machine from 2011 whose drums never land in exactly the same place twice.
-    That error is the house style.
+    two colours at a time on a machine from 2011 whose drums never land in exactly the same place twice,
+    and we treat that error as the house style.
   </p>
   <img class="hero-shape s1" src="img/spirl_1.webp" alt="" aria-hidden="true">
   <img class="hero-shape s2" src="img/blob.webp" alt="" aria-hidden="true">
   <img class="hero-shape s3" src="img/starish.webp" alt="" aria-hidden="true">
 </header>
 
-<div class="marquee" aria-hidden="true"><span>ERRATIC GRIDS ✦ TWO DRUMS ✦ FLUORESCENT PINK ✦ MISREGISTRATION IS A FEATURE ✦ EDITION OF ∞, EACH 1 OF 1 ✦ ERRATIC GRIDS ✦ TWO DRUMS ✦ FLUORESCENT PINK ✦ MISREGISTRATION IS A FEATURE ✦ EDITION OF ∞, EACH 1 OF 1 ✦</span></div>
 
 <!-- THE PRESS -->
 <section class="press" id="press">
   <div class="press-head">
-    <h2><span class="num">001</span> The press</h2>
+    <h2>The press</h2>
     <p>
       Build a poster on the grid, then print it. A riso prints one ink per drum, so every element goes on drum A or
       drum B. Click a shape in the tray to place it. Drag to move. Click a placed element to select it, then swap its
@@ -77,7 +75,7 @@
     </div>
 
     <div class="output">
-      <button type="button" id="printBtn" class="print-btn">PRINT ONE</button>
+      <button type="button" id="printBtn" class="print-btn">Print one</button>
       <button type="button" id="pdfBtn" class="chip ghost">export perfect PDF ×3</button>
       <p class="out-note" id="outNote">nothing printed yet. the drum is warm.</p>
       <canvas id="proof" width="600" height="848" aria-label="the last print"></canvas>
@@ -92,8 +90,8 @@
 
 <!-- SWAP BOX -->
 <section class="swap" id="swap">
-  <h2><span class="num">002</span> The swap box</h2>
-  <p class="lib-intro">The cardboard box by the door. Members leave a print from their run and take someone else's. Take one, leave one: that's the whole rule. The box doesn't take PDFs, because a PDF isn't anywhere. Leave a print from your edition above to earn a take.</p>
+  <h2>The swap box</h2>
+  <p class="lib-intro">The cardboard box by the door. Members leave a print from their run and take someone else's, one for one. The box doesn't take PDFs, because a PDF isn't anywhere. Leave a print from your edition above to earn a take.</p>
   <p class="credits" id="credits"></p>
   <div class="box" id="box"></div>
   <h3 class="wall-h">your wall <span id="wallCount"></span></h3>
@@ -101,21 +99,21 @@
 </section>
 
 <section class="manifesto">
-  <p class="big">A grid is a <em>promise</em>. We keep it about half the time.</p>
+  <p class="big">A grid is a promise, and we keep it about half the time.</p>
   <div class="mani-cols">
     <p>Swiss modernism gave design a grid so that everything could line up. Then Emigre and Ray Gun spent the nineties knocking it over. We're somewhere between: the grid is there, you can see it, and things are allowed to wander off it when they have a reason.</p>
-    <p>The riso helps. It adds its own disobedience: a pink that lands a millimetre left, a yellow that thins out near the edge. Benjamin thought mechanical reproduction would end the one-of-a-kind. This machine never got the memo.</p>
+    <p>The riso helps. It adds its own disobedience: a pink that lands a millimetre left, a yellow that thins out near the edge. Benjamin thought mechanical reproduction would end the one-of-a-kind. This machine never managed it.</p>
   </div>
 </section>
 
 <footer class="foot">
-  <span>SIROCCO · fruits asset library since 2024 · riso press since 2031</span>
+  <span>Sirocco: fruits asset library since 2024, riso press since 2031</span>
   <a href="../../index.html">back to the index</a>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>
   <figure role="dialog" aria-modal="true" aria-labelledby="lbCap">
-    <button id="lbClose" class="chip">close ✕</button>
+    <button id="lbClose" class="chip">Close print</button>
     <img id="lbImg" src="" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>
