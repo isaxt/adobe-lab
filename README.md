@@ -1,3 +1,16 @@
+# Small Worlds, recovered index
+
+The homepage is a recovered archive of subcultures found on a mirror server dated 2041. Ten entries came back whole; 24 survive only as names and rites.
+
+- `index.html`, `styles.css`, `script.js`: the archive (projection ring, directory listing, dossiers, shelf of three, appendix with the essay's instruments).
+- Two registers, toggled at the top: **synthetic** (glossy purple to green) and **handmade** (paper and two riso inks). The choice persists and the scene tab follows it.
+- `assets/archive/scenes`, `assets/archive/frag`: every scene image processed twice. `scripts`-side source: `process_archive.py`.
+- `assets/archive/bar.js`: the small accession tab on each scene page, with a link back to the index.
+- Shelf, witness marks and register are stored in this browser only (localStorage).
+- Images are AI-generated, then chosen, edited and processed by hand. Change the tags in `script.js` if any of them are yours.
+
+---
+
 # What will art look like?
 
 Copy everything in this folder into the root of the project, next to `website_experiments/`. Replace files when asked, and merge folders when asked.
