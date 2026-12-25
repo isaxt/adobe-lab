@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="crispr.css">
 </head>
 <body>
@@ -22,7 +22,6 @@
   runs the result past a classifier, and keeps whatever it can't name.
 -->
 
-<a class="home-link" href="../../index.html">← FIELD_GUIDE</a>
 
 <header class="hero">
   <div class="scan" aria-hidden="true"></div>
@@ -92,16 +91,38 @@
   <div class="outside-grid" id="outsideGrid"></div>
 </section>
 
-<!-- ARCHIVE -->
-<section class="archive" id="archive">
-  <div class="sec-title"><span>03 //</span> SPECIMEN ARCHIVE</div>
-  <p class="sec-intro">The fragments the corpse is drawn from. Each one was made by a member and catalogued by hand.</p>
-  <div class="archive-grid" id="archiveGrid"></div>
+<!-- CABINET -->
+<section class="cabinet-sec" id="archive">
+  <div class="sec-title"><span>03 //</span> THE CABINET</div>
+  <p class="sec-intro">The fragments the corpse is drawn from live in a steel cabinet by the freezer, one per drawer, labelled by whoever made them. The lab owns one magnifier, so one drawer is open at a time. Close it before you open the next.</p>
+  <div class="cabinet-wrap">
+    <div class="cabinet" id="cabinet" role="list"></div>
+    <div class="drawer-view" id="drawerView" aria-live="polite">
+      <p class="dv-empty">all drawers shut. pick a label.</p>
+    </div>
+  </div>
+  <p class="looked" id="looked"></p>
+</section>
+
+<!-- MINUTES -->
+<section class="minutes" id="minutes">
+  <div class="sec-title"><span>04 //</span> MINUTES, READ ALOUD TO THE OBSERVATION JOURNALS</div>
+  <ol class="mins" id="mins">
+    <li><b>1.</b> Freezer B is humming again. Ilse says that's fine. Nobody else is sure.</li>
+    <li><b>2.</b> Twelve new specimens drawn on Tuesday. The classifier refused all twelve. Applause.</li>
+    <li><b>3.</b> Motion to let the classifier name one specimen, as a gesture. Motion failed, 9 to 1. The 1 was the classifier's maintainer, who has since apologised.</li>
+    <li><b>4.</b> Reminder: we draw organisms, we don't make them. Nothing in the cabinet is a protocol. Anyone asking for protocols is shown the door, politely.</li>
+    <li><b>5.</b> The ears on the journals twitched during item 3. Recorded without comment.</li>
+  </ol>
+  <form class="motion" id="motionForm">
+    <label>RAISE A MOTION FOR NEXT TUESDAY<input id="motion" maxlength="120" required placeholder="that the fridge be named" autocomplete="off"></label>
+    <button class="btn" type="submit">TABLE IT</button>
+  </form>
 </section>
 
 <footer class="foot">
   <p>SEQUENCE_UNKNOWN · a speculative community biolab and surrealist society · no real organisms were edited for this page</p>
-  <p><a href="../../index.html">back to the field guide</a></p>
+  <p><a href="../../index.html">back to the index</a></p>
 </footer>
 
 <div class="modal" id="modal" hidden>

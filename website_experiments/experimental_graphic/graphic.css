@@ -123,3 +123,20 @@ h2 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clam
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 html { overflow-x: clip; } body { overflow-x: clip; }
+
+/* swap box */
+.credits { font-size: 12px; margin: -10px 0 18px; }
+.box { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 26px 20px; padding: 26px; background: #c9a77a linear-gradient(180deg, rgba(0,0,0,.08), transparent 30%); box-shadow: inset 0 0 0 10px #b48f5f, inset 0 0 40px rgba(0,0,0,.25); }
+.bp { margin: 0; background: #fbf8f1; padding: 8px 8px 10px; transform: rotate(var(--r)); box-shadow: 0 8px 16px rgba(40,25,0,.25); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bp.mine { outline: 2px solid var(--coral, #ff5a5f); }
+.bp-img { border: 0; padding: 0; background: #fff; cursor: zoom-in; }
+.bp-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; display: block; }
+.bp figcaption { font-size: 10px; line-height: 1.45; }
+.bp .chip:disabled { opacity: .35; cursor: not-allowed; }
+.wall-h { margin: 34px 0 12px; }
+.wall-h span { font-size: 12px; font-weight: 400; }
+.mywall { display: flex; flex-wrap: wrap; gap: 14px; }
+.mywall figure { margin: 0; width: 150px; background: #fff; padding: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+.mywall img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.mywall figcaption { font-size: 10px; margin-top: 4px; }
+.ed-rack .leave { margin-top: 6px; width: 100%; }

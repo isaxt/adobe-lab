@@ -308,13 +308,15 @@ const RELICS = [
 const CLASS = { I: "Class I · made by a member's hands", II: "Class II · touched to a made thing", III: "Class III · rendered, no body touched it" };
 const venerated = store.get("ag_venerated", {});
 const grid = $("#relicGrid");
-RELICS.forEach(([file, name, type, cls]) => {
+const ORDER = { I: 0, II: 1, III: 2 };
+[...RELICS].sort((x, y) => ORDER[x[3]] - ORDER[y[3]]).forEach(([file, name, type, cls]) => {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "relic" + (venerated[file] ? " venerated" : "");
   b.dataset.type = type;
+  b.dataset.cls = cls;
   b.dataset.file = file;
-  b.innerHTML = `<img src="img/${file}.webp" alt="" loading="lazy"><span class="rname"></span><span class="rclass"></span>`;
+  b.innerHTML = `<img src="img/${file}.webp" alt=""><span class="rname"></span><span class="rclass"></span>`;
   b.querySelector(".rname").textContent = name;
   b.querySelector(".rclass").textContent = CLASS[cls];
   b.addEventListener("click", () => openRelic(file));
@@ -324,7 +326,15 @@ RELICS.forEach(([file, name, type, cls]) => {
 $$(".filters .nav-btn").forEach(btn => btn.addEventListener("click", () => {
   $$(".filters .nav-btn").forEach(x => x.classList.toggle("active", x === btn));
   const f = btn.dataset.filter;
-  $$(".relic", grid).forEach(r => r.hidden = f !== "all" && r.dataset.type !== f);
+  let shown = 0;
+  $$(".relic", grid).forEach(r => { r.hidden = f !== "all" && r.dataset.cls !== f; if (!r.hidden) shown++; });
+  const NOTES = {
+    all: "THE ORDER SORTS ITS RELICS BY HOW MANY HANDS STAND BETWEEN THEM AND A BODY. MOST OF OURS ARE CLASS III. WE SAY SO ON EVERY ONE.",
+    I: "NO CLASS I RELICS YET. BROTHER TUAN IS CARVING A TABLET FROM A FALLEN BRANCH. IT WILL BE THE FIRST. PRAY FOR HIS THUMBS.",
+    II: `${shown} RELICS TOUCHED TO SOMETHING MADE: A SCAN, A TRACING, A MEMBER'S OWN HANDS IN THE FRAME. THESE ARE CARRIED FIRST IN PROCESSION.`,
+    III: `${shown} RELICS RENDERED. NO BODY TOUCHED THEM. THE ORDER KEEPS THEM ANYWAY, FOR THE NAMES INSIDE THE MODEL THAT MADE THEM.`
+  };
+  $("#classNote").textContent = NOTES[f];
 }));
 
 const lightbox = $("#lightbox");

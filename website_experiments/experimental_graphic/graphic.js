@@ -274,29 +274,76 @@ $("#pdfBtn").addEventListener("click", async () => {
 })();
 
 /* =========================================================
-   LIBRARY
+   SWAP BOX: take one, leave one
 ========================================================= */
-const LIB = [
-  ["poster_1", "Sirocco poster I", 1], ["poster_3", "Infrastructure, test proof 05", 1], ["poster_2", "The Fruits-Siracco asset library", 1],
-  ["poster_4", "Sirocco poster IV", 0], ["asset_sheet", "Asset sheet, vol. I", 1], ["accordian", "Folding screen study", 0],
-  ["fan", "Fan, engraved", 0], ["abstract", "Abstract I", 0], ["abstract_2", "Abstract II", 0], ["abstract_3", "Abstract III", 0],
-  ["abstract_4", "Abstract IV", 0], ["blob_2", "Blob II", 0], ["duo_swirl", "Duo swirl", 0], ["spirl_2", "Spiral II", 0],
-  ["spirl_3", "Spiral III", 0], ["swirl", "Swirl", 0], ["swirl_color", "Swirl, colour", 0], ["swirl_color_2", "Swirl, colour II", 0], ["rainbow_grid", "Ink swatch strip", 0]
+const SEED_BOX = [
+  { id: "b1", img: "poster_1", by: "Noor", ed: "12/40", note: "drum B off by 1.8mm. the pink halo was an accident I kept." },
+  { id: "b2", img: "poster_3", by: "Tomasz", ed: "test proof 05", note: "the blue ran low. it's my favourite of the run." },
+  { id: "b3", img: "spirl_3", by: "Ama", ed: "3/9", note: "printed on the back of last year's calendar" },
+  { id: "b4", img: "duo_swirl", by: "Kei", ed: "1/1", note: "two passes through drum A by mistake" },
+  { id: "b5", img: "abstract_2", by: "Pilar", ed: "7/25", note: "the fluoro pink fades in sun. put it somewhere dark." },
+  { id: "b6", img: "swirl_color", by: "the Tuesday workshop", ed: "22/60", note: "everyone in the room pulled one sheet" },
+  { id: "b7", img: "blob_2", by: "Noor", ed: "2/40", note: "an early one, before I figured out the drum" },
+  { id: "b8", img: "fan", by: "Iris", ed: "5/5", note: "hand-folded after printing. sorry about the crease" }
 ];
-const lib = $("#libGrid");
-LIB.forEach(([f, t, wide]) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  if (wide) b.classList.add("wide");
-  b.innerHTML = `<img src="img/${f}.webp" alt="" loading="lazy">`;
-  b.querySelector("img").alt = t;
-  b.addEventListener("click", () => {
-    $("#lbImg").src = `img/${f}.webp`; $("#lbImg").alt = t;
-    $("#lbCap").textContent = t;
-    $("#lightbox").hidden = false; $("#lbClose").focus();
+const boxState = () => store.get("sir_box", { credits: 0, taken: [], left: [] });
+const saveBox = s => store.set("sir_box", s);
+function canvasData(fig) {
+  const c = fig.querySelector("canvas"), i = fig.querySelector("img");
+  try { return c ? c.toDataURL("image/jpeg", .75) : i?.src; } catch { return null; }
+}
+function decorateRack() {
+  rack.querySelectorAll("figure").forEach(f => {
+    if (f.querySelector(".leave") || f.classList.contains("pdf")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "leave chip"; b.textContent = "leave in the box";
+    b.addEventListener("click", () => {
+      const data = canvasData(f); if (!data) return;
+      const st = boxState();
+      st.left.unshift({ id: "u" + Date.now(), data, by: "you", ed: f.querySelector("figcaption").textContent.split(" · ")[0], note: "left on " + (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 15); return d.toISOString().slice(0, 10); })() });
+      st.left = st.left.slice(0, 6); st.credits++; saveBox(st);
+      f.remove();
+      $("#edCount").textContent = `${rack.querySelectorAll("figure").length} prints`;
+      renderBox();
+      $("#swap").scrollIntoView({ behavior: "smooth" });
+    });
+    f.appendChild(b);
   });
-  lib.appendChild(b);
-});
+}
+new MutationObserver(decorateRack).observe(rack, { childList: true });
+function renderBox() {
+  const st = boxState();
+  $("#credits").textContent = st.credits ? `you can take ${st.credits === 1 ? "one" : st.credits}.`
+    : st.left.length ? "you've taken what you earned. leave another print to take another." : "you haven't left anything yet, so you can look but not take.";
+  const box = $("#box"); box.replaceChildren();
+  const items = [...st.left.map(x => ({ ...x, mine: true })), ...SEED_BOX.filter(x => !st.taken.includes(x.id))];
+  items.forEach((it, n) => {
+    const f = document.createElement("figure"); f.className = "bp" + (it.mine ? " mine" : "");
+    f.style.setProperty("--r", `${((n * 37) % 7 - 3) * .7}deg`);
+    f.innerHTML = `<button type="button" class="bp-img"><img alt=""></button><figcaption><b></b> · <span class="ed"></span><br><span class="nt"></span></figcaption>`;
+    const img = f.querySelector("img"); img.src = it.data || `img/${it.img}.webp`; img.alt = `print by ${it.by}`;
+    f.querySelector("b").textContent = it.by; f.querySelector(".ed").textContent = it.ed; f.querySelector(".nt").textContent = it.note;
+    f.querySelector(".bp-img").addEventListener("click", () => { $("#lbImg").src = img.src; $("#lbImg").alt = img.alt; $("#lbCap").textContent = `${it.by} · ${it.ed} · ${it.note}`; $("#lightbox").hidden = false; $("#lbClose").focus(); });
+    if (!it.mine) {
+      const t = document.createElement("button"); t.type = "button"; t.className = "chip"; t.textContent = "take this one";
+      t.disabled = !st.credits;
+      t.addEventListener("click", () => { const s2 = boxState(); if (!s2.credits) return; s2.credits--; s2.taken.push(it.id); saveBox(s2); renderBox(); });
+      f.appendChild(t);
+    }
+    box.appendChild(f);
+  });
+  const wall = $("#myWall"); wall.replaceChildren();
+  const mine = SEED_BOX.filter(x => st.taken.includes(x.id));
+  $("#wallCount").textContent = mine.length ? `${mine.length} taken` : "";
+  if (!mine.length) wall.innerHTML = '<p class="ed-empty">nothing on your wall yet. prints you take from the box end up here, with who made them.</p>';
+  mine.forEach(it => {
+    const f = document.createElement("figure");
+    f.innerHTML = `<img alt=""><figcaption></figcaption>`;
+    f.querySelector("img").src = `img/${it.img}.webp`; f.querySelector("img").alt = `print by ${it.by}`;
+    f.querySelector("figcaption").textContent = `${it.by} · ${it.ed}`;
+    wall.appendChild(f);
+  });
+}
+decorateRack(); renderBox();
 const close = () => $("#lightbox").hidden = true;
 $("#lbClose").addEventListener("click", close);
 $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") close(); });

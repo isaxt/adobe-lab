@@ -53,13 +53,13 @@ const LIVE = [
     href: "website_experiments/brutalism_electronics/brutalism.html", members: 140, signal: "2041-03-30",
     rite: "patch it yourself", keep: "wiring you can see",
     practice: "human", frags: ["chaos patch bay", "teardown of a sealed speaker", "schema"],
-    note: "A collective that builds instruments with the guts out, against sealed generative appliances. Their synth makes no sound until you wire it. Their consumer mode comes with a lid you can't open.",
+    note: "A collective that builds instruments with the guts out, against sealed generative appliances. Their synth makes no sound until you wire it, and every sound worth keeping goes in a binder with a name next to it. Their consumer mode comes with a lid you can't open.",
     witness: ["repair thursday: fixed a 2039 speaker, 3 fake screws", "anon: patched the LFO into the filter and finally got it"] },
   { acc: 22, key: "museum", name: "LIMINAL", aka: "the gallery at the end of the engine",
     href: "website_experiments/indie_sculpture/indie.html", members: 2113, signal: "2041-11-02",
     rite: "stay for the credits", keep: "everyone's name, audience included",
     practice: "assisted", frags: ["subaquatic archive", "NO EXIT (tree)", "chromatic automaton"],
-    note: "A show of indie games rebuilt as sculpture, where every wall label is a credits roll. The generated wing hangs labels too. Its credits are empty.",
+    note: "A show of indie games rebuilt as sculpture, where every wall label is a credits roll. Every visitor gets one brass token to leave by a single work. The generated wing hangs labels too. Its credits are empty.",
     witness: ["visitor: the harbour credits ran four minutes", "guard, night shift: people stay for the empty ones"] },
   { acc: 26, key: "biolab", name: "Société d'Histoire Surnaturelle", aka: "SEQUENCE_UNKNOWN · community biolab and surrealist society",
     href: "website_experiments/crispr_surreal/crispr.html", members: 47, signal: "2041-02-14",
@@ -83,7 +83,7 @@ const LIVE = [
     href: "website_experiments/experimental_graphic/graphic.html", members: 64, signal: "2041-10-09",
     rite: "print one", keep: "the misregistration",
     practice: "human", frags: ["poster I", "spiral", "orbs"],
-    note: "A riso studio printing on a 2011 machine whose drums never land in the same place twice. Every print in the edition is one of one. The perfect PDF is on offer, and nobody wants it.",
+    note: "A riso studio printing on a 2011 machine whose drums never land in the same place twice. Every print in the edition is one of one. Members swap prints through a cardboard box by the door: leave one, take one. The box refuses PDFs.",
     witness: ["print 211: drum B off by 2.4mm, kept it", "visitor: broke the grid, regretted nothing"] }
 ];
 

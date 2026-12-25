@@ -21,11 +21,10 @@
   of the same patch comes with a lid you can't open.
 -->
 
-<a class="home-link" href="../../index.html">&larr; FIELD_GUIDE</a>
 
 <header class="hero">
   <div class="topbar">
-    <span>BRUTALISM_ELECTRONICS // NODE_04 // HACKERSPACE BASEMENT</span>
+    <span>NODE_04 // BASEMENT UNDER THE LAUNDROMAT // OPEN THU 18:00 TIL LATE</span>
     <span class="status"><i class="pulse"></i> SYS_ACTIVE · VCC 9.0V · GND ⏚</span>
   </div>
   <h1 class="hero-title"><span>BRUTAL</span><span class="red">ISM_EL</span><span>ECTRONICS</span></h1>
@@ -161,30 +160,61 @@
   </div>
 </section>
 
-<!-- WHY -->
-<section class="manifesto">
-  <h2 class="mani-head">THE RAW <em>CIRCUIT</em><br>IS THE INTERFACE</h2>
-  <div class="mani-grid">
-    <div class="p-card"><span class="p-num">01</span><h3>SCHEMA FIRST</h3><p>Every build starts on graph paper. Intent before tool. The schematic is published before the first joint is soldered.</p></div>
-    <div class="p-card"><span class="p-num">02</span><h3>SHORTEST PATH</h3><p>Parts go where the signal needs them, so the layout tells you how the circuit works. Routing follows function, never looks.</p></div>
-    <div class="p-card"><span class="p-num">03</span><h3>CHAOS_BAY</h3><p>Parts bins, solder fumes, scope probes. The mess is part of the object. A patch cable you can see is a decision you can question.</p></div>
-    <div class="p-card"><span class="p-num">04</span><h3>REPAIR THURSDAYS</h3><p>Bring anything with a screw. If it's sealed with glue we'll photograph it for the wall of shame and help you anyway.</p></div>
+<!-- THE PATCH BOOK -->
+<section class="book" id="book">
+  <div class="sec-head">
+    <h2>THE PATCH <span class="red">BOOK</span></h2>
+    <p>
+      NODE_04 ships with no presets. Every sound worth keeping goes in the binder by the rack, on a sheet with a name next to it.
+      Load one and the cables go in where its author put them. Then change it. The binder holds twelve sheets. When it's full,
+      something has to come out before yours goes in, and you have to say why.
+    </p>
+  </div>
+  <div class="book-wrap">
+    <ol class="sheets" id="sheets"></ol>
+    <form class="file-form" id="fileForm">
+      <p class="ff-title">FILE THE PATCH THAT'S IN THE RACK NOW</p>
+      <label>NAME OF THE PATCH<input id="pName" maxlength="28" required autocomplete="off" placeholder="BASEMENT RAIN"></label>
+      <label>WHO PATCHED IT<input id="pWho" maxlength="20" required autocomplete="off" placeholder="your handle"></label>
+      <label>WHAT YOU WERE GOING FOR<input id="pWhy" maxlength="90" required autocomplete="off" placeholder="the dryer next door at 2am"></label>
+      <label id="pullLbl" hidden>WHY THE SHEET YOU PULL COMES OUT<input id="pullWhy" maxlength="80" autocomplete="off"></label>
+      <div class="ff-out" id="ffOut" aria-live="polite"></div>
+      <button class="btn red" type="submit">FILE IT IN THE BINDER</button>
+    </form>
   </div>
 </section>
 
-<!-- ARCHIVE -->
-<section class="gallery">
-  <div class="gallery-hdr">
-    <h2 class="gallery-title">SYSTEM<br><span>ARCHIVE</span></h2>
-    <p class="gallery-meta">16 DOCUMENTS // REV.19<br>B&amp;W + RED<br>CLICK TO INSPECT</p>
+<!-- REPAIR THURSDAY -->
+<section class="bench" id="bench">
+  <div class="sec-head">
+    <h2>REPAIR <span class="red">THURSDAY</span></h2>
+    <p>
+      Downstairs from the laundromat, 18:00 until whenever. Bring anything with a screw. If it's glued shut we open it anyway,
+      photograph it for the wall and log what we found. The log is the most-read thing we publish.
+    </p>
   </div>
-  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="bench-grid">
+    <div class="wall" id="wall" aria-label="photos taped above the bench"></div>
+    <div class="log-col">
+      <table class="log">
+        <thead><tr><th>DATE</th><th>DEVICE</th><th>FOUND</th><th>BY</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <form class="signin" id="signin">
+        <p class="ff-title">SIGN IN FOR THIS THURSDAY · <span id="thu"></span></p>
+        <label>NAME<input id="sName" maxlength="20" required autocomplete="off"></label>
+        <label>WHAT ARE YOU BRINGING<input id="sWhat" maxlength="60" required autocomplete="off" placeholder="a speaker that only talks to its app"></label>
+        <button class="btn" type="submit">SIGN THE SHEET</button>
+      </form>
+      <ol class="sheet-in" id="signList"></ol>
+    </div>
+  </div>
 </section>
 
 <footer class="foot">
-  <div><span class="foot-brand">BRUTAL<span>ELECTRONICS</span></span><p>Handmade instruments, open schematics, no enclosures. Est. 2026 as a zine, a hackerspace by 2033.</p></div>
+  <div><span class="foot-brand">BRUTAL<span>ELECTRONICS</span></span><p>Handmade instruments, open schematics, no enclosures. Est. 2026 as a zine, a hackerspace by 2033. Binder and sign-in sheet are kept in this browser.</p></div>
   <div><span class="foot-col">BOM // NODE_04</span><p>1× TL074 · 2× LM13700 · 1× PT2399 · 14× jacks · 9V · a lot of solder</p></div>
-  <div><span class="foot-col">ELSEWHERE</span><p><a href="../../index.html">back to the field guide</a></p></div>
+  <div><span class="foot-col">ELSEWHERE</span><p><a href="../../index.html">back to the index</a></p></div>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>

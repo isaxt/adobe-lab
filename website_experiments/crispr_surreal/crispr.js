@@ -201,7 +201,7 @@ $("#accession").addEventListener("submit", e => {
   const no = 212 + list.length;
   list.unshift({
     parts: [...parts], genus: cap($("#genus").value), species: $("#species").value.trim().toLowerCase(),
-    note: $("#note").value.trim(), by: `you + ${member}`, date: new Date().toISOString().slice(0, 10), no
+    note: $("#note").value.trim(), by: `you + ${member}`, date: (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 15); return d.toISOString().slice(0, 10); })(), no
   });
   store.set("su_outside", list.slice(0, 24));
   renderOutside();
@@ -212,28 +212,68 @@ $("#accession").addEventListener("submit", e => {
 });
 
 /* =========================================================
-   ARCHIVE
+   THE CABINET: one drawer open at a time
 ========================================================= */
-const grid = $("#archiveGrid");
+const LABELS = ["ledgers w/ ears", "ledgers w/ mouths", "body, charted", "chromosome", "binoculars (occupied)", "leaf circuit", "weights, crystal", "iris lenses",
+  "false colour scans", "TVs of insides", "3 hands, 3 chips", "helix (wired)", "spine bus", "retina chip", "fig. 11-3", "ocean fever",
+  "small arrows", "chromatin terrain", "MRI repainted", "ear keys", "birches (watching)", "birches, other light", "mitochondrion", "cell, inside"];
+const looked = new Set(store.get("su_looked", []));
+let open = -1;
+const cab = $("#cabinet"), view = $("#drawerView");
 F.forEach(([file, title, desc], i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "a-item";
-  b.innerHTML = `<img src="img/${file}.webp" alt="" loading="lazy"><span></span>`;
-  b.querySelector("img").alt = title;
-  b.querySelector("span").textContent = `S_${String(i + 1).padStart(3, "0")} ${title}`;
-  b.addEventListener("click", () => {
-    $("#mImg").src = `img/${file}.webp`; $("#mImg").alt = title;
-    $("#mCode").textContent = `SPECIMEN S_${String(i + 1).padStart(3, "0")} · catalogued by hand · class: none`;
-    $("#mTitle").textContent = title;
-    $("#mDesc").textContent = desc;
-    $("#modal").hidden = false; $("#mClose").focus();
-  });
-  grid.appendChild(b);
+  const d = document.createElement("button");
+  d.type = "button"; d.className = "drawer"; d.setAttribute("role", "listitem");
+  d.innerHTML = `<span class="lbl"></span><span class="pull" aria-hidden="true"></span><span class="no"></span>`;
+  d.querySelector(".lbl").textContent = LABELS[i] || title;
+  d.querySelector(".no").textContent = `S_${String(i + 1).padStart(3, "0")}`;
+  d.setAttribute("aria-label", `drawer ${i + 1}, labelled ${LABELS[i]}`);
+  if (looked.has(i)) d.classList.add("seen");
+  d.addEventListener("click", () => openDrawer(i));
+  cab.appendChild(d);
 });
-const close = () => $("#modal").hidden = true;
-$("#mClose").addEventListener("click", close);
-$("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
-addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+function openDrawer(i) {
+  const drawers = $$(".drawer", cab);
+  if (open === i) { drawers[i].classList.remove("open"); open = -1; view.innerHTML = '<p class="dv-empty">all drawers shut. pick a label.</p>'; return; }
+  if (open >= 0) {
+    view.innerHTML = `<p class="dv-empty">drawer ${open + 1} is still open and Pim has the magnifier. close it first.</p>`;
+    drawers[open].animate?.([{ transform: "translateY(0)" }, { transform: "translateY(-3px)" }, { transform: "translateY(0)" }], 220);
+    setTimeout(() => { if (open >= 0) showDrawer(open); }, 1400);
+    return;
+  }
+  open = i; drawers[i].classList.add("open", "seen");
+  looked.add(i); store.set("su_looked", [...looked]);
+  showDrawer(i);
+}
+function showDrawer(i) {
+  const [file, title, desc] = F[i];
+  const by = MEMBERS[(i * 5 + 1) % MEMBERS.length];
+  view.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><p class="dv-code"></p><h3></h3><p class="dv-desc"></p><p class="dv-by"></p><button type="button" class="btn ghost">CLOSE THE DRAWER</button>`;
+  view.querySelector("img").src = `img/${file}.webp`; view.querySelector("img").alt = title;
+  view.querySelector("figcaption").textContent = `label, in ${by}'s hand: “${LABELS[i]}”`;
+  view.querySelector(".dv-code").textContent = `S_${String(i + 1).padStart(3, "0")} · class: none`;
+  view.querySelector("h3").textContent = title;
+  view.querySelector(".dv-desc").textContent = desc;
+  view.querySelector(".dv-by").textContent = `drawn by ${by} · used in ${7 + (i * 13) % 40} corpses so far`;
+  view.querySelector("button").addEventListener("click", () => openDrawer(i));
+  $("#looked").textContent = `you've opened ${looked.size} of ${F.length} drawers. nobody has opened all of them in one sitting. the magnifier gets warm.`;
+}
+$("#looked").textContent = looked.size ? `you've opened ${looked.size} of ${F.length} drawers.` : "";
+
+$("#motionForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = store.get("su_motions", []); m.push($("#motion").value.trim()); store.set("su_motions", m.slice(-5));
+  e.target.reset(); renderMotions();
+});
+function renderMotions() {
+  $$("#mins li.mine").forEach(x => x.remove());
+  store.get("su_motions", []).forEach((t, k) => {
+    const li = document.createElement("li"); li.className = "mine";
+    li.innerHTML = `<b>${6 + k}.</b> <span></span> <i>(tabled by a visitor, to be read aloud Tuesday)</i>`;
+    li.querySelector("span").textContent = `Motion: ${t}.`;
+    $("#mins").appendChild(li);
+  });
+}
+renderMotions();
 
 renderOutside();
 start();

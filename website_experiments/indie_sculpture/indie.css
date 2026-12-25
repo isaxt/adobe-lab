@@ -126,3 +126,15 @@ img { display: block; max-width: 100%; }
   .roll-track.running { animation-duration: 1ms; }
   .main-title { animation: none; }
 }
+
+/* labels are photocopies taped to the concrete; one brass token per visitor */
+.label { position: relative; transform: rotate(-.6deg); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.work:nth-child(even) .label, .plinth:nth-child(even) .label { transform: rotate(.7deg); }
+.label::before { content: ""; position: absolute; top: -10px; left: 50%; width: 74px; height: 20px; margin-left: -37px; background: rgba(235,225,190,.7); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.jar { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #bdb9ae; display: flex; flex-direction: column; gap: 6px; }
+.jar .tok { font-family: var(--mono); font-size: 10px; color: #6a6a7a; letter-spacing: .03em; }
+.jar .tok::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: radial-gradient(circle at 35% 35%, #f6dc8c, #b8862b 70%); box-shadow: 0 0 0 1px #8a6420; }
+.jar .tok-btn { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid #1b1b22; color: #1b1b22; padding: 6px 10px; cursor: pointer; }
+.jar .tok-btn:hover { background: #e9d48f; }
+.label.has-token { box-shadow: 0 0 0 2px #d8b24a, 0 10px 24px rgba(0,0,0,.45); }
+.label.has-token .tok-btn { background: #d8b24a; border-color: #8a6420; }

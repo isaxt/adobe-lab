@@ -43,7 +43,7 @@ const W = {
   sculpture: [
     { img: "panel_1", artist: "Hana Ito", life: "b. 2009", title: "Vertical Witness", year: 2040, medium: "Bronze crab, enamel flowers, LCD", credit: "Lent by the artist.", text: "The crab was the game's only NPC. It never moved. Players visited it anyway.", seed: 55, size: 6 },
     { img: "panel_2", artist: "Joon & Dele", life: "two-person studio", title: "Accumulated Evidence", year: 2039, medium: "Steel cage, salvaged signage, screens", credit: "Gift of the artists.", text: "Every sign is a UI element from their unfinished game, which they say they'll finish.", seed: 66, size: 9 },
-    { img: "panel_3", artist: "Ruth Mensah", life: "b. 2001", title: "Chromatic Automaton", year: 2037, medium: "Painted resin, pigment drip", credit: "Purchased with funds from the Annex members.", text: "The player character, frozen mid-melt. Modelled by hand, then printed and repainted 40 times.", seed: 77, size: 8 },
+    { img: "panel_3", artist: "Ruth Mensah", life: "b. 2001", title: "Chromatic Automaton", year: 2037, medium: "Painted resin, pigment drip", credit: "Bought with the door money from 2040.", text: "The player character, frozen mid-melt. Modelled by hand, then printed and repainted 40 times.", seed: 77, size: 8 },
     { img: "panel_4", artist: "Garden Variety Games", life: "est. 2031", title: "Soft Systems", year: 2041, medium: "Cast plants, gear wheels, checkered sphere", credit: "Lent by the studio.", text: "Grown from the procedural plants in their gardening game. The procedural part was 200 lines of code one of them wrote on a train.", seed: 88, size: 12 }
   ],
   hallB: [
@@ -58,9 +58,9 @@ const W = {
     { img: "room6", artist: "Tape Loop Collective", life: "Osaka and Glasgow", title: "Entanglement", year: 2036, medium: "Aluminium scaffold, hammocks, monitors, rope", credit: "Every knot tied by a visitor at the 2036 opening.", text: "Climbable on Thursdays. The credits include everyone who tied a knot.", seed: 45, size: 64 }
   ],
   wing: [
-    { img: "room5", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Corridor)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the museum. Generation time: 11 seconds.", text: "A yellow line on the floor, filing cabinets, papers. It recalls a famous game about following instructions. Nobody chose that. It averaged its way there.", gen: true },
-    { img: "room7", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Arcade)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the museum. Generation time: 11 seconds.", text: "The sign says GAMRRS PALACE. The engine got the letters almost right.", gen: true },
-    { img: "room10", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Arcade, variation)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the museum. Generation time: 11 seconds.", text: "Same prompt, second run. Hung side by side so you can see the sameness.", gen: true }
+    { img: "room5", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Corridor)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the sponsor. Generation time: 11 seconds.", text: "A yellow line on the floor, filing cabinets, papers. It recalls a famous game about following instructions. Nobody chose that. It averaged its way there.", gen: true },
+    { img: "room7", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Arcade)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the sponsor. Generation time: 11 seconds.", text: "The sign says GAMRRS PALACE. The engine got the letters almost right.", gen: true },
+    { img: "room10", artist: "(generated)", life: "engine build 41.2", title: "Untitled (Arcade, variation)", year: 2041, medium: "Generated environment, printed and installed", credit: "Commissioned by the sponsor. Generation time: 11 seconds.", text: "Same prompt, second run. Hung side by side so you can see the sameness.", gen: true }
   ]
 };
 
@@ -91,7 +91,8 @@ function labelHTML(w) {
     <div class="medium"></div>
     <div class="text"></div>
     <div class="credit"></div>
-    <button type="button" class="roll-btn">Read the credits</button>`;
+    <button type="button" class="roll-btn">Read the credits</button>
+    <div class="jar"><span class="tok"></span><button type="button" class="tok-btn"></button></div>`;
 }
 function fillLabel(el, w) {
   el.innerHTML = labelHTML(w);
@@ -102,6 +103,27 @@ function fillLabel(el, w) {
   el.querySelector(".text").textContent = w.text;
   el.querySelector(".credit").textContent = w.credit;
   el.querySelector(".roll-btn").addEventListener("click", () => rollWork(w));
+  el.querySelector(".tok-btn").addEventListener("click", () => {
+    token = token === w.title ? null : w.title;
+    try { localStorage.setItem("lim_token", JSON.stringify(token)); } catch {}
+    paintJars();
+  });
+  jars.push([el, w]);
+}
+/* one brass token per visitor */
+let token = null;
+try { token = JSON.parse(localStorage.getItem("lim_token")); } catch {}
+const jars = [];
+const baseTokens = w => w.gen ? 3 + (w.title.length % 4) : 40 + (w.seed * 7 + w.size * 3) % 160;
+function paintJars() {
+  jars.forEach(([el, w]) => {
+    const mine = token === w.title;
+    const n = baseTokens(w) + (mine ? 1 : 0);
+    el.querySelector(".tok").textContent = `${n} token${n === 1 ? "" : "s"} in the jar${w.gen ? " (mostly kids who liked the colours)" : ""}`;
+    const b = el.querySelector(".tok-btn");
+    b.textContent = mine ? "your token is here · take it back" : token ? "your token is elsewhere · move it here" : "drop your token here";
+    el.classList.toggle("has-token", mine);
+  });
 }
 $$("[data-works]").forEach(box => {
   W[box.dataset.works].forEach(w => {
@@ -110,7 +132,7 @@ $$("[data-works]").forEach(box => {
     wrap.className = isPlinth ? "plinth" : "work";
     const fig = document.createElement("figure");
     fig.className = "work-img";
-    fig.innerHTML = `<img src="img/${w.img}.webp" alt="" loading="lazy">`;
+    fig.innerHTML = `<img src="img/${w.img}.webp" alt="">`;
     fig.querySelector("img").alt = `${w.title} installation view`;
     const label = document.createElement("aside");
     label.className = "label";
@@ -132,12 +154,15 @@ function runRoll(nodes, seconds) {
   track.classList.add("running");
   $("#rollClose").focus();
 }
-function closeRoll() { roll.hidden = true; track.classList.remove("running"); }
+function closeRoll() { roll.hidden = true; track.classList.remove("running"); rolling = null; }
 $("#rollClose").addEventListener("click", closeRoll);
-track.addEventListener("animationend", () => setTimeout(closeRoll, 800));
+let rolling = null;
+const stayed = new Set();
+track.addEventListener("animationend", () => { if (rolling) stayed.add(rolling); rolling = null; setTimeout(closeRoll, 800); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !roll.hidden) closeRoll(); });
 
 function rollWork(w) {
+  setTimeout(() => rolling = w.title, 0);
   const nodes = [el("h3", null, w.title.toUpperCase()), el("p", "sub", `${w.artist} · ${w.year}`)];
   const groups = creditsFor(w);
   if (!groups) {
@@ -179,6 +204,7 @@ const workObs = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) setTimeout(() => e.target.classList.add("seen"), 1200);
 }), { threshold: 0.6 });
 $$(".work, .plinth").forEach(w => workObs.observe(w));
+paintJars();
 
 /* ---------- exit: the exhibition's own credits ---------- */
 $("#creditForm").addEventListener("submit", e => {
@@ -187,7 +213,7 @@ $("#creditForm").addEventListener("submit", e => {
   const role = $("#visRole").value.trim() || "visitor";
   const nodes = [el("h3", null, "LIMINAL"), el("p", "sub", "the gallery at the end of the engine · 2041")];
   const R = rng(4041);
-  [["Curators", 2], ["Exhibition design", 3], ["Fabrication", 6], ["Lighting", 2], ["Conservation", 2], ["Guards", 5], ["Cleaning", 3], ["Front desk", 3]].forEach(([g, n]) => {
+  [["Hung by", 4], ["Exhibition design", 3], ["Fabrication", 6], ["Lighting", 2], ["Conservation", 2], ["Guards", 5], ["Cleaning", 3], ["Front desk", 3]].forEach(([g, n]) => {
     nodes.push(el("div", "grp", g));
     crowd(R, n).forEach(p => { const l = el("div", "line"); l.append(el("span", null, sub(R, g)), el("span", null, p)); nodes.push(l); });
   });
@@ -201,6 +227,9 @@ $("#creditForm").addEventListener("submit", e => {
   Object.entries(seenTime).filter(([, ms]) => ms > 1000).forEach(([room, ms]) => {
     const l = el("div", "line you"); l.append(el("span", null, room.toLowerCase()), el("span", null, fmt(ms))); nodes.push(l);
   });
+  const tl = el("div", "line you"); tl.append(el("span", null, "token left with"), el("span", null, token || "kept it in a pocket")); nodes.push(tl);
+  if (stayed.size) [...stayed].forEach(t => { const l = el("div", "line you"); l.append(el("span", null, "stayed for the credits of"), el("span", null, t)); nodes.push(l); });
+  else { const l = el("div", "line you"); l.append(el("span", null, "stayed for the credits of"), el("span", null, "nothing yet. it's not too late")); nodes.push(l); }
   nodes.push(el("p", "fin", "An artwork is a joint product. Thank you for being part of this one."));
   runRoll(nodes, 45);
 });

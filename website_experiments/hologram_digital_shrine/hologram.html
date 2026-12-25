@@ -27,7 +27,6 @@
 <div class="vhs-noise" aria-hidden="true"></div>
 <canvas id="smoke" aria-hidden="true"></canvas>
 
-<a class="home-link" href="../../index.html">&laquo; return to the field guide</a>
 
 <header class="crt-header">
   <div class="blink-bar">⚠ YOU HAVE ENTERED THE SHRINE ⚠ SPEAK SOFTLY ⚠ THE NAMED ARE LISTENING ⚠</div>
@@ -159,13 +158,13 @@
 <section class="reliquary-section" id="reliquary">
   <h2 class="sect-title">☩ Reliquary ☩</h2>
   <p class="sect-sub">EVERY RELIC CARRIES ITS AUTHENTICA. READ IT BEFORE YOU VENERATE.</p>
-  <div class="filters" role="group" aria-label="filter relics">
-    <button class="nav-btn active" data-filter="all">[ ALL ]</button>
-    <button class="nav-btn" data-filter="ancestor">[ ANCESTOR ALTARS ]</button>
-    <button class="nav-btn" data-filter="reliquary">[ RELIQUARIES ]</button>
-    <button class="nav-btn" data-filter="sanctuary">[ SANCTUARIES ]</button>
-    <button class="nav-btn" data-filter="hologram">[ HOLOGRAMS ]</button>
+  <div class="filters" role="group" aria-label="filter relics by class">
+    <button class="nav-btn active" data-filter="all">[ ALL, SHORTEST CUSTODY FIRST ]</button>
+    <button class="nav-btn" data-filter="I">[ CLASS I · MADE BY HAND ]</button>
+    <button class="nav-btn" data-filter="II">[ CLASS II · TOUCHED ]</button>
+    <button class="nav-btn" data-filter="III">[ CLASS III · RENDERED ]</button>
   </div>
+  <p class="sect-sub" id="classNote">THE ORDER SORTS ITS RELICS BY HOW MANY HANDS STAND BETWEEN THEM AND A BODY. MOST OF OURS ARE CLASS III. WE SAY SO ON EVERY ONE.</p>
   <div class="relic-grid" id="relicGrid"></div>
 </section>
 
