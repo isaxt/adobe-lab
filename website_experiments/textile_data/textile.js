@@ -1,7 +1,6 @@
-/* Data Woven, 2041
-   A loom you weave by hand. Four answers become four rows of weft,
-   and the speed of your shuttle becomes the tension of each row.
-   One band per day, kept in this browser, like a temperature blanket. */
+/* Data Woven · guild newsletter
+   the circle blanket, one row a day, the inspection table, letters
+   everything the visitor adds is kept in this browser only */
 (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
@@ -10,402 +9,395 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const today = new Date().toISOString().slice(0, 10);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- dye baths ---------- */
-const MOODS = [
-  { name: "heavy", color: "#5b4a6b" },
-  { name: "restless", color: "#b5471b" },
-  { name: "steady", color: "#5c7a5e" },
-  { name: "soft", color: "#d4826a" },
-  { name: "bright", color: "#d4a853" }
-];
-let mood = 2;
-const sw = $("#q1");
-MOODS.forEach((m, i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "swatch" + (i === mood ? " on" : "");
-  b.style.background = `radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 45%), ${m.color}`;
-  b.setAttribute("aria-label", m.name);
-  b.innerHTML = `<span>${m.name}</span>`;
-  b.addEventListener("click", () => { mood = i; $$(".swatch").forEach((s, j) => s.classList.toggle("on", j === i)); updateThread(); });
-  sw.appendChild(b);
-});
-
-const q = i => +$("#q" + i).value;
-const outs = [
-  () => $("#q0out").textContent = `${q(0)} hours`,
-  null,
-  () => $("#q2out").textContent = `${q(2)} hour${q(2) === 1 ? "" : "s"}`,
-  () => $("#q3out").textContent = `${q(3)} ${q(3) === 1 ? "person" : "people"}`
-];
-[0, 2, 3].forEach(i => $("#q" + i).addEventListener("input", () => { outs[i](); updateThread(); }));
-
-// the row each answer becomes
-function rowSpec(step) {
-  if (step === 0) {
-    const L = 78 - (q(0) - 2) / 9 * 56;     // more sleep, deeper indigo
-    return { kind: "sleep", color: `hsl(222, 42%, ${L.toFixed(0)}%)`, thick: 18, knots: 0, label: `slept ${q(0)} h` };
-  }
-  if (step === 1) return { kind: "mood", color: MOODS[mood].color, thick: 18, knots: 0, label: `felt ${MOODS[mood].name}` };
-  if (step === 2) return { kind: "outside", color: "#cdb98e", thick: 10 + q(2) * 2.4, knots: 0, label: `${q(2)} h outside` };
-  return { kind: "people", color: "#efe5cf", thick: 18, knots: q(3), label: `talked to ${q(3)}` };
-}
-
-/* ---------- state ---------- */
-let bands = store.get("dw_bands", []);
-let current = bands.find(b => b.date === today);
-if (!current) { current = { date: today, rows: [] }; }
-let step = current.rows.length;
-
-function saveBands() {
-  const others = bands.filter(b => b.date !== today);
-  bands = current.rows.length ? [...others, current] : others;
-  store.set("dw_bands", bands);
-}
+// the guild lives in archive time, fifteen years ahead of the visitor
+const NOW = new Date(); NOW.setFullYear(NOW.getFullYear() + 15);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const TODAY = iso(NOW);
+$("#issueDate").textContent = TODAY;
+$("#issueNo").textContent = 212 + Math.floor((NOW - new Date(NOW.getFullYear(), 0, 1)) / 6048e5) % 40;
 
 /* =========================================================
-   LOOM DRAWING
+   CROSS-STITCH TITLE
 ========================================================= */
-const canvas = $("#loomCanvas");
-const ctx = canvas.getContext("2d");
-const WARPS = 36;
-const WARP_COLOR = "#d9cdb6";
-let W = 0, H = 0;
-
-function fit() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const r = canvas.getBoundingClientRect();
-  W = r.width; H = r.height;
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  draw();
-}
-
-function allRows() {
-  const rows = [];
-  [...bands.filter(b => b.date !== today), current].forEach(b => b.rows.forEach((r, i) => rows.push({ ...r, date: b.date, first: i === 0 })));
-  return rows;
-}
-
-function drawRow(r, y, idx, upTo = 1, dir = 1) {
-  const cw = W / WARPS;
-  const th = r.thick;
-  for (let i = 0; i < WARPS; i++) {
-    const frac = dir > 0 ? (i + 1) / WARPS : (WARPS - i) / WARPS;
-    if (frac > upTo + 1e-6) continue;
-    const j = r.jit ? r.jit[i] : 0;
-    const x = i * cw;
-    const yy = y - th + j;
-    const over = (i + idx) % 2 === 0;
-    // weft
-    const g = ctx.createLinearGradient(0, yy, 0, yy + th);
-    g.addColorStop(0, shade(r.color, 18));
-    g.addColorStop(.5, r.color);
-    g.addColorStop(1, shade(r.color, -22));
-    ctx.fillStyle = g;
-    roundRect(x - 1, yy, cw + 2, th, th / 2);
-    // warp crossing over the weft
-    if (!over) {
-      ctx.fillStyle = WARP_COLOR;
-      roundRect(x + cw * .3, yy - 1, cw * .4, th + 2, 2);
-      ctx.fillStyle = "rgba(0,0,0,.08)";
-      ctx.fillRect(x + cw * .3, yy - 1, 1, th + 2);
-    }
-  }
-  // khipu-style knots
-  if (r.knots && upTo >= 1) {
-    for (let k = 0; k < r.knots; k++) {
-      const i = Math.round((k + 1) * WARPS / (r.knots + 1));
-      const x = (i + .5) * (W / WARPS);
-      const yy = y - th / 2 + (r.jit ? r.jit[Math.min(i, WARPS - 1)] : 0);
-      ctx.fillStyle = "#3a2a1c";
-      ctx.beginPath(); ctx.arc(x, yy, th * .42, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,.25)";
-      ctx.beginPath(); ctx.arc(x - 1, yy - 1, th * .15, 0, Math.PI * 2); ctx.fill();
-    }
-  }
-}
-
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect ? ctx.roundRect(x, y, w, h, Math.min(r, h / 2, w / 2)) : ctx.rect(x, y, w, h);
-  ctx.fill();
-}
-const shadeCache = new Map();
-const parser = document.createElement("canvas").getContext("2d");
-function shade(c, amt) {
-  const key = c + amt;
-  if (shadeCache.has(key)) return shadeCache.get(key);
-  // works for hex and hsl strings: let the canvas normalise the colour
-  const t = parser;
-  t.fillStyle = c; const hex = t.fillStyle;
-  const n = parseInt(hex.slice(1), 16);
-  const f = v => Math.max(0, Math.min(255, v + amt));
-  const out = `rgb(${f(n >> 16)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`;
-  shadeCache.set(key, out);
-  return out;
-}
-
-let live = null;   // {spec, jit, upTo, dir}
-
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#e9e1d2";
-  ctx.fillRect(0, 0, W, H);
-  // warp threads
-  const cw = W / WARPS;
-  for (let i = 0; i < WARPS; i++) {
-    ctx.fillStyle = WARP_COLOR;
-    ctx.fillRect(i * cw + cw * .3, 0, cw * .4, H);
-    ctx.fillStyle = "rgba(0,0,0,.05)";
-    ctx.fillRect(i * cw + cw * .3, 0, 1, H);
-  }
-  // rows from the bottom up; if there are too many, show the most recent
-  const rows = allRows();
-  let total = rows.reduce((s, r) => s + r.thick + 1, 0) + (live ? live.spec.thick + 1 : 0);
-  let y = H - 6 + Math.max(0, total - (H - 40));
-  rows.forEach((r, idx) => {
-    if (r.first && idx > 0) {     // a thin dark line between days, and the date in the margin
-      ctx.fillStyle = "rgba(58,42,28,.35)";
-      ctx.fillRect(0, y - .5, W, 1);
-    }
-    drawRow(r, y, idx);
-    if (r.first) {
-      ctx.fillStyle = "rgba(26,22,18,.55)";
-      ctx.font = "16px Caveat, cursive";
-      ctx.textAlign = "right";
-      ctx.fillText(r.date.slice(5), W - 6, y - 2);
-    }
-    y -= r.thick + 1;
-  });
-  if (live) drawRow({ ...live.spec, jit: live.jit }, y, rows.length, live.upTo, live.dir);
-  // reed / fell line
-  ctx.fillStyle = "rgba(26,22,18,.12)";
-  ctx.fillRect(0, Math.max(4, y - (live ? live.spec.thick : 0) - 6), W, 2);
-}
-
-/* =========================================================
-   SHUTTLE
-   Drag from the start side to the far side to pass a row.
-   Local speed becomes local tension.
-========================================================= */
-const track = $("#track");
-const shuttle = $("#shuttle");
-const status = $("#loomStatus");
-let dragging = false, samples = [];
-
-function dirFor(n) { return n % 2 === 0 ? 1 : -1; }   // alternate like a real weaver
-
-function placeShuttle(frac) {
-  shuttle.style.left = (frac * 100) + "%";
-  shuttle.setAttribute("aria-valuenow", Math.round(frac * 100));
-}
-
-function resetShuttle() {
-  const d = dirFor(allRows().length);
-  placeShuttle(d > 0 ? 0 : 1);
-  updateThread();
-  highlightQuestion();
-}
-
-function updateThread() {
-  if (step < 4) shuttle.style.setProperty("--thread", rowSpec(step).color);
-}
-
-function highlightQuestion() {
-  $$("#questions li").forEach((li, i) => {
-    li.classList.toggle("current", i === step);
-    li.classList.toggle("done", i < step);
-  });
-  if (step >= 4) {
-    status.textContent = `today's band is woven. ${bands.length} day${bands.length === 1 ? "" : "s"} on your blanket. come back tomorrow for the next one.`;
-    shuttle.style.opacity = .35;
-  } else {
-    const d = dirFor(allRows().length);
-    status.textContent = `row ${step + 1} of 4: ${rowSpec(step).label}. drag the shuttle ${d > 0 ? "left to right" : "right to left"}.`;
-    shuttle.style.opacity = 1;
-  }
-  renderLegend();
-}
-
-function fracFromEvent(e) {
-  const r = track.getBoundingClientRect();
-  return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-}
-
-shuttle.addEventListener("pointerdown", e => {
-  if (step >= 4) return;
-  e.preventDefault();
-  shuttle.setPointerCapture(e.pointerId);
-  dragging = true;
-  shuttle.classList.add("dragging");
-  samples = [{ f: fracFromEvent(e), t: performance.now() }];
-  live = { spec: rowSpec(step), jit: new Array(WARPS).fill(0), upTo: 0, dir: dirFor(allRows().length) };
-});
-
-shuttle.addEventListener("pointermove", e => {
-  if (!dragging) return;
-  const f = fracFromEvent(e), t = performance.now();
-  const d = live.dir;
-  const progress = d > 0 ? f : 1 - f;
-  // the shuttle can't go backwards through the shed
-  if (progress < live.upTo) return;
-  const prev = samples[samples.length - 1];
-  const speed = Math.abs(f - prev.f) * W / Math.max(1, t - prev.t);   // px per ms
-  samples.push({ f, t });
-  // warps crossed since the last sample get tension from this speed
-  const from = Math.floor(live.upTo * WARPS), to = Math.floor(progress * WARPS);
-  for (let k = from; k < to && k < WARPS; k++) {
-    const i = d > 0 ? k : WARPS - 1 - k;
-    const amp = Math.min(5, Math.max(0, (speed - 0.25) * 3.2));
-    live.jit[i] = (Math.random() * 2 - 1) * amp;
-  }
-  live.upTo = progress;
-  placeShuttle(f);
-  draw();
-  if (progress >= 0.995) commitRow();
-});
-
-["pointerup", "pointercancel"].forEach(ev => shuttle.addEventListener(ev, () => {
-  if (!dragging) return;
-  dragging = false;
-  shuttle.classList.remove("dragging");
-  if (live && live.upTo < 0.995) status.textContent = "keep going, the shuttle has to reach the other side.";
-}));
-
-// keyboard: arrow keys pass the shuttle a warp at a time
-shuttle.addEventListener("keydown", e => {
-  if (step >= 4 || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-  e.preventDefault();
-  if (!live) live = { spec: rowSpec(step), jit: new Array(WARPS).fill(0), upTo: 0, dir: dirFor(allRows().length) };
-  const want = live.dir > 0 ? "ArrowRight" : "ArrowLeft";
-  if (e.key !== want) return;
-  const k = Math.floor(live.upTo * WARPS);
-  live.jit[live.dir > 0 ? k : WARPS - 1 - k] = (Math.random() * 2 - 1) * .6;
-  live.upTo = Math.min(1, (k + 1) / WARPS);
-  placeShuttle(live.dir > 0 ? live.upTo : 1 - live.upTo);
-  draw();
-  if (live.upTo >= 1) commitRow();
-});
-
-function commitRow() {
-  dragging = false;
-  shuttle.classList.remove("dragging");
-  const spread = Math.sqrt(live.jit.reduce((s, v) => s + v * v, 0) / WARPS);
-  current.rows.push({ ...live.spec, jit: live.jit.map(v => +v.toFixed(2)), tension: +spread.toFixed(2) });
-  live = null;
-  step = current.rows.length;
-  saveBands();
-  draw();
-  resetShuttle();
-}
-
-/* ---------- hand-drawn legend ---------- */
-function renderLegend() {
-  const el = $("#legend");
-  if (!current.rows.length) { el.replaceChildren(); return; }
-  const h = document.createElement("h4");
-  h.textContent = `key for ${today}`;
-  const ul = document.createElement("ul");
-  current.rows.forEach(r => {
-    const li = document.createElement("li");
-    const i = document.createElement("i");
-    i.style.background = r.color;
-    i.style.height = Math.max(4, r.thick * .8) + "px";
-    li.append(i, document.createTextNode(`${r.label} · tension ±${r.tension}`));
-    ul.appendChild(li);
-  });
-  el.replaceChildren(h, ul);
-}
-
-/* ---------- the dashboard version ---------- */
-$("#dashBtn").addEventListener("click", () => {
-  const box = $("#dash");
-  box.hidden = !box.hidden;
-  if (box.hidden) return;
-  const t0 = performance.now();
-  const c = $("#dashCanvas"), x = c.getContext("2d");
-  const vals = [
-    ["sleep", q(0) / 11], ["mood", (mood + 1) / 5], ["outside", q(2) / 8], ["people", q(3) / 12]
-  ];
-  x.clearRect(0, 0, c.width, c.height);
-  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
-  x.font = "12px 'DM Mono', monospace";
-  vals.forEach(([k, v], i) => {
-    const y = 26 + i * 46;
-    x.fillStyle = "#888"; x.fillText(k, 10, y + 16);
-    x.fillStyle = "#eee"; x.fillRect(90, y, 400, 22);
-    x.fillStyle = "#3b82f6"; x.fillRect(90, y, 400 * v, 22);
-  });
-  const ms = performance.now() - t0;
-  $("#dashNote").textContent = `rendered in ${ms.toFixed(2)} ms. same numbers. no tension, no knots, no tuesday in it.`;
-});
-
-$("#saveBtn").addEventListener("click", () => {
-  canvas.toBlob(b => {
-    if (!b) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(b);
-    a.download = `data-woven-${today}.png`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-});
-
-addEventListener("resize", fit);
-fit();
-resetShuttle();
-
-/* =========================================================
-   GUILD COLLECTION
-========================================================= */
-const PIECES = [
-  ["global_textile", "Global CO₂, 1850 to 2020", "Buttons and lace, one button per gigatonne.", "Ines A., Porto", "9 months", "wide"],
-  ["acoustic_linguistic", "Acoustic Tides", "A sensory tide map. Felt circles for every sound heard on a morning walk.", "Kofi B., Accra", "6 weeks"],
-  ["woodnotes", "Map of Woodnotes", "Birdsong in a forest, by species, stitched onto blackout cloth.", "Saara L., Joensuu", "1 year", "wide"],
-  ["three_posters", "Air, Resources, Mobility", "Three embroidered posters about a city's air quality, power use and buses.", "the Tuesday circle", "4 months", "wide"],
-  ["woodnotes_textiles", "Woodnotes, wall version", "The bird map again, woven this time, for the library where the walks start.", "Saara L. and students", "5 months", "wide"],
-  ["emotional_density", "Emotional Density", "Beads accumulate over a year of journal entries. The ochre line is time spent in the garden.", "Mara D., Leeds", "1 year", "tall"],
-  ["variable_a", "Variable A", "A network of everything one person worried about in a week, with the threads pulled tight.", "anonymous member", "7 days"],
-  ["community_well_being", "Community Well-being Survey", "Bars woven from a neighbourhood survey that people filled in on paper at the laundromat.", "the Tuesday circle", "3 months", "wide"],
-  ["sleep_pattern", "My Weekly Sleep", "A week of sleep quality in appliqué, with caffeine in red thread.", "June P., Busan", "2 weeks"],
-  ["textile_data", "Exoplanet Discoveries", "One bead per confirmed planet, in columns by detection method.", "Ravi K., Pune", "4 months", "tall"],
-  ["urban_noise", "Urban Noise by District", "Rings of embroidery thread, thicker where the street was louder.", "Lucía M., Oaxaca", "8 weeks"],
-  ["microbiome", "Soil Microbiome Diversity", "Seed beads for soil samples taken from two allotments.", "the allotment guild", "1 season"],
-  ["plant_growth", "Plant Growth and Stress", "A quilt that charts a tomato plant against the heat.", "Ama O., Kumasi", "1 summer", "tall"],
-  ["circular_memory", "Circular Memory", "A wheel of memory, phases and spaces, with keys sewn on where things were lost.", "Hana S., Kyoto", "2 years"],
-  ["microplastic", "Microplastic Accumulation", "Melted glass and beads mapping plastic found along one river bend.", "river cleanup crew", "3 months"]
-];
-const grid = $("#galleryGrid");
-PIECES.forEach(([file, title, desc, who, time, shape], i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "g-item";
-  if (shape === "wide") b.style.gridColumn = "span 2";
-  if (shape === "tall") b.style.gridRow = "span 2";
-  b.innerHTML = `<img src="img/${file}.webp" alt="" loading="lazy"><span class="lbl"></span><span class="pin">${i + 1}</span>`;
-  b.querySelector("img").alt = title;
-  b.querySelector(".lbl").textContent = title;
-  b.addEventListener("click", () => {
-    $("#lbImg").src = `img/${file}.webp`;
-    $("#lbImg").alt = title;
-    $("#lbTitle").textContent = title;
-    $("#lbDesc").textContent = desc;
-    const dl = $("#lbMeta"); dl.replaceChildren();
-    [["made by", who], ["on the loom", time], ["data source", "collected by hand"], ["generated", "no"]].forEach(([k, v]) => {
-      const dt = document.createElement("dt"); dt.textContent = k;
-      const dd = document.createElement("dd"); dd.textContent = v;
-      dl.append(dt, dd);
+const GLYPH = {
+  D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  W: ["10001", "10001", "10001", "10101", "10101", "10101", "01010"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+  " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]
+};
+(function title() {
+  const c = $("#title"), x = c.getContext("2d"), W = c.width, H = c.height;
+  const text = "DATA WOVEN", s = 18, cols = text.length * 6 - 1;
+  const ox = Math.round((W - cols * s) / 2), oy = Math.round((H - 7 * s) / 2);
+  const r = rng(7);
+  // aida cloth: a grid of holes
+  x.fillStyle = "#f4eedf"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(90,70,40,.18)";
+  for (let gx = 0; gx < W; gx += s / 2) for (let gy = 0; gy < H; gy += s / 2) x.fillRect(gx - .8, gy - .8, 1.6, 1.6);
+  // running stitch border in lichen green
+  x.strokeStyle = "#4f8f35"; x.lineWidth = 3; x.setLineDash([12, 9]); x.lineCap = "round";
+  x.strokeRect(10, 10, W - 20, H - 20); x.setLineDash([]);
+  const X = (cx, cy, col) => {
+    const j = () => (r() - .5) * 2.2, h = s / 2 - 2;
+    [[[-h, -h], [h, h]], [[h, -h], [-h, h]]].forEach(([a, b], k) => {
+      x.strokeStyle = col; x.lineWidth = 5.5;
+      x.beginPath(); x.moveTo(cx + a[0] + j(), cy + a[1] + j()); x.lineTo(cx + b[0] + j(), cy + b[1] + j()); x.stroke();
+      x.strokeStyle = "rgba(255,255,255,.28)"; x.lineWidth = 1.4;
+      x.beginPath(); x.moveTo(cx + a[0] * .8, cy + a[1] * .8 - 1); x.lineTo(cx + b[0] * .8, cy + b[1] * .8 - 1); x.stroke();
     });
-    $("#lightbox").hidden = false;
-    $("#lbClose").focus();
+  };
+  let n = 0;
+  [...text].forEach((ch, i) => GLYPH[ch].forEach((row, ry) => [...row].forEach((b, rx) => {
+    if (b !== "1") return;
+    n++;
+    // one stitch in the wrong thread. mistakes stay in.
+    X(ox + (i * 6 + rx) * s + s / 2, oy + ry * s + s / 2, n === 41 ? "#4f8f35" : "#5b2bc9");
+  })));
+})();
+
+/* =========================================================
+   YARNS
+========================================================= */
+const YARNS = [
+  { k: "madder", c: "#b3473a", m: "a hard day" },
+  { k: "weld", c: "#d9b13b", m: "a bright day" },
+  { k: "woad", c: "#3d5a9a", m: "a quiet day" },
+  { k: "walnut", c: "#6b4a32", m: "tired" },
+  { k: "lichen", c: "#7fa05b", m: "spent outside" },
+  { k: "logwood", c: "#5b2bc9", m: "strange, dreamy" },
+  { k: "undyed", c: "#e3dac6", m: "nothing happened" }
+];
+const yarn = k => YARNS.find(y => y.k === k) || YARNS[6];
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const ch = s => clamp(Math.round(((n >> s) & 255) * f), 0, 255); return `rgb(${ch(16)},${ch(8)},${ch(0)})`; };
+$("#legend").innerHTML = YARNS.map(y => `<span><i style="background:${y.c}"></i>${y.k} · ${y.m}</span>`).join("") + `<span>· open edge = nobody saw it knit</span>`;
+
+/* =========================================================
+   THE CIRCLE BLANKET
+========================================================= */
+const MEMBERS = ["Saara L.", "June", "Okafor", "the Tuesday Miriam", "Bex", "Teodor", "Hana", "Wren", "Agnieszka", "Pip", "Lou", "Marisol"];
+const LINES = ["rain all day", "the bus didn't come", "my mother called", "finished the survey quilt", "sat in the park until dark", "nothing to report", "fixed the radiator myself", "funeral", "first warm day", "overtime again", "the library was closed", "slept badly", "new job, first day", "garden needed everything", "long walk, no phone", "dropped a stitch on purpose to see", "argued, then made up", "snowed, stayed in", "the kid's birthday", "cancelled plans, glad"];
+const WEIGHTS = [2, 3, 3, 3, 2, 1, 2];
+const SEED_ROWS = (() => {
+  const r = rng(212), rows = [];
+  const tension = Object.fromEntries(MEMBERS.map((m, i) => [m, .25 + rng(i + 3)() * .5]));
+  for (let i = 0; i < 60; i++) {
+    const d = new Date(NOW); d.setDate(d.getDate() - Math.floor((60 - i) / 3) - 1);
+    const who = MEMBERS[Math.floor(r() * MEMBERS.length)];
+    let t = r() * WEIGHTS.reduce((a, b) => a + b), yi = 0; while ((t -= WEIGHTS[yi]) > 0) yi++;
+    const base = tension[who] + (yi === 0 ? .2 : 0);
+    const holds = Array.from({ length: 48 }, () => 350 + clamp(base + (r() - .5) * .3, 0, 1) * 900);
+    const wit = r() < .78 ? MEMBERS[Math.floor(r() * MEMBERS.length)] : "";
+    rows.push({ date: iso(d), who, yarn: YARNS[yi].k, line: LINES[Math.floor(r() * LINES.length)], holds, mins: Math.round(22 + r() * 50), witness: wit === who ? "" : wit, drops: Math.floor(r() * r() * 5) });
+  }
+  return rows;
+})();
+const mine = () => store.get("dw_rows", []);
+const allRows = () => [...SEED_ROWS, ...mine().map(x => ({ ...x, who: "you", you: true }))];
+
+const SW = 14, SH = 9, PAD_L = 22, PAD_R = 30;
+function drawStitches(x, row, y0, cw, sh) {
+  const col = yarn(row.yarn).c, dark = shade(col, .72), light = shade(col, 1.18);
+  const r = rng(row.date.length * 31 + row.holds.length + Math.round(row.holds[0]));
+  // a tight row pulls in at the edges; a loose one spreads. hands don't knit straight.
+  const ts = row.holds.map(h => clamp((h - 350) / 900, 0, 1));
+  const mean = ts.reduce((a, b) => a + b, 0) / (ts.length || 1);
+  const cwr = cw * (1.03 - mean * .2), shift = (48 * (cw - cwr)) / 2 + (r() - .5) * cw * .8;
+  let xpos = PAD_L + shift;
+  row.holds.forEach((h, i) => {
+    const tight = ts[i];
+    const step = cwr * (1.08 - tight * .16);
+    const w = step * 1.02, cx = xpos + step / 2, cy = y0 + sh / 2 + (r() - .5) * 1.8;
+    xpos += step;
+    [-1, 1].forEach(side => {
+      x.save(); x.translate(cx + side * w * .22, cy); x.rotate(side * -.5);
+      x.fillStyle = col; x.strokeStyle = dark; x.lineWidth = 1;
+      x.beginPath(); x.ellipse(0, 0, w * .2, sh * .62, 0, 0, Math.PI * 2); x.fill(); x.stroke();
+      x.strokeStyle = light; x.lineWidth = .8; x.beginPath(); x.moveTo(-w * .05, -sh * .4); x.lineTo(-w * .05, sh * .2); x.stroke();
+      x.restore();
+    });
   });
-  grid.appendChild(b);
+}
+function drawTail(x, row, y0, cw, sh) {
+  const col = yarn(row.yarn).c, end = PAD_L + 48 * cw;
+  x.strokeStyle = shade(col, .85); x.lineWidth = 2.2; x.lineCap = "round";
+  x.beginPath(); x.moveTo(end - 2, y0 + sh / 2);
+  x.bezierCurveTo(end + 10, y0 + sh / 2 - 6, end + 14, y0 + sh + 4, end + 24, y0 + sh / 2 + 2); x.stroke();
+}
+const bcv = $("#blanketCv");
+function drawBlanket() {
+  const rows = allRows();
+  bcv.width = PAD_L + 48 * SW + PAD_R; bcv.height = rows.length * SH + 16;
+  const x = bcv.getContext("2d");
+  x.fillStyle = "#fbf8f0"; x.fillRect(0, 0, bcv.width, bcv.height);
+  rows.forEach((row, i) => {
+    const y0 = 8 + i * SH;
+    drawStitches(x, row, y0, SW, SH);
+    if (!row.witness) drawTail(x, row, y0, SW, SH);
+    if (row.you) { x.fillStyle = "#5b2bc9"; x.beginPath(); x.arc(9, y0 + SH / 2, 3.5, 0, Math.PI * 2); x.fill(); }
+  });
+  $("#rowCount").textContent = rows.length;
+  const mins = rows.reduce((a, r) => a + (r.mins || 0), 0);
+  $("#hours").textContent = `${(2380 + Math.round(mins / 60)).toLocaleString("en-US")} h, guild total since 2031`;
+  $("#yourRows").textContent = mine().length;
+}
+const tip = $("#rowTip");
+bcv.addEventListener("pointermove", e => {
+  const rc = bcv.getBoundingClientRect(), sy = bcv.height / rc.height;
+  const i = Math.floor(((e.clientY - rc.top) * sy - 8) / SH), rows = allRows(), row = rows[i];
+  if (!row) { tip.hidden = true; return; }
+  const y = yarn(row.yarn);
+  tip.innerHTML = `<b>row ${i + 1}</b> · ${esc(row.date)} · <b>${esc(row.who)}</b><br><span class="sw" style="background:${y.c}"></span>${y.k}, ${esc(y.m)}<br>“${esc(row.line || "")}”<br>${row.mins} min · ${row.drops || 0} slipped · ${row.witness ? "witnessed by " + esc(row.witness) : "nobody saw it knit"}`;
+  tip.hidden = false;
+  const top = (e.clientY - rc.top) + 18;
+  tip.style.top = Math.min(top, rc.height - 110) + "px";
+  tip.style.left = clamp(e.clientX - rc.left + 14, 0, rc.width - 300) + "px";
 });
-const close = () => { $("#lightbox").hidden = true; };
-$("#lbClose").addEventListener("click", close);
-$("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") close(); });
-addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+bcv.addEventListener("pointerleave", () => tip.hidden = true);
+
+/* =========================================================
+   YOUR ROW
+========================================================= */
+let pick = null;
+const yb = $("#yarns");
+YARNS.forEach(y => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "yarn"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+  b.innerHTML = `<i style="background-color:${y.c}"></i><span><b>${y.k}</b>${y.m}</span>`;
+  b.addEventListener("click", () => { pick = y.k; $$(".yarn").forEach(x => x.setAttribute("aria-checked", x === b)); drawRow(); });
+  yb.appendChild(b);
+});
+const knit = { holds: [], drops: 0, start: 0, down: 0, raf: 0, timer: 0 };
+const steps = n => ["#rs1", "#rs2", "#rs3", "#rs4"].forEach((s, i) => $(s).hidden = i !== n - 1);
+const rowCv = $("#rowCv"), rx = rowCv.getContext("2d");
+function drawRow(rowOverride) {
+  rx.fillStyle = "#fffdf7"; rx.fillRect(0, 0, rowCv.width, rowCv.height);
+  const cw = (rowCv.width - PAD_L - PAD_R) / 48, sh = 40;
+  // the needle
+  rx.strokeStyle = "#a89c80"; rx.lineWidth = 5; rx.lineCap = "round";
+  rx.beginPath(); rx.moveTo(6, 14); rx.lineTo(rowCv.width - 6, 14); rx.stroke();
+  const row = rowOverride || { yarn: pick || "undyed", holds: knit.holds, date: TODAY };
+  if (row.holds.length) drawStitches(rx, row, 20, cw, sh);
+  // ghost loops still to knit
+  rx.strokeStyle = "rgba(42,35,80,.18)"; rx.lineWidth = 1;
+  for (let i = row.holds.length; i < 48; i++) { rx.beginPath(); rx.arc(PAD_L + i * cw + cw / 2, 14, cw * .28, 0, Math.PI); rx.stroke(); }
+}
+function tensionWord(holds) {
+  if (!holds.length) return "·";
+  const m = holds.reduce((a, b) => a + b, 0) / holds.length;
+  const sd = Math.sqrt(holds.reduce((a, b) => a + (b - m) ** 2, 0) / holds.length);
+  return `${m < 550 ? "loose" : m < 900 ? "even" : "tight"}, ${sd < 120 ? "steady" : sd < 300 ? "a little uneven" : "all over the place"} (avg ${Math.round(m)} ms a loop)`;
+}
+$("#castOn").addEventListener("click", () => {
+  if (!pick) { $("#yarns").animate?.([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240); return; }
+  knit.holds = []; knit.drops = 0; knit.start = 0;
+  steps(2); updateCount(); drawRow(); $("#pull").focus();
+});
+const pull = $("#pull"), ring = $("#pullRing"), NEED = 350;
+function updateCount() {
+  $("#stCount").textContent = knit.holds.length;
+  $("#dropCount").textContent = `${knit.drops} slipped`;
+  $("#tension").textContent = tensionWord(knit.holds);
+}
+function press() {
+  if (knit.down || $("#rs2").hidden) return;
+  knit.down = performance.now();
+  if (!knit.start) { knit.start = Date.now(); knit.timer = setInterval(() => { const s = Math.floor((Date.now() - knit.start) / 1000); $("#rowTime").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500); }
+  const tick = () => {
+    if (!knit.down) return;
+    const p = clamp((performance.now() - knit.down) / NEED, 0, 1);
+    ring.style.strokeDashoffset = 276.5 * (1 - p);
+    pull.classList.toggle("ready", p >= 1);
+    knit.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function release() {
+  if (!knit.down) return;
+  const held = performance.now() - knit.down;
+  knit.down = 0; cancelAnimationFrame(knit.raf);
+  ring.style.strokeDashoffset = 276.5; pull.classList.remove("ready");
+  if (held >= NEED) knit.holds.push(Math.min(held, 2000));
+  else knit.drops++;
+  updateCount(); drawRow();
+  if (knit.holds.length >= 48) { clearInterval(knit.timer); steps(3); $("#witness").focus(); }
+}
+pull.addEventListener("pointerdown", e => { e.preventDefault(); pull.setPointerCapture(e.pointerId); press(); });
+pull.addEventListener("pointerup", release);
+pull.addEventListener("pointercancel", release);
+pull.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } });
+pull.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } });
+$("#castOff").addEventListener("click", () => {
+  const rows = mine().filter(r => r.date !== TODAY);
+  rows.push({ date: TODAY, yarn: pick, line: $("#dayLine").value.trim() || "no words today", holds: knit.holds.map(Math.round), drops: knit.drops,
+    mins: Math.max(1, Math.round((Date.now() - knit.start) / 60000)), witness: $("#witness").value.trim() });
+  store.set("dw_rows", rows);
+  drawBlanket(); showDone();
+  setTimeout(() => $("#blanket").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), 400);
+});
+function showDone() {
+  const r = mine().find(x => x.date === TODAY);
+  if (!r) return false;
+  steps(4);
+  $("#doneLine").textContent = `${yarn(r.yarn).k}, “${r.line}”, ${r.holds.length} stitches, ${r.drops} slipped, ${r.witness ? "witnessed by " + r.witness : "nobody saw it"}. It's the last row on the blanket, marked with a dot.`;
+  $("#tension").textContent = tensionWord(r.holds);
+  drawRow({ ...r });
+  return true;
+}
+$("#frog").addEventListener("click", () => {
+  store.set("dw_rows", mine().filter(r => r.date !== TODAY));
+  knit.holds = []; knit.drops = 0; pick = null; $$(".yarn").forEach(x => x.setAttribute("aria-checked", "false"));
+  $("#rowTime").textContent = "0:00"; drawBlanket(); drawRow(); steps(1);
+});
+
+/* =========================================================
+   THE INSPECTION TABLE
+   tells: x, y as fractions of the image, r as a fraction of its width
+========================================================= */
+const SUBS = [
+  { key: "sleep", img: "img/sleep_pattern.webp", title: "My weekly sleep pattern", from: "Ines K., by post", claim: "quilted and appliquéd, 41 hours, a week of my own sleep",
+    tells: [
+      { x: .13, y: .57, r: .07, t: "The axis label says QUALITY twice. You stitch a word letter by letter. You'd notice." },
+      { x: .40, y: .46, r: .12, t: "The threads cross the bars but never land on a value. Nothing anchors them." },
+      { x: .83, y: .62, r: .10, t: "Two series of beads, but the legend's thread colours don't match the beads." }
+    ],
+    circle: "6 generated · 3 printed · 4 can't tell",
+    verdict: "in", reg: "Entered, tagged AI-assisted. Ines came to circle with the sketchbook. The layout was traced from a generated mockup and she said so before anyone asked. Then she stitched a row of the next week in front of us. June witnessed it." },
+  { key: "plant", img: "img/plant_growth.webp", title: "Plant growth & stress chart", from: "a member's cousin, by email", claim: "pieced denim and linen, hand quilted, 60 hours",
+    tells: [
+      { x: .09, y: .53, r: .08, t: "PERFORMANCE INEX. The D is missing on a label someone supposedly embroidered." },
+      { x: .52, y: .64, r: .12, t: "The wavy couching passes over every bar with no tacking stitch where it crosses a seam." },
+      { x: .53, y: .81, r: .07, t: "The axis says stress and gives no scale, no units, nothing to read off." },
+      { x: .45, y: .87, r: .09, t: "A performance scale of beads with no values. Decoration shaped like data." }
+    ],
+    circle: "11 generated · 1 printed · 2 can't tell",
+    verdict: "out", reg: "Not entered. The cousin was invited to circle twice and didn't come. No witness, no entry. We'd still like to meet them." },
+  { key: "micro", img: "img/microplastic.webp", title: "Microplastic accumulation", from: "river-walk group, dropped off", claim: "beads and melted plastic on organza, made from our own river samples",
+    tells: [
+      { x: .26, y: .77, r: .08, t: "Heuvy glass beads. And the key lists Cower and Deests, which aren't anything." },
+      { x: .84, y: .77, r: .09, t: "Plastic source is listed twice with two different thread colours." },
+      { x: .22, y: .72, r: .09, t: "The title repeats inside the legend, as if the layout forgot it already had one." },
+      { x: .27, y: .30, r: .13, t: "No sample log, no dates, no sites. A sampling project would have those." }
+    ],
+    circle: "8 generated · 4 printed · 1 can't tell",
+    verdict: "out", reg: "Not entered. The river-walk group exists and their samples are real. This piece isn't made from them. They're bringing the jars to circle next month and starting over." },
+  { key: "global", img: "img/global_textile.webp", title: "Global CO₂ emissions", from: "unsigned, by post", claim: "scrap fabric, cord and ceramic beads, 1850 to 2020",
+    tells: [
+      { x: .12, y: .12, r: .08, t: "THE FIRST AID, stitched around a ring, means nothing here." },
+      { x: .86, y: .76, r: .11, t: "The key-code lists elurope, naim and eurcority." },
+      { x: .21, y: .40, r: .08, t: "The printed chart underneath has an axis label in letters that don't form words." },
+      { x: .60, y: .34, r: .13, t: "Nine key codes and no bead carries any of them. Bead size follows nothing." }
+    ],
+    circle: "12 generated · 0 printed · 1 can't tell",
+    verdict: "out", reg: "Not entered. Unsigned, so there's nobody to ask. It's pinned to the corkboard by the door as a teaching piece. People keep finding new things on it." }
+];
+const votes = store.get("dw_votes", {});
+let cur = SUBS[0];
+const subsEl = $("#subs");
+function renderSubs() {
+  subsEl.replaceChildren();
+  SUBS.forEach(s => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; if (s === cur) b.setAttribute("aria-current", "true");
+    const v = votes[s.key];
+    b.innerHTML = `<img alt="" src="${s.img}"><span>${esc(s.title)}<span class="st ${v?.vote ? s.verdict : ""}">${v?.vote ? (s.verdict === "in" ? "entered" : "not entered") : "awaiting your look"}</span></span>`;
+    b.addEventListener("click", () => { cur = s; renderSubs(); renderBench(); });
+    li.appendChild(b); subsEl.appendChild(li);
+  });
+}
+const piece = $("#piece"), pimg = $("#pieceImg"), pins = $("#pins"), loupe = $("#loupe");
+const ZOOM = 2.6;
+function renderBench() {
+  const v = votes[cur.key] || { pins: [], vote: null };
+  pimg.src = cur.img; pimg.alt = `${cur.title}, submitted to the register`;
+  loupe.style.backgroundImage = `url(${cur.img})`;
+  $("#claim").innerHTML = `<b>${esc(cur.title)}</b>from: ${esc(cur.from)}<br>claimed: ${esc(cur.claim)}`;
+  pins.replaceChildren();
+  piece.classList.toggle("revealed", !!v.vote);
+  const asp = () => pimg.naturalHeight / pimg.naturalWidth || 1;
+  v.pins.forEach((p, i) => {
+    const d = document.createElement("span"); d.className = "pin"; d.textContent = i + 1;
+    d.style.left = p.x * 100 + "%"; d.style.top = p.y * 100 + "%";
+    if (v.vote && cur.tells.some(t => Math.hypot(p.x - t.x, (p.y - t.y) * asp()) < t.r * 1.25)) d.classList.add("hit");
+    pins.appendChild(d);
+  });
+  $$("#vote button").forEach(b => { b.disabled = !!v.vote; b.setAttribute("aria-pressed", b.dataset.v === v.vote); });
+  const f = $("#finding");
+  if (!v.vote) { f.innerHTML = `<p class="small">${v.pins.length ? `${v.pins.length} pinned. ` : ""}click the piece to pin what looks off (up to five), click a pin to take it out.</p>`; return; }
+  cur.tells.forEach((t, i) => {
+    const c = document.createElement("span"); c.className = "tell";
+    c.style.left = t.x * 100 + "%"; c.style.top = t.y * 100 + "%";
+    c.style.width = t.r * 200 + "%"; c.style.aspectRatio = "1";
+    c.innerHTML = `<span>${String.fromCharCode(97 + i)}</span>`;
+    pins.appendChild(c);
+  });
+  const hits = cur.tells.filter(t => v.pins.some(p => Math.hypot(p.x - t.x, (p.y - t.y) * asp()) < t.r * 1.25)).length;
+  const VL = { hand: "stitched by hand", print: "printed on cloth", gen: "generated", unsure: "can't tell" };
+  f.innerHTML = `<p class="score">you voted <b>${VL[v.vote]}</b> · you pinned ${hits} of the ${cur.tells.length} things the committee circled · circle vote: ${esc(cur.circle)}</p>
+    <ol type="a">${cur.tells.map(t => `<li>${esc(t.t)}</li>`).join("")}</ol>
+    <div class="reg ${cur.verdict}"><b>${cur.verdict === "in" ? "register: entered" : "register: not entered"}</b>${esc(cur.reg)}</div>`;
+}
+piece.addEventListener("pointermove", e => {
+  const r = piece.getBoundingClientRect(), ir = pimg.getBoundingClientRect();
+  const fx = (e.clientX - ir.left) / ir.width, fy = (e.clientY - ir.top) / ir.height;
+  const L = loupe.offsetWidth;
+  loupe.style.left = (e.clientX - r.left - L / 2) + "px"; loupe.style.top = (e.clientY - r.top - L / 2) + "px";
+  loupe.style.backgroundSize = `${ir.width * ZOOM}px ${ir.height * ZOOM}px`;
+  loupe.style.backgroundPosition = `${-(fx * ir.width * ZOOM - L / 2)}px ${-(fy * ir.height * ZOOM - L / 2)}px`;
+});
+piece.addEventListener("click", e => {
+  const v = votes[cur.key] || (votes[cur.key] = { pins: [], vote: null });
+  if (v.vote) return;
+  const ir = pimg.getBoundingClientRect();
+  const pin = e.target.closest(".pin");
+  if (pin) { v.pins.splice(+pin.textContent - 1, 1); }
+  else {
+    if (v.pins.length >= 5) { $("#finding").innerHTML = `<p class="small">five pins is the limit. take one out first.</p>`; return; }
+    v.pins.push({ x: clamp((e.clientX - ir.left) / ir.width, 0, 1), y: clamp((e.clientY - ir.top) / ir.height, 0, 1) });
+  }
+  store.set("dw_votes", votes); renderBench();
+});
+$$("#vote button").forEach(b => b.addEventListener("click", () => {
+  const v = votes[cur.key] || (votes[cur.key] = { pins: [], vote: null });
+  v.vote = b.dataset.v; store.set("dw_votes", votes); renderSubs(); renderBench();
+}));
+pimg.addEventListener("load", () => { if (votes[cur.key]?.vote) renderBench(); });
+
+/* =========================================================
+   LETTERS
+========================================================= */
+const LETTERS = [
+  ["To whoever left the half-finished temperature blanket in the lost and found: it's March 2038 to August 2039 and then it stops. We've kept it on the shelf. If you want to finish it, the yarn is in the bag with it. If you can't, that's all right too.", "the Tuesday circle"],
+  ["I tried one of the apps that knits a chart for you on a machine and mails it. It arrived in four days and it was perfect. I put it in a drawer. I don't know why I'm telling you, except that I came back.", "Bex"],
+  ["Bird blanket, day 212. A row for every morning I heard the wren. There are gaps where I was away. I'm leaving the gaps in.", "Saara L."],
+  ["Reminder that circle is not a class. Nobody has to be good at this. Bring tea.", "June, for the committee"]
+];
+function renderLetters() {
+  const box = $("#lettersBox"); box.replaceChildren();
+  [...store.get("dw_letters", []).map(l => [...l, true]), ...LETTERS].forEach(([t, s, m]) => {
+    const d = document.createElement("div"); d.className = "letter" + (m ? " mine" : "");
+    d.innerHTML = `<p></p><p class="sig"></p>`;
+    d.querySelector("p").textContent = t; d.querySelector(".sig").textContent = s;
+    box.appendChild(d);
+  });
+}
+$("#letterForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const l = store.get("dw_letters", []);
+  l.unshift([$("#letterText").value.trim(), $("#letterSig").value.trim()]);
+  store.set("dw_letters", l.slice(0, 10)); e.target.reset(); renderLetters();
+});
+
+/* ---------- start ---------- */
+drawBlanket(); drawRow(); renderSubs(); renderBench(); renderLetters();
+if (!showDone()) steps(1);
 })();

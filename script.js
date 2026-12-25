@@ -47,7 +47,7 @@ const LIVE = [
     href: "website_experiments/textile_data/textile.html", members: 56, signal: "2041-02-27",
     rite: "one row a day, by hand", keep: "the tension of the hand",
     practice: "human", frags: ["map of woodnotes", "emotional density", "my weekly sleep"],
-    note: "Knitters and weavers who only keep records somebody made. Dashboards take a millisecond. A temperature blanket takes a year, and the year is the point.",
+    note: "Knitters and weavers who keep records by hand and knit one shared blanket, a row per member per day. Strangers mail in perfect charts asking to be registered. The guild looks at each one under a loupe, then ignores the looks and asks who was in the room.",
     witness: ["Saara L.: day 212 of the bird blanket", "the Tuesday circle: survey quilt is finished"] },
   { acc: 19, key: "brutal", name: "NODE_04", aka: "BRUTALISM_ELECTRONICS · a hackerspace basement",
     href: "website_experiments/brutalism_electronics/brutalism.html", members: 140, signal: "2041-03-30",

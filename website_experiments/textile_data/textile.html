@@ -7,172 +7,149 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&family=DM+Mono:wght@300;400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="textile.css">
 </head>
 <body>
-
 <!--
-  Data Woven, 2041.
-  Dashboards are generated on demand now, perfectly, about anything.
-  This guild works the other way: one row a day, by hand, the way
-  knitters make temperature blankets and the way Andean khipu kept
-  records in knotted cord. The loom on this page asks for your day
-  and for the movement of your hand. It keeps both.
+  Data Woven: a guild of people who keep records by hand. Temperature
+  blankets, survey quilts, sleep logs in cross-stitch. Recovered from the
+  guild's newsletter mirror. The guild's position: a chart that took a
+  year to knit is a different object from the same chart rendered in a
+  millisecond, and the only reliable proof of the year is someone who
+  was in the room.
 -->
 
-<nav class="topnav">
-  <a class="nav-logo" href="#top">Data Woven</a>
-  <ul class="nav-links">
-    <li><a href="#loom">The loom</a></li>
-    <li><a href="#gallery">Collection</a></li>
-    <li><a href="#method">Method</a></li>
-    <li><a href="../../index.html">&larr; Field guide</a></li>
-  </ul>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-text">
-    <h1 class="hero-title">Where <em class="sketch-underline">threads</em> become data</h1>
-    <p class="hero-subtitle">
-      Data Woven is a guild of weavers, knitters and quilters in 2041. A dashboard about anything takes a second
-      to generate now, so the guild only keeps records that somebody made by hand: one row for each day,
-      dyed and beaten into the cloth.
-    </p>
-    <p class="hero-subtitle">
-      We work in the tradition of Giorgia Lupi's data humanism, the temperature blankets knitters have made
-      for decades, and the khipu of the Andes, where knotted cords held a whole empire's records.
-    </p>
-    <a class="hero-cta" href="#loom">Weave today's row &darr;</a>
-  </div>
-  <figure class="hero-figure">
-    <img src="img/textile_data.webp" alt="A long textile hanging titled Textile Data Timeline, with beaded threads in columns">
-    <figcaption class="hand">exoplanet discoveries, 1 bead = 1 planet. 4 months on the loom.</figcaption>
-  </figure>
+<header class="mast">
+  <p class="issue">newsletter no. <span id="issueNo">212</span> · <span id="issueDate"></span> · posted to members and the mirror</p>
+  <canvas id="title" width="1200" height="190" role="img" aria-label="Data Woven, in cross-stitch"></canvas>
+  <p class="sub">a guild of data weavers. we meet Tuesdays, in the back of the library, and on this page the rest of the week.</p>
+  <nav class="tabs" aria-label="newsletter">
+    <a href="#blanket">the circle blanket</a>
+    <a href="#row">your row</a>
+    <a href="#table">the inspection table</a>
+    <a href="#charter">charter</a>
+    <a href="#letters">letters</a>
+  </nav>
 </header>
 
-<!-- LOOM -->
-<section class="loom-section" id="loom">
-  <div class="loom-intro">
-    <h2>Your blanket</h2>
-    <p>
-      Answer four questions about today. Each answer dyes one row of weft. Then pass the shuttle across the warp
-      by dragging it from one side to the other. Go slowly and the row lies flat. Rush and it puckers. The cloth
-      records both your day and how you moved. Come back tomorrow and weave the next band.
-    </p>
-  </div>
+<main>
 
-  <div class="loom-grid">
-    <div class="loom-frame">
-      <div class="loom-beam top" aria-hidden="true"></div>
-      <canvas id="loomCanvas" aria-label="Your woven blanket. Each band is one day, each row one answer."></canvas>
-      <div class="shuttle-track" id="track">
-        <div class="shuttle" id="shuttle" role="slider" aria-label="Shuttle. Drag across to weave a row." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-          <span aria-hidden="true"></span>
+<section id="blanket" class="sheet">
+  <div class="sheet-h">
+    <h2>The circle blanket</h2>
+    <p class="tag">shared work · one row per member per day · <span id="rowCount"></span> rows so far</p>
+  </div>
+  <p class="lede">Each row is one member, one day. The colour is the yarn they picked for how the day went. The tension is their hands: the loose rows are people who knit fast, the tight ones were knit after bad news. Nobody plans the pattern. It turns out to be a record of the circle anyway.</p>
+  <div class="blanket-wrap">
+    <canvas id="blanketCv" aria-label="the circle blanket, hover a row to read it"></canvas>
+    <div class="row-tip" id="rowTip" hidden></div>
+  </div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section id="row" class="sheet">
+  <div class="sheet-h">
+    <h2>Your row</h2>
+    <p class="tag">the daily rite · one row a day · it can't be pasted in</p>
+  </div>
+  <div class="row-grid">
+    <div class="row-steps" id="rowSteps">
+      <div class="rs" id="rs1">
+        <p class="rs-n">1 · pick the yarn for today</p>
+        <div class="yarns" id="yarns" role="radiogroup" aria-label="yarn"></div>
+        <label class="line-l">one line about the day<input id="dayLine" maxlength="80" placeholder="rain all morning, soup at night" autocomplete="off"></label>
+        <button type="button" class="btn" id="castOn">cast on</button>
+      </div>
+      <div class="rs" id="rs2" hidden>
+        <p class="rs-n">2 · knit forty-eight stitches</p>
+        <p class="small">Press and hold to pull each loop through. Let go when the ring closes. Let go early and the stitch slips off the needle. Spacebar works too.</p>
+        <div class="needle">
+          <button type="button" class="pull" id="pull" aria-describedby="pullHelp"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="track"/><circle cx="50" cy="50" r="44" class="fill" id="pullRing"/></svg><span>hold</span></button>
+          <div class="count"><b id="stCount">0</b> / 48<br><span id="dropCount">0 slipped</span><br><span id="rowTime">0:00</span></div>
         </div>
+        <p class="sr-only" id="pullHelp">hold, then release when the ring is complete</p>
       </div>
-      <div class="loom-beam bottom" aria-hidden="true"></div>
-      <p class="loom-status" id="loomStatus">answer the first question, then drag the shuttle across</p>
+      <div class="rs" id="rs3" hidden>
+        <p class="rs-n">3 · who was in the room?</p>
+        <p class="small">The guild only counts a row as witnessed if somebody saw you knit it. Leave it empty if you were alone. Your row still goes on the blanket, with an open edge.</p>
+        <label class="line-l">witness<input id="witness" maxlength="40" placeholder="my sister, the cat doesn't count" autocomplete="off"></label>
+        <button type="button" class="btn" id="castOff">cast off and add it</button>
+      </div>
+      <div class="rs" id="rs4" hidden>
+        <p class="rs-n">today's row is on the blanket</p>
+        <p id="doneLine"></p>
+        <p class="small">Come back tomorrow for the next one. If you hate it you can frog it, which is what knitters call ripping a row back out (rip it, rip it).</p>
+        <button type="button" class="btn ghost" id="frog">frog today's row</button>
+      </div>
     </div>
-
-    <div class="loom-side">
-      <ol class="questions" id="questions">
-        <li data-q="0">
-          <h3>How did you sleep?</h3>
-          <p class="hand">indigo, dyed darker for each hour</p>
-          <input type="range" min="2" max="11" value="7" step="0.5" id="q0" aria-label="hours of sleep">
-          <output for="q0" id="q0out">7 hours</output>
-        </li>
-        <li data-q="1">
-          <h3>What was the weather inside you?</h3>
-          <p class="hand">pick a dye bath</p>
-          <div class="swatches" id="q1"></div>
-        </li>
-        <li data-q="2">
-          <h3>How long were you outside?</h3>
-          <p class="hand">thicker yarn for more hours</p>
-          <input type="range" min="0" max="8" value="1" step="0.5" id="q2" aria-label="hours outside">
-          <output for="q2" id="q2out">1 hour</output>
-        </li>
-        <li data-q="3">
-          <h3>How many people did you really talk to?</h3>
-          <p class="hand">one knot each, like a khipu</p>
-          <input type="range" min="0" max="12" value="3" step="1" id="q3" aria-label="people you talked to">
-          <output for="q3" id="q3out">3 people</output>
-        </li>
-      </ol>
-
-      <div class="legend" id="legend" aria-live="polite"></div>
-
-      <div class="loom-tools">
-        <button type="button" id="dashBtn" class="ghost">Render as a dashboard</button>
-        <button type="button" id="saveBtn" class="ghost">Download the cloth</button>
-      </div>
-      <div class="dash" id="dash" hidden>
-        <canvas id="dashCanvas" width="520" height="220" aria-label="The same data as a bar chart"></canvas>
-        <p class="hand" id="dashNote"></p>
-      </div>
+    <div class="row-preview">
+      <p class="rs-n">on the needle</p>
+      <canvas id="rowCv" width="720" height="70" aria-label="your row so far"></canvas>
+      <dl class="row-stats">
+        <dt>tension</dt><dd id="tension">·</dd>
+        <dt>rows you've knit</dt><dd id="yourRows">0</dd>
+        <dt>hours in the register</dt><dd id="hours"></dd>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="gallery-intro">
-    <h2>The guild's <em>collection</em></h2>
-    <p>
-      Fifteen studies by guild members. Each treats the loom, the hoop or the quilt frame as an instrument for recording.
-      Click one to read who made it and how long it took.
-    </p>
+<section id="table" class="sheet">
+  <div class="sheet-h">
+    <h2>The inspection table</h2>
+    <p class="tag">pieces sent to the register this month · look closely before you vote</p>
   </div>
-  <div class="gallery-grid" id="galleryGrid"></div>
-</section>
-
-<!-- METHOD -->
-<section class="method" id="method">
-  <h2>How information becomes cloth</h2>
-  <div class="method-grid">
-    <article>
-      <span class="num">01 / gather</span>
-      <h3>One measurement at a time</h3>
-      <p>Guild members collect their own data: sleep, river levels, how many birds at the feeder. Nothing is downloaded. If you didn't watch it happen, you don't weave it.</p>
-    </article>
-    <article>
-      <span class="num">02 / encode</span>
-      <h3>A key you can feel</h3>
-      <p>Colour is a value. Yarn weight is a duration. Knots are counts, the way a khipu cord holds numbers in its knots. Every piece carries a hand-drawn legend, because a chart nobody can read back is just pattern.</p>
-    </article>
-    <article>
-      <span class="num">03 / weave</span>
-      <h3>The hand stays in it</h3>
-      <p>No two passes of the shuttle are alike. That variation is kept on purpose. Anni Albers wrote about letting the material lead. Here the material includes the weaver's tiredness on a Tuesday.</p>
-    </article>
-  </div>
-
-  <aside class="notes">
-    <div class="note"><span class="hand">on imprecision</span><p>A row woven by hand varies by a few percent in tension. The guild counts that as signal. It's the part of the record that says who made it.</p></div>
-    <div class="note"><span class="hand">on speed</span><p>A generated dashboard about your week takes under a millisecond. A temperature blanket takes a year. Both show the data. Only one of them was there.</p></div>
-    <div class="note"><span class="hand">materials</span><p>merino wool, 120 tex<br>raw silk, 40 denier<br>linen warp, 16/1 lea<br>cotton for knots</p></div>
-  </aside>
-</section>
-
-<footer class="foot">
-  <span class="nav-logo">Data Woven</span>
-  <span>a speculative guild, 2041 · after Lupi, Albers and the khipukamayuq · <a href="../../index.html">back to the field guide</a></span>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" hidden>
-  <div class="lightbox-inner" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <button class="lightbox-close" id="lbClose">[ close ]</button>
-    <img id="lbImg" src="" alt="">
-    <div class="lb-card">
-      <h3 id="lbTitle"></h3>
-      <p id="lbDesc"></p>
-      <dl id="lbMeta"></dl>
+  <p class="lede">People mail us charts every week and ask to be entered in the register. Since the feeds filled with "handmade" data art we look at every one under the loupe at Tuesday circle. Move over the piece to look closer. Click where something seems off to pin it. Then vote.</p>
+  <div class="insp">
+    <ol class="subs" id="subs"></ol>
+    <div class="bench">
+      <div class="piece" id="piece"><img id="pieceImg" alt=""><div class="pins" id="pins"></div><div class="loupe" id="loupe" aria-hidden="true"></div></div>
+      <div class="claim" id="claim"></div>
+      <div class="vote" id="vote">
+        <p class="rs-n">your vote</p>
+        <button type="button" data-v="hand">stitched by hand</button>
+        <button type="button" data-v="print">printed on cloth</button>
+        <button type="button" data-v="gen">generated</button>
+        <button type="button" data-v="unsure">can't tell</button>
+      </div>
+      <div class="finding" id="finding" aria-live="polite"></div>
     </div>
   </div>
-</div>
+  <p class="caveat">A note from the inspection committee, pinned to the table: none of these tells proves anything. A good fake has none of them, and a tired person stitches typos too. We look anyway, because looking closely is the part of this we like. The register doesn't take a piece on looks. It takes it when someone stands up at circle and says I watched this get made.</p>
+</section>
+
+<section id="charter" class="sheet narrow">
+  <div class="sheet-h">
+    <h2>Charter</h2>
+    <p class="tag">adopted 2031 · amended twice · read aloud at the first circle of the year</p>
+  </div>
+  <ol class="charter">
+    <li>A record counts when a hand made it. The hand can have help. Say what helped.</li>
+    <li>Log your hours next to the piece. Hours are the one figure nobody can render for you.</li>
+    <li>Mistakes stay in. A dropped stitch in March is part of March.</li>
+    <li>The register takes a piece on a witness, never on a photo or a process video.</li>
+    <li>Any member can bring anything to the inspection table, including their own work.</li>
+    <li>Nobody is thrown out for using a machine. People are thrown out for lying about it.</li>
+  </ol>
+</section>
+
+<section id="letters" class="sheet narrow">
+  <div class="sheet-h">
+    <h2>Letters to the circle</h2>
+    <p class="tag">reprinted from the post box by the door</p>
+  </div>
+  <div class="letters" id="lettersBox"></div>
+  <form class="letter-form" id="letterForm">
+    <label class="line-l">write to the circle<textarea id="letterText" maxlength="400" rows="3" required></textarea></label>
+    <label class="line-l">sign it<input id="letterSig" maxlength="30" required autocomplete="off"></label>
+    <button class="btn" type="submit">drop it in the box</button>
+  </form>
+  <p class="small">Letters and rows are kept in this browser only. The circle you see is the one this mirror remembers.</p>
+</section>
+
+</main>
+<footer class="foot">Data Woven · recovered from the guild newsletter mirror · patterns free to members · bring your own needles</footer>
 
 <script src="textile.js"></script>
 <script src="../../assets/archive/bar.js" defer></script>
